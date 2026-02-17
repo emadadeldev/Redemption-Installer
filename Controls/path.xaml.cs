@@ -59,7 +59,7 @@ namespace Installer.Controls
             installBtn.Visibility = Visibility.Collapsed;
 
             // بدء التحميل و اظهار النسبة
-            ProgressBar.Visibility = Visibility.Visible;
+            //ProgressBar.Visibility = Visibility.Visible;
             //DownloadProgressBar.StartDownload(InstallPathTextBox.Text);
         }
     }

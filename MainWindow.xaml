@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:controls="clr-namespace:Installer.Controls"
+        xmlns:local="clr-namespace:Installer.Controls"
         mc:Ignorable="d"
         AllowsTransparency="True"
         ResizeMode="NoResize"
@@ -12,7 +12,7 @@
         WindowStartupLocation="CenterScreen"
         Background="Transparent"
         Title="MainWindow"
-        Height="466" Width="800">
+        Height="540" Width="960">
 
     <WindowChrome.WindowChrome>
         <WindowChrome
@@ -32,36 +32,46 @@
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
-                <RowDefinition/>
+                <RowDefinition Height="*"/>
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
-            <Button Content="×" 
-            Click="CloseBtn"
-            Grid.Column="1"
-            Cursor="Hand"
-            Foreground="Red"
-            FontSize="40"
-            Margin="0,0,25,0"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Center" Height="75" Width="22"/>
+            <TextBlock Text="×" 
+                MouseLeftButtonDown="CloseBtn"
+                Grid.Column="1"
+                Cursor="Hand"
+                Foreground="Red"
+                FontSize="30"
+                       Padding="25 0 25 0"
+                TextAlignment="Center"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center" />
 
             <!--Content-->
-            <ScrollViewer Height="auto" Width="auto" Grid.Column="1" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Margin="0,0,0,83" Grid.RowSpan="2">
-                <controls:names x:Name="names" Visibility="Hidden" />
+            <ScrollViewer Height="auto" Width="auto" Grid.Column="1" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Grid.RowSpan="2">
+
+                <Grid>
+                    <local:legal Padding="0 0 25 0" x:Name="legal" Visibility="Visible"/>
+                    <local:names x:Name="names" Visibility="Collapsed"/>
+                </Grid>
+
             </ScrollViewer>
             <!--Content-->
 
             <Grid Grid.Row="2" Grid.Column="1">
-                <Button Content="التالي" Height="auto" Margin="20" HorizontalAlignment="Right" Width="130"/>
+                <Button Content="التالي"
+                    Margin="20"
+                    IsEnabled="True"
+                    Visibility="Collapsed"
+                    x:Name="_next"
+                    HorizontalAlignment="Right" 
+                    Height="60"  Width="130"/>
             </Grid>
-            
-            
 
         </Grid>
     </Border>
