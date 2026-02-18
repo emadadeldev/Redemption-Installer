@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -7,20 +8,33 @@ using System.Windows.Media;
 
 namespace Installer
 {
+    // معلومات لكل صفحة
+    public class PageInfo
+    {
+        public UIElement Control { get; set; }
+        public bool NextEnabled { get; set; }
+        public string NextContent { get; set; }
+        public Action OnShow { get; set; } 
+        public bool BackVisible { get; set; }
+
+        public PageInfo()
+        {
+            NextContent = "التالي"; // نص الزرار الافتراضي
+            OnShow = null;          // أي كود إضافي افتراضي
+            BackVisible = true;     // الزرار Back ظاهر بشكل افتراضي
+        }
+    }
+
     public partial class MainWindow : Window
     {
         private int currentPage = 0;
-        private const int MaxPage = 3;
-
+        private List<PageInfo> pages;
 
         private string[] quotes =
         {
             "اين (داتش)!, اعتقد انه ذهب الى \"تاهيتي\"",
             "اين ~x~(داتش)~x~!, اعتقد انه ذهب الى ~y~\"تاهيتي\"~y~"
         };
-
-
-
 
         public MainWindow()
         {
@@ -36,102 +50,65 @@ namespace Installer
             _next.Click += _next_Click;
             _back.Click += _back_Click;
 
-            // Start Page
-            NextPage();
-        }
-        private void SetColoredText(string input)
-        {
-            _options._fontPreview.Inlines.Clear();
-
-            string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
-            var parts = Regex.Split(input, pattern);
-
-            for (int i = 0; i < parts.Length; i++)
+            // تعريف الصفحات
+            pages = new List<PageInfo>
             {
-                if (i % 2 == 0)
-                {
-                    // نص عادي
-                    _options._fontPreview.Inlines.Add(new Run(parts[i]));
-                }
-                else
-                {
-                    string coloredText = parts[i];
+                new PageInfo { Control = _welcome, NextEnabled = true },  // _back يظهر بشكل افتراضي
+                new PageInfo { Control = _names, NextEnabled = true },
+                new PageInfo { Control = _legal, NextEnabled = false, OnShow = LegalCheck ,NextContent = "تنزيل"  },
+                new PageInfo { Control = _download, NextEnabled = false, BackVisible = false}, 
+                new PageInfo { Control = _options, NextEnabled = true, BackVisible = false ,NextContent = "تطبيق" }
+            };
 
-                    if (coloredText.StartsWith("~x~") && coloredText.EndsWith("~x~"))
-                    {
-                        // نص أزرق بنفس أسلوبك
-                        coloredText = coloredText.Substring(3, coloredText.Length - 6);
-                        _options._fontPreview.Inlines.Add(
-                            new Run(coloredText)
-                            {
-                                Foreground = Brushes.DeepSkyBlue
-                            });
-                    }
-                    else if (coloredText.StartsWith("~y~") && coloredText.EndsWith("~y~"))
-                    {
-                        // نص أصفر بنفس أسلوبك
-                        coloredText = coloredText.Substring(3, coloredText.Length - 6);
-                        _options._fontPreview.Inlines.Add(
-                            new Run(coloredText)
-                            {
-                                Foreground = Brushes.Gold
-                            });
-                    }
-                }
-            }
+
+            ShowPage(currentPage);
         }
 
-
-        private void NextPage()
+        // عرض الصفحة الحالية
+        private void ShowPage(int pageIndex)
         {
-            // حماية من الخروج عن النطاق
-            if (currentPage < 0) currentPage = 0;
-            if (currentPage > MaxPage) currentPage = MaxPage;
+            if (pageIndex < 0 || pageIndex >= pages.Count) return;
 
-            _welcome.Visibility = Visibility.Collapsed;
-            _names.Visibility = Visibility.Collapsed;
-            _legal.Visibility = Visibility.Collapsed;
-            _options.Visibility = Visibility.Collapsed;
+            // إخفاء كل الصفحات
+            foreach (var page in pages)
+                page.Control.Visibility = Visibility.Collapsed;
 
-            _back.Visibility = currentPage == 0 ? Visibility.Collapsed : Visibility.Visible;
+            // عرض الصفحة المطلوبة
+            var p = pages[pageIndex];
+            p.Control.Visibility = Visibility.Visible;
 
-            switch (currentPage)
-            {
-                case 0: // Welcome
-                    _welcome.Visibility = Visibility.Visible;
-                    _next.IsEnabled = true;
-                    break;
+            // إعداد زر Next
+            _next.IsEnabled = p.NextEnabled;
+            _next.Content = p.NextContent;
 
-                case 1: // Names
-                    _names.Visibility = Visibility.Visible;
-                    _next.IsEnabled = true;
-                    break;
+            // التحكم في زر Back
+            _back.Visibility = p.BackVisible ? Visibility.Visible : Visibility.Collapsed;
 
-                case 2: // Legal
-                    _legal.Visibility = Visibility.Visible;
-                    _next.IsEnabled = false;
-                    LegalCheck();
-                    break;
-
-                case 3: // Options
-                    _options.Visibility = Visibility.Visible;
-                    _next.IsEnabled = true;
-                    break;
-            }
+            // أي أكشن إضافي
+            if (p.OnShow != null) p.OnShow();
         }
 
+        // زر Next
         private void _next_Click(object sender, RoutedEventArgs e)
         {
-            currentPage++;
-            NextPage();
+            if (currentPage < pages.Count - 1)
+            {
+                currentPage++;
+                ShowPage(currentPage);
+            }
         }
 
+        // زر Back
         private void _back_Click(object sender, RoutedEventArgs e)
         {
-            currentPage--;
-            NextPage();
+            if (currentPage > 0)
+            {
+                currentPage--;
+                ShowPage(currentPage);
+            }
         }
 
+        // تحقق من Legal
         private void LegalCheck()
         {
             _next.IsEnabled = _legal._agree.IsChecked == true;
@@ -147,6 +124,7 @@ namespace Installer
             LegalCheck();
         }
 
+        // تغيير خط الـ Subtitles
         private void _subtitlesfont_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             switch (_options._subtitlesfont.SelectedIndex)
@@ -160,26 +138,45 @@ namespace Installer
             }
         }
 
+        // تغيير ألوان النصوص
         private void _BGSubtitles_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            int idx = _options._SubtitlesColor.SelectedIndex;
+            if (idx < 0 || idx >= quotes.Length) return;
+            SetColoredText(quotes[idx]);
+        }
 
-            var brush = _options._bgSubtitlesPreview.Background as ImageBrush;
+        // نصوص ملونة بـ ~x~ و ~y~
+        private void SetColoredText(string input)
+        {
+            _options._fontPreview.Inlines.Clear();
+            string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
+            var parts = Regex.Split(input, pattern);
 
-            if (brush == null)
-                return;
-
-            switch (_options._SubtitlesColor.SelectedIndex)
+            for (int i = 0; i < parts.Length; i++)
             {
-                case 0: // ON
-                    SetColoredText(quotes[_options._SubtitlesColor.SelectedIndex]);
-                    break;
-
-                case 1: // OFF
-                    SetColoredText(quotes[_options._SubtitlesColor.SelectedIndex]);
-                    break;
+                if (i % 2 == 0)
+                {
+                    _options._fontPreview.Inlines.Add(new Run(parts[i]));
+                }
+                else
+                {
+                    string coloredText = parts[i];
+                    if (coloredText.StartsWith("~x~") && coloredText.EndsWith("~x~"))
+                    {
+                        coloredText = coloredText.Substring(3, coloredText.Length - 6);
+                        _options._fontPreview.Inlines.Add(new Run(coloredText) { Foreground = Brushes.DeepSkyBlue });
+                    }
+                    else if (coloredText.StartsWith("~y~") && coloredText.EndsWith("~y~"))
+                    {
+                        coloredText = coloredText.Substring(3, coloredText.Length - 6);
+                        _options._fontPreview.Inlines.Add(new Run(coloredText) { Foreground = Brushes.Gold });
+                    }
+                }
             }
         }
 
+        // زر إغلاق
         private void CloseBtn(object sender, RoutedEventArgs e)
         {
             MessageBoxResult result = MessageBox.Show(
