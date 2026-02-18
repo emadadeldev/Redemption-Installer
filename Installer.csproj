@@ -64,11 +64,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Controls\options.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Controls\path.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Controls\progressbar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\welcome.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -86,11 +94,17 @@
     <Compile Include="Controls\names.xaml.cs">
       <DependentUpon>names.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Controls\options.xaml.cs">
+      <DependentUpon>options.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Controls\path.xaml.cs">
       <DependentUpon>path.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\progressbar.xaml.cs">
       <DependentUpon>progressbar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\welcome.xaml.cs">
+      <DependentUpon>welcome.xaml</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -116,10 +130,6 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <Resource Include="assets\cairo.TTF" />
-    <None Include="assets\fontello.eot" />
-    <Resource Include="assets\fontello.ttf" />
-    <None Include="assets\fontello.woff" />
-    <None Include="assets\fontello.woff2" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -139,7 +149,10 @@
     <Resource Include="assets\p.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="assets\fontello.svg" />
+    <Resource Include="assets\bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="bg.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

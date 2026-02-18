@@ -3,13 +3,30 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Installer.Controls"
              mc:Ignorable="d">
 
     <Grid>
-            <StackPanel HorizontalAlignment="Center" Width="Auto">
 
-                <TextBlock Style="{StaticResource title}"  Text="Redemption Team"
-                           FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="- فريق العمل -" Style="{StaticResource title}" IsVisibleChanged="TextBlock_IsVisibleChanged" LayoutUpdated="TextBlock_LayoutUpdated" Initialized="TextBlock_Initialized"/>
+
+        <Separator Margin="0 0 0 15" Grid.Row="1"/>
+
+
+        <ScrollViewer Height="auto"  Grid.Row="2" Width="auto" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+
+
+            <StackPanel HorizontalAlignment="Stretch">
+
+                <TextBlock Style="{StaticResource title}" Text="تعريب وتدقيق"/>
+
                 <TextBlock Style="{StaticResource names}" Text="RAGER" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="AbuLafi" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="KOBY" TextAlignment="Center"/>
@@ -68,5 +85,8 @@
                 <TextBlock Style="{StaticResource names}" Text="أيوب عبدالسلام" TextAlignment="Center"/>
 
             </StackPanel>
+
+        </ScrollViewer>
+
     </Grid>
 </UserControl>

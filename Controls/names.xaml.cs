@@ -24,5 +24,20 @@ namespace Installer.Controls
         {
             InitializeComponent();
         }
+
+        private void TextBlock_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+
+        }
+
+        private void TextBlock_LayoutUpdated(object sender, EventArgs e)
+        {
+
+        }
+
+        private void TextBlock_Initialized(object sender, EventArgs e)
+        {
+
+        }
     }
 }

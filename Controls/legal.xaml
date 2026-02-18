@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Installer.Controls"
-             FontSize="15"
+             FontSize="18"
              mc:Ignorable="d">
     <Grid>
 
@@ -12,27 +12,23 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <TextBlock Grid.Row="0"
-                   Text="يجب عليك قراءة الشروط قبل الإنتقال اللي الصفحة التالية"
-                   FontSize="18"
-                   FontWeight="SemiBold"
-                   FlowDirection="RightToLeft"
-                   Margin="0 0 0 15"
-                   Foreground="#E53935"
-                   HorizontalAlignment="Center"
-                  />
+        <TextBlock Grid.Row="0" Text="- يجب عليك قراءة الشروط -" Style="{StaticResource title}"/>
+
+        <Separator Margin="0 0 0 15"  Grid.Row="1"/>
 
 
-        <TextBlock Grid.Row="1"
+
+        <TextBlock Grid.Row="2"
             Foreground="White"
             FlowDirection="RightToLeft"
-            HorizontalAlignment="Left"
-            TextAlignment="Justify"
-            VerticalAlignment="Top"
-            TextWrapping="Wrap">
+            TextAlignment="Left"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            TextWrapping="WrapWithOverflow">
       
             <Run Text="• لا تدع اللعبة تلهيك عن واجباتك الدينية والدنيوية."/>
             <LineBreak/>
@@ -44,8 +40,9 @@
 
         <CheckBox Content="موافق"
             Margin="25"
-            Grid.Row="2"
+            Grid.Row="3"
             x:Name="_agree"
+            IsChecked="False"
             FlowDirection="RightToLeft"
             HorizontalAlignment="Right"
             VerticalAlignment="Bottom"/>
