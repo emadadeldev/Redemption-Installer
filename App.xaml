@@ -230,7 +230,6 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
         <Style TargetType="ComboBoxItem">
             <Setter Property="Margin" Value="2"/>
             <Setter Property="FontSize" Value="22"/>
@@ -242,31 +241,40 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ComboBoxItem">
                         <Border x:Name="Bd"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="3"
-                            Padding="{TemplateBinding Padding}">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="3"
+                        Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                <!-- النص -->
                                 <ContentPresenter
-                                HorizontalAlignment="Left"
-                                TextBlock.TextAlignment="Left"
-                                RecognizesAccessKey="True"/>
+                            HorizontalAlignment="Left"
+                            TextBlock.TextAlignment="Left"
+                            RecognizesAccessKey="True"/>
+                                <!-- الخط السفلي يظهر فقط عند التحديد -->
+                                <Border x:Name="Underline"
+                                Height="2"
+                                Margin="0,2,0,0"
+                                Background="Red"
+                                Visibility="Collapsed"/>
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
-                                <Setter Property="Foreground" Value="Red"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="False">
                                 <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
                                 <Setter Property="Foreground" Value="White"/>
+                                <Setter TargetName="Underline" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <!--End ComboBox Style-->
+        <!--ComboBox Style-->
 
         <!--Listview Fade in-->
         <Storyboard x:Key="FadeOutStoryboard">
@@ -276,6 +284,7 @@
         </Storyboard>
         <!--Listview Fade in-->
 
+        <!--TextBlock fade out-->
         <Style TargetType="TextBlock">
             <Style.Triggers>
                 <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -283,7 +292,9 @@
                 </EventTrigger>
             </Style.Triggers>
         </Style>
+        <!--TextBlock fade out-->
 
+        <!--CardStyle-->
         <Style x:Key="CardStyle" TargetType="Border">
             <Setter Property="CornerRadius" Value="18"/>
             <Setter Property="Padding" Value="20"/>
@@ -309,6 +320,39 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        <!--CardStyle-->
+
+        <!--ProgressBar-->
+        <Style TargetType="ProgressBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Transparent"/>
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Rectangle RadiusX="10" RadiusY="10" Fill="Transparent" Opacity="0"/>
+
+                            <Rectangle x:Name="PART_Indicator" 
+                          RadiusX="10" 
+                          RadiusY="10" 
+                          HorizontalAlignment="Left"
+                          Fill="Transparent"
+                          Opacity="0"/>
+
+                            <TextBlock Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}%}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="100"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--ProgressBar-->
 
     </Application.Resources>
 </Application>
