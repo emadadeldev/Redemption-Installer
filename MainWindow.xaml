@@ -22,7 +22,7 @@
             UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
-    <Border BorderThickness="2" CornerRadius="20" BorderBrush="Red">
+    <Border BorderThickness="1" CornerRadius="15" BorderBrush="Red">
 
         <Border.Background>
             <ImageBrush ImageSource="Assets/wall.png" Stretch="Fill"/>
@@ -38,7 +38,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="80"/>
+                <RowDefinition Height="120"/>
             </Grid.RowDefinitions>
 
             <TextBlock Text="×" 
@@ -56,13 +56,13 @@
             <Grid Grid.Column="1" Grid.Row="1" Width="488">
                 <local:names x:Name="_names" Padding="0 0 25 0" Visibility="Collapsed"/>
                 <local:legal x:Name="_legal" Padding="0 0 25 0" Visibility="Collapsed"/>
-                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Visible"/>
-                <local:welcome x:Name="_welcome" Padding="0 0 25 0" Visibility="Collapsed"/>
+                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Collapsed"/>
+                <local:welcome x:Name="_welcome" Padding="0 0 25 0" Visibility="Visible"/>
+                <local:download x:Name="_download" Padding="0 0 25 0" Visibility="Collapsed"/>
             </Grid>
-
             <!--Content-->
 
-            <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Grid.Column="1">
+            <StackPanel Margin="20" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Grid.Column="1">
 
                 <Button Content="رجوع"
                Margin="0"
