@@ -1,17 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace Installer.Controls
@@ -26,7 +17,7 @@ namespace Installer.Controls
             InitializeComponent();
         }
 
-        private void ApplySettings_Click(object sender, RoutedEventArgs e)
+        public bool ApplyOptions_Click()
         {
             // اختيارات المستخدم
             int fontIndex = _subtitlesfont.SelectedIndex;
@@ -35,15 +26,15 @@ namespace Installer.Controls
             // Dictionary للخطوط
             var fontMap = new Dictionary<int, string>
             {
-                { 0, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/styles/fonts/arial") },
-                { 1, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/styles/fonts/opensans") },
+                { 0, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/fonts/arial") },
+                { 1, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/fonts/opensans") },
             };
 
             // Dictionary للألوان
             var colorMap = new Dictionary<int, string>
             {
-                { 0, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/styles/colors/") },
-                { 1, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/styles/nocolors/") },
+                { 0, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/colors/") },
+                { 1, System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/nocolors/") },
             };
 
             // فولدرات الوجهة
@@ -64,6 +55,7 @@ namespace Installer.Controls
 
             //debug
             MessageBox.Show("تم تطبيق الخط واللون بنجاح!");
+            return true;
         }
 
         private void CopyFolder(string sourceDir, string destDir)

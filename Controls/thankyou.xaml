@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="Installer.Controls.thankyou"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Installer.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <TextBlock  Text="- رسالة من الفريق -" Style="{StaticResource title}" Grid.Row="0"/>
+
+                <StackPanel Orientation="Vertical" Grid.Row="1">
+
+
+            <TextBlock Style="{StaticResource desc}">
+                نحن نعتبركم جزءًا من هذا المشروع، فكل ملاحظة منكم تساعدنا على تحسين التعريب وجعله أكثر دقة واحترافية. هدفنا دائمًا هو تقديم تجربة قريبة من الكمال، ومع مرور الوقت سنواصل العمل على تحديث التعريب ليشمل كل المحتوى، مع الحفاظ على جودة التجربة وروح اللعبة الأصلية.            </TextBlock>
+            </StackPanel>
+
+
+    </Grid>
+</UserControl>

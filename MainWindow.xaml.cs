@@ -43,13 +43,14 @@ namespace Installer
 
     public partial class MainWindow : Window
     {
-        private int currentPage = 5;
+        private int currentPage = 0;
         private List<PageInfo> pages;
 
         private string[] quotes =
         {
-            "اين (داتش)!, اعتقد انه ذهب الى \"تاهيتي\"",
-            "اين ~x~(داتش)~x~!, اعتقد انه ذهب الى ~y~\"تاهيتي\"~y~"
+            "اين ~x~(داتش)~x~!, اعتقد انه ذهب الى ~y~\"تاهيتي\"~y~",
+            "اين (داتش)!, اعتقد انه ذهب الى \"تاهيتي\""
+
         };
 
         public MainWindow()
@@ -76,16 +77,43 @@ namespace Installer
                 new PageInfo
                 {
                     Control = _download,
-                    NextEnabled = true,
+                    NextEnabled = false,
                     BackEnabled = false,
                     BackVisible = false,
                     NextContent = "التالي",
                     OnShow = _download.StartDownload,
                     OnNext = () => _download.Retry()
                 },
+                new PageInfo
+                {
+                    Control = _options,
+                    NextEnabled = true,
+                    BackEnabled = false,
+                    BackVisible = false,
+                    NextContent = "تطبيق",
 
+                    OnNext = () =>
+                    {
+                        _options.ApplyOptions_Click(); 
+                        return true;                   
+                    }
+                },
 
-                new PageInfo { Control = _options, NextEnabled = true, BackEnabled = false , NextContent = "تطبيق" }
+                 new PageInfo
+                {
+                    Control = _thankyou,
+                    NextEnabled = true,
+                    BackEnabled = false,
+                    BackVisible = false,
+                    NextContent = "شكرا لكم",
+                    OnNext = () =>
+                    {
+                       Close();
+                        return true;         
+                    }
+
+                },
+
             };
 
 
@@ -169,14 +197,22 @@ namespace Installer
         // تغيير خط الـ Subtitles
         private void _subtitlesfont_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            string fontResource = "";
+            string fontName = "";
+
             switch (_options._subtitlesfont.SelectedIndex)
             {
                 case 0:
-                    _options._fontPreview.FontFamily = new FontFamily("Arial");
+                    _options._fontPreview.FontFamily = new FontFamily("arial");
                     break;
                 case 1:
-                    _options._fontPreview.FontFamily = new FontFamily("Cairo");
+                    fontResource = "assets/cairo.ttf";
+                    fontName = "cairo";
+                    var uri = new Uri($"pack://application:,,,/{fontResource}", UriKind.Absolute);
+                    _options._fontPreview.FontFamily = new FontFamily(uri, $"./#{fontName}");
                     break;
+                default:
+                    return;
             }
         }
 
@@ -231,5 +267,6 @@ namespace Installer
             if (result == MessageBoxResult.Yes)
                 Close();
         }
+
     }
 }

@@ -77,6 +77,7 @@ namespace Installer.Controls
 
                 downloadCompleted = true;
                 downloadFailed = false;
+                main._next.IsEnabled = true;
             }
             catch
             {

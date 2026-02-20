@@ -55,9 +55,11 @@
             <Grid Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                 <local:names x:Name="_names" Padding="0 0 0 0" Visibility="Collapsed"/>
                 <local:legal x:Name="_legal" Padding="0 0 0 0" Visibility="Collapsed"/>
-                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Visible"/>
+                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Collapsed"/>
                 <local:welcome x:Name="_welcome" Padding="0 0 0 0" Visibility="Collapsed"/>
                 <local:download x:Name="_download" Padding="0 0 0 0" Visibility="Collapsed"/>
+                <local:thankyou x:Name="_thankyou" Padding="0 0 0 0" Visibility="Collapsed"/>
+
             </Grid>
 
             <StackPanel Margin="20" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Grid.Column="1">

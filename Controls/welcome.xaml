@@ -14,7 +14,14 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="- تثبيت تعريب ريد ديد 2 -" Style="{StaticResource title}"/>
-        <TextBlock Grid.Row="1" Text="هذا المثبت سيقوم بتحميل احدث نسخة من التعريب يرجى العلم ان التعريب ليس مكتملا 100% لذا سيتم تحديثه كل فترة" Style="{StaticResource desc}"/>
+        <TextBlock Grid.Row="1" Style="{StaticResource desc}">
+            
+            آهلاً وسهلاً بكم
+            نتمنى أن يحوز هذا التعريب على رضاكم وأن يأخذ اللعبة في مستوى آخر
+            <LineBreak/>
+            نسخة التعريب : v5.0
+
+        </TextBlock>
 
     </Grid>
 </UserControl>
