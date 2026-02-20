@@ -1,17 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 
 namespace Installer
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        private Update updater = new Update();
+
+        protected override async void OnStartup(System.Windows.StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            bool updated = await updater.CheckAndRunUpdaterAsync();
+
+            if (!updated)
+            {
+                MainWindow main = new MainWindow();
+                main.Show();
+            }
+        }
     }
 }

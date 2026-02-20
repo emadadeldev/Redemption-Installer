@@ -1,0 +1,35 @@
+<Grid Row="2">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <Grid Column="0">
+
+        <Button Name="installBtn" 
+            FontWeight="SemiBold" 
+            Content="{Binding Install}" 
+            VerticalAlignment="Top" 
+            HorizontalAlignment="Center" 
+            Width="140" 
+            Height="40" 
+            Margin="8"/>
+
+        <Button Name="applyBtn" 
+            Visibility="Collapsed" 
+            Content="{Binding Apply}"
+            FontWeight="SemiBold" 
+            VerticalAlignment="Top" 
+            HorizontalAlignment="Left" 
+            Width="140" 
+            Height="40" 
+            Margin="8"/>
+
+    </Grid>
+
+    <Grid Column="1">
+        <TextBlock Name="statusbar" Text="{Binding Welcome}" Foreground="{DynamicResource PrimaryTextColor}" Padding="15" Width="Auto" 
+        VerticalAlignment="Center"
+        TextWrapping="Wrap"/>
+    </Grid>
+</Grid>

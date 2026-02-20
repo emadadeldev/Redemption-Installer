@@ -4,29 +4,30 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Installer.Controls"
-             mc:Ignorable="d" 
-             >
+             FlowDirection="RightToLeft"
+             mc:Ignorable="d" >
     <Grid>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-        </Grid.RowDefinitions>
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-        <ProgressBar x:Name="prog"
+
+            <ProgressBar x:Name="prog"
             Grid.Row="0"
             Height="auto" 
             Width="auto"
-                     MouseLeftButtonDown="prog_MouseDown"
+            Visibility="Collapsed"
+            MouseLeftButtonDown="prog_MouseDown"
             HorizontalContentAlignment="Center"
             VerticalContentAlignment="Center"
            />
 
-        <TextBlock x:Name="_loadingText"
+            <TextBlock x:Name="_loadingText"
             Grid.Row="1"
-            HorizontalAlignment="Center" 
-            Foreground="White"
-            FontSize="16"/>
+            TextAlignment="Center"
+            Style="{StaticResource desc}"
+            Foreground="White"/>
+
+        </StackPanel>
 
     </Grid>
 </UserControl>

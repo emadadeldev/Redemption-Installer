@@ -14,8 +14,6 @@ namespace Installer.Controls
         public legal()
         {
             InitializeComponent();
-
-           
         }
     }
 }

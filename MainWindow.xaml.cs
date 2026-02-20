@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,22 +14,36 @@ namespace Installer
     public class PageInfo
     {
         public UIElement Control { get; set; }
+
         public bool NextEnabled { get; set; }
+
+        public bool BackEnabled { get; set; }
+
+        public string BackContent { get; set; }
+
         public string NextContent { get; set; }
-        public Action OnShow { get; set; } 
+
+        public Action OnShow { get; set; }
+
+        public Func<bool> OnNext { get; set; }
+
         public bool BackVisible { get; set; }
+
 
         public PageInfo()
         {
-            NextContent = "التالي"; // نص الزرار الافتراضي
-            OnShow = null;          // أي كود إضافي افتراضي
-            BackVisible = true;     // الزرار Back ظاهر بشكل افتراضي
+            NextContent = "التالي";
+            BackContent = "رجوع";
+            OnShow = null;
+            BackEnabled = true;
+            BackVisible = true;
+
         }
     }
 
     public partial class MainWindow : Window
     {
-        private int currentPage = 0;
+        private int currentPage = 5;
         private List<PageInfo> pages;
 
         private string[] quotes =
@@ -45,19 +61,31 @@ namespace Installer
             _legal._agree.Unchecked += _disagree_Checked;
 
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
-            _options._SubtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
-
-            _next.Click += _next_Click;
-            _back.Click += _back_Click;
+            _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
 
             // تعريف الصفحات
             pages = new List<PageInfo>
             {
-                new PageInfo { Control = _welcome, NextEnabled = true },  // _back يظهر بشكل افتراضي
+                new PageInfo { Control = _welcome, NextEnabled = true, BackEnabled = false },
+
                 new PageInfo { Control = _names, NextEnabled = true },
+
                 new PageInfo { Control = _legal, NextEnabled = false, OnShow = LegalCheck ,NextContent = "تنزيل"  },
-                new PageInfo { Control = _download, NextEnabled = false, BackVisible = false}, 
-                new PageInfo { Control = _options, NextEnabled = true, BackVisible = false ,NextContent = "تطبيق" }
+
+
+                new PageInfo
+                {
+                    Control = _download,
+                    NextEnabled = true,
+                    BackEnabled = false,
+                    BackVisible = false,
+                    NextContent = "التالي",
+                    OnShow = _download.StartDownload,
+                    OnNext = () => _download.Retry()
+                },
+
+
+                new PageInfo { Control = _options, NextEnabled = true, BackEnabled = false , NextContent = "تطبيق" }
             };
 
 
@@ -81,6 +109,10 @@ namespace Installer
             _next.IsEnabled = p.NextEnabled;
             _next.Content = p.NextContent;
 
+            // إعداد زر Back
+            _back.IsEnabled = p.BackEnabled;
+            _back.Content = p.BackContent;
+
             // التحكم في زر Back
             _back.Visibility = p.BackVisible ? Visibility.Visible : Visibility.Collapsed;
 
@@ -91,12 +123,22 @@ namespace Installer
         // زر Next
         private void _next_Click(object sender, RoutedEventArgs e)
         {
+            var page = pages[currentPage];
+
+            // لو فيه دالة OnNext للصفحة، نفذها
+            if (page.OnNext != null)
+            {
+                bool canContinue = page.OnNext();
+                if (!canContinue) return; // لو رجعت false يمنع الانتقال
+            }
+
             if (currentPage < pages.Count - 1)
             {
                 currentPage++;
                 ShowPage(currentPage);
             }
         }
+
 
         // زر Back
         private void _back_Click(object sender, RoutedEventArgs e)
@@ -141,7 +183,7 @@ namespace Installer
         // تغيير ألوان النصوص
         private void _BGSubtitles_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            int idx = _options._SubtitlesColor.SelectedIndex;
+            int idx = _options._subtitlesColor.SelectedIndex;
             if (idx < 0 || idx >= quotes.Length) return;
             SetColoredText(quotes[idx]);
         }

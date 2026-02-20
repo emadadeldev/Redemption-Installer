@@ -3,6 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
+using System.Net.NetworkInformation;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,8 +15,11 @@ namespace Installer.Controls
     /// </summary>
     public partial class download : UserControl
     {
-        private bool isDownloading = false;
         private string zipFilePath;
+        private bool isDownloading = false;
+        private bool downloadCompleted = false;
+        private bool downloadFailed = false;
+
 
         MainWindow main = Application.Current.Windows
                        .OfType<MainWindow>()
@@ -27,8 +31,6 @@ namespace Installer.Controls
             InitializeProgressBar();
         }
 
-
-
         private void InitializeProgressBar()
         {
             prog.Minimum = 0;
@@ -36,70 +38,52 @@ namespace Installer.Controls
             prog.Value = 0;
         }
 
-
-
-    private async Task<bool> IsInternetAvailableAsync()
-    {
-        try
-        {
-            using (var client = new HttpClient())
-            {
-                client.Timeout = TimeSpan.FromSeconds(5); // وقت الانتظار 5 ثواني
-                                                          // نحاول نرسل طلب HEAD لأي موقع موثوق (Google أو GitHub)
-                var request = new HttpRequestMessage(HttpMethod.Head, "https://www.google.com");
-                var response = await client.SendAsync(request);
-                return response.IsSuccessStatusCode;
-            }
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-
-        /// <summary>
-        /// بدء تحميل وفك الملفات
-        /// </summary>
         public async void StartDownload()
         {
             if (isDownloading) return;
 
-            // التحقق الرسمي من الإنترنت
-            bool internetAvailable = await IsInternetAvailableAsync();
-            if (!internetAvailable)
+            bool isNetworkAvailable = NetworkInterface.GetIsNetworkAvailable();
+            if (!isNetworkAvailable)
             {
-                MessageBox.Show("لا يوجد اتصال بالإنترنت. يرجى التحقق من الاتصال والمحاولة مرة أخرى.");
+                _loadingText.Text = "لا يوجد اتصال بالانترنت.";
+                downloadFailed = true;
                 return;
             }
-
-            string url = "https://github.com/emadadeldev/rdr2ar/releases/latest/download/lml.zip";
-            string fileName = Path.GetFileName(new Uri(url).LocalPath);
-            zipFilePath = Path.Combine(Path.GetTempPath(), fileName);
 
             try
             {
                 isDownloading = true;
+                downloadFailed = false;
+                downloadCompleted = false;
+
                 prog.Value = 0;
+                prog.Visibility = Visibility.Visible;
                 _loadingText.Text = "..جاري تنزيل أحدث نسخة من التعريب";
 
+                string url = "https://github.com/emadadeldev/rdr2ar/releases/latest/download/lml.zip";
+                string zipFilePath = Path.Combine(Path.GetTempPath(), "lml.zip");
+
+                // تحميل الملف
                 await DownloadFileAsync(url, zipFilePath);
 
-                _loadingText.Text = "...جاري تثبيت التعريب";
-
-                string extractPath = AppDomain.CurrentDomain.BaseDirectory;
-                ExtractZipWithOverride(zipFilePath, extractPath);
+                _loadingText.Text = "...جاري التثبيت";
+                ExtractZipWithOverride(zipFilePath, AppDomain.CurrentDomain.BaseDirectory);
 
                 if (File.Exists(zipFilePath))
                     File.Delete(zipFilePath);
 
-                Dispatcher.Invoke(() => prog.Value = 100);
-                _loadingText.Text = ".تم التثبيت بنجاح";
-                main._next.IsEnabled = true;
+                prog.Value = 100;
+                _loadingText.Text = "تم التثبيت بنجاح";
+
+                downloadCompleted = true;
+                downloadFailed = false;
             }
-            catch (Exception ex)
+            catch
             {
-                MessageBox.Show("حدث خطأ: " + ex.Message);
+                downloadFailed = true;
+                downloadCompleted = false;
+                main._next.IsEnabled = true;
+                _loadingText.Text = "فشل التحميل، اضغط التالي لإعادة المحاولة";
             }
             finally
             {
@@ -107,9 +91,13 @@ namespace Installer.Controls
             }
         }
 
-        /// <summary>
-        /// تحميل الملف مع عرض التقدم
-        /// </summary>
+
+        private void Retry(object sender, RoutedEventArgs e)
+        {
+            //throw new NotImplementedException();
+            MessageBox.Show("تنزيل مرة اخرى");
+        }
+
         private async Task DownloadFileAsync(string url, string destination)
         {
             using (HttpClient client = new HttpClient())
@@ -149,9 +137,6 @@ namespace Installer.Controls
             }
         }
 
-        /// <summary>
-        /// فك الملفات مع استبدال الموجود والحفاظ على هيكل المجلدات
-        /// </summary>
         private void ExtractZipWithOverride(string zipPath, string extractPath)
         {
             using (ZipArchive archive = ZipFile.OpenRead(zipPath))
@@ -173,7 +158,7 @@ namespace Installer.Controls
                     if (File.Exists(fullPath))
                         File.SetAttributes(fullPath, FileAttributes.Normal);
 
-                    entry.ExtractToFile(fullPath, true); // true = replace
+                    entry.ExtractToFile(fullPath, true);
                 }
             }
         }
@@ -189,10 +174,22 @@ namespace Installer.Controls
                 prog.Value = value;
         }
 
+        public bool Retry()
+        {
+            if (isDownloading) return false; 
+
+            if (downloadFailed)
+            {
+                StartDownload(); 
+                return false;
+            }
+
+            return true; 
+        }
         private void prog_MouseDown(object sender, MouseButtonEventArgs e)
         {
             //للتجربة فقط
-            StartDownload();
+            //StartDownload();
         }
     }
 }

@@ -11,40 +11,34 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <TextBlock Grid.Row="0" Text="- يجب عليك قراءة الشروط -" Style="{StaticResource title}"/>
+        <TextBlock  Text="- يجب عليك قراءة الشروط -" Style="{StaticResource title}" Grid.Row="0"/>
 
-        <Separator Margin="0 0 0 15"  Grid.Row="1"/>
+        <StackPanel Orientation="Vertical" Grid.Row="1">
 
 
+            <TextBlock Style="{StaticResource desc}">
+                • لا تدع اللعبة تلهيك عن واجباتك الدينية والدنيوية.
+                <LineBreak/>
+                • النسخ الرسمية متوفرة حصريًا عبر سيرفر الديسكورد الخاص بالفريق وسيرفر المطور.
+                <LineBreak/>
+                • لا يُسمح بتعديل الملفات أو تغييرها، ومن أراد المساعدة يتواصل معنا في السيرفر.
+            </TextBlock>
 
-        <TextBlock Grid.Row="2"
-            Foreground="White"
-            FlowDirection="RightToLeft"
-            TextAlignment="Left"
-            VerticalAlignment="Center"
-            HorizontalAlignment="Center"
-            TextWrapping="WrapWithOverflow">
-      
-            <Run Text="• لا تدع اللعبة تلهيك عن واجباتك الدينية والدنيوية."/>
-            <LineBreak/>
-            <Run Text="• النسخ الرسمية متوفرة حصريًا عبر سيرفر الديسكورد الخاص بالفريق وسيرفر المطور."/>
-            <LineBreak/>
-            <Run Text="• لا يُسمح بتعديل الملفات أو تغييرها، ومن أراد المساعدة يتواصل معنا في السيرفر."/>
-
-        </TextBlock>
-
-        <CheckBox Content="موافق"
-            Margin="25"
-            Grid.Row="3"
+            <CheckBox Content="موافق"
+            Margin="0 25 69 0"
+            Grid.Row="2"
             x:Name="_agree"
             IsChecked="False"
             FlowDirection="RightToLeft"
             HorizontalAlignment="Right"
             VerticalAlignment="Bottom"/>
+        </StackPanel>
+        
+
+
+
     </Grid>
 </UserControl>

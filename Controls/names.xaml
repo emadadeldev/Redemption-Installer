@@ -11,16 +11,21 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="- فريق العمل -" Style="{StaticResource title}" IsVisibleChanged="TextBlock_IsVisibleChanged" LayoutUpdated="TextBlock_LayoutUpdated" Initialized="TextBlock_Initialized"/>
+        <TextBlock Grid.Row="0" Text="- فريق Redemption -"
+                   Style="{StaticResource title}" 
+                   Foreground="Red"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   IsVisibleChanged="TextBlock_IsVisibleChanged"
+                   LayoutUpdated="TextBlock_LayoutUpdated"
+                   Initialized="TextBlock_Initialized"/>
 
-        <Separator Margin="0 0 0 15" Grid.Row="1"/>
 
 
-        <ScrollViewer Height="auto"  Grid.Row="2" Width="auto" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Height="auto"  Grid.Row="1" Width="auto" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
 
 
             <StackPanel HorizontalAlignment="Stretch">
@@ -38,7 +43,7 @@
                            FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="جرافيك المثبت و برمجة"
+                <TextBlock Style="{StaticResource title}" Text="شعار المثبت و برمجة"
                            FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="αпɢεʟα" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
@@ -51,7 +56,7 @@
                 <TextBlock Style="{StaticResource names}" Text="Juhayman11" TextAlignment="Center"/>
 
                 <TextBlock Style="{StaticResource title}" Text="شكر خاص للأعضاء السابقين"
-                           FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Just_mary" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Rimor" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="JinxXCX" TextAlignment="Center"/>

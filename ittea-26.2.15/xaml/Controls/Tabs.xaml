@@ -1,0 +1,350 @@
+<!-- TabControl -->
+<TabControl Name="taps" Grid.Row="1" SelectedIndex="1">
+
+<!-- Whats New Tab -->
+    <TabItem Name="WhatsNewTab">
+        <TabItem.Header>
+            <Grid>
+                <TextBlock Text="itt" FontFamily="Arial" FontWeight="Bold" FontSize="50" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock Name="hotdot" Text="🎉" FontSize="14" HorizontalAlignment="Right" Visibility="Hidden" Padding="0,0,0,67" Style="{StaticResource BlinkingDotStyle}" />
+            </Grid>
+        </TabItem.Header><!-- Whats New Content -->
+        <Border Background="transparent" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions><!-- Title -->
+                <StackPanel x:Name="MainStackPanel" Background="Transparent" Orientation="Vertical" Margin="25,25,0,0">
+                    <Grid Background="Transparent">
+                        <StackPanel>
+                            <TextBlock Name="title" FontSize="20" Text="What&apos;s New" Foreground="{DynamicResource SecondaryTextColor}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                            <TextBlock Name="date" Visibility="Hidden" Margin="5,5,0,0" FontSize="12" Text="8/29/2024" Foreground="{DynamicResource SecondaryTextColor}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel><!-- Content -->
+                <Grid Grid.Row="1" Background="Transparent" Margin="25,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <ScrollViewer Name="ScrollViewer" VerticalScrollBarVisibility="Auto">
+                        <StackPanel><!-- UpdateContent --></StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Border>
+    </TabItem>
+
+    <!-- Apps Tab -->
+    <TabItem Name="apps" Header="{Binding apps}" Tag="apps">
+        <TabItem.HeaderTemplate>
+            <DataTemplate>
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="📦" FontSize="18" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding}" FontSize="12" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </DataTemplate>
+        </TabItem.HeaderTemplate>
+
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Apps Category -->
+            <ComboBox Name="AppsCategory" Grid.Row="0" SelectedIndex="0" Width="Auto" VerticalAlignment="Center" HorizontalAlignment="Center" VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" IsReadOnly="True">
+                <ComboBoxItem Tag="All">
+                    <TextBlock>
+                        <Run Text="🏷 "/>
+                        <Run Text="{Binding all}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Web Browsers">
+                    <TextBlock>
+                        <Run Text="🌐 "/>
+                        <Run Text="{Binding web browsers}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Media">
+                    <TextBlock>
+                        <Run Text="🎬 "/>
+                        <Run Text="{Binding media}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Media Tools">
+                    <TextBlock>
+                        <Run Text="🎚 "/>
+                        <Run Text="{Binding media tools}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Documents">
+                    <TextBlock>
+                        <Run Text="📃 "/>
+                        <Run Text="{Binding documents}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Compression">
+                    <TextBlock>
+                        <Run Text="📀 "/>
+                        <Run Text="{Binding compression}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Communication">
+                    <TextBlock>
+                        <Run Text="📞 "/>
+                        <Run Text="{Binding communication}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="File Sharing">
+                    <TextBlock>
+                        <Run Text="📁 "/>
+                        <Run Text="{Binding file sharing}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Imaging">
+                    <TextBlock>
+                        <Run Text="📷 "/>
+                        <Run Text="{Binding imaging}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Gaming">
+                    <TextBlock>
+                        <Run Text="🎮 "/>
+                        <Run Text="{Binding gaming}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Utilities">
+                    <TextBlock>
+                        <Run Text="🔨 "/>
+                        <Run Text="{Binding utilities}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Disk Tools">
+                    <TextBlock>
+                        <Run Text="💽 "/>
+                        <Run Text="{Binding disk tools}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Development">
+                    <TextBlock>
+                        <Run Text="👩‍💻 "/>
+                        <Run Text="{Binding development}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Security">
+                    <TextBlock>
+                        <Run Text="🛡 "/>
+                        <Run Text="{Binding security}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Portable">
+                    <TextBlock>
+                        <Run Text="💼 "/>
+                        <Run Text="{Binding portable}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Runtimes">
+                    <TextBlock>
+                        <Run Text="📈 "/>
+                        <Run Text="{Binding runtimes}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Drivers">
+                    <TextBlock>
+                        <Run Text="🔌 "/>
+                        <Run Text="{Binding drivers}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+            </ComboBox>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+
+                <Grid HorizontalAlignment="Center" Margin="10">
+
+                    <ItemsControl Name="AppsListView">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel IsItemsHost="True"
+                                        Margin="5"
+                                        HorizontalAlignment="Center"
+                                        />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border Background="{DynamicResource SecondaryPrimaryBackgroundColor}"
+                                        CornerRadius="5"
+                                        Padding="10"
+                                        Margin="5"
+                                        BorderBrush="{DynamicResource BorderBrushColor}"
+                                        BorderThickness="1.2">
+
+                                        <Grid>
+
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <CheckBox
+                                                Grid.Row="0"
+                                                Content="{Binding Content}"
+                                                IsChecked="{Binding IsChecked}"
+                                                ToolTip="{Binding Description}"
+                                                FontSize="14"
+                                                FontWeight="SemiBold"
+                                                HorizontalContentAlignment="Stretch"/>
+                                        </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+    </TabItem>
+
+    <!-- Tweaks Tab -->
+    <TabItem x:Name="tweeksTab" Header="{Binding tweaks}" Tag="tweaks">
+        <TabItem.HeaderTemplate>
+            <DataTemplate>
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="🛠" FontSize="18" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding}" FontSize="12" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                </StackPanel>
+            </DataTemplate>
+        </TabItem.HeaderTemplate>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Tweaks Category -->
+            <ComboBox Name="TwaeksCategory" Grid.Row="0" SelectedIndex="0" Width="Auto" VerticalAlignment="Center" HorizontalAlignment="Center" VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" IsReadOnly="True" Visibility="Collapsed">
+                <ComboBoxItem Tag="all">
+                    <TextBlock>
+                        <Run Text="🏷 "/>
+                        <Run Text="{Binding all}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Privacy">
+                    <TextBlock>
+                        <Run Text="🔒 "/>
+                        <Run Text="{Binding privacy}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Fixer">
+                    <TextBlock>
+                        <Run Text="🔧 "/>
+                        <Run Text="{Binding fixer}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Performance">
+                    <TextBlock>
+                        <Run Text="⚡ "/>
+                        <Run Text="{Binding performance}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Personalization">
+                    <TextBlock>
+                        <Run Text="🎨 "/>
+                        <Run Text="{Binding personalization}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Power">
+                    <TextBlock>
+                        <Run Text="🔋 "/>
+                        <Run Text="{Binding power}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Protection">
+                    <TextBlock>
+                        <Run Text="🛡 "/>
+                        <Run Text="{Binding protection}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Classic">
+                    <TextBlock>
+                        <Run Text="🕰 "/>
+                        <Run Text="{Binding classic}"/>
+                    </TextBlock>
+                </ComboBoxItem>
+            </ComboBox>
+
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+
+                <Grid HorizontalAlignment="Center" Margin="10">
+
+                    <ItemsControl Name="TweaksListView">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel IsItemsHost="True"
+                                        Margin="5"
+                                        HorizontalAlignment="Center"
+                                        />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border Background="{DynamicResource SecondaryPrimaryBackgroundColor}"
+                                        CornerRadius="5"
+                                        Padding="10"
+                                        Margin="5"
+                                        BorderBrush="{DynamicResource BorderBrushColor}"
+                                        BorderThickness="1.2">
+
+                                        <StackPanel>
+
+                                            <CheckBox
+                                                Grid.Row="0"
+                                                Content="{Binding Content}"
+                                                IsChecked="{Binding IsChecked}"
+                                                ToolTip="{Binding Description}"
+                                                FontSize="14"
+                                                FontWeight="SemiBold"
+                                                HorizontalContentAlignment="Stretch"/>
+
+                                                <TextBlock Text="{Binding Requires}" Margin="5" FontSize="12" FontFamily="Segoe UI Emoji" Foreground="{DynamicResource SecondaryTextColor}"/>
+
+                                        </StackPanel>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </TabItem>
+
+    <!-- Settings Tab -->
+    <TabItem x:Name="SettingsTab" Header="{Binding settings}">
+        <TabItem.HeaderTemplate>
+            <DataTemplate>
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="⚙" FontSize="18" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding}" FontSize="12" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </DataTemplate>
+        </TabItem.HeaderTemplate>
+        <ListView Name="SettingsList" AlternationCount="2">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel><!-- {{Settings}} -->
+        </ListView>
+    </TabItem>
+</TabControl>

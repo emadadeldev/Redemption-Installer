@@ -32,7 +32,7 @@
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
-                <ColumnDefinition Width="550"/>
+                <ColumnDefinition Width="1.3*"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
@@ -42,54 +42,47 @@
             </Grid.RowDefinitions>
 
             <TextBlock Text="×" 
-                MouseLeftButtonDown="CloseBtn"
-                Grid.Column="1"
-                Cursor="Hand"
-                Foreground="Red"
-                FontSize="30"
+                       MouseLeftButtonDown="CloseBtn"
+                       Grid.Column="1"
+                       Cursor="Hand"
+                       Foreground="Red"
+                       FontSize="30"
                        Padding="25 0 25 0"
-                TextAlignment="Center"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Center" />
+                       TextAlignment="Center"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center" />
 
-            <!--Content-->
-            <Grid Grid.Column="1" Grid.Row="1" Width="488">
-                <local:names x:Name="_names" Padding="0 0 25 0" Visibility="Collapsed"/>
-                <local:legal x:Name="_legal" Padding="0 0 25 0" Visibility="Collapsed"/>
-                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Collapsed"/>
-                <local:welcome x:Name="_welcome" Padding="0 0 25 0" Visibility="Visible"/>
-                <local:download x:Name="_download" Padding="0 0 25 0" Visibility="Collapsed"/>
+            <Grid Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <local:names x:Name="_names" Padding="0 0 0 0" Visibility="Collapsed"/>
+                <local:legal x:Name="_legal" Padding="0 0 0 0" Visibility="Collapsed"/>
+                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Visible"/>
+                <local:welcome x:Name="_welcome" Padding="0 0 0 0" Visibility="Collapsed"/>
+                <local:download x:Name="_download" Padding="0 0 0 0" Visibility="Collapsed"/>
             </Grid>
-            <!--Content-->
 
             <StackPanel Margin="20" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Grid.Column="1">
-
                 <Button Content="رجوع"
-               Margin="0"
-               x:Name="_back"
-                        Visibility="Collapsed"
-               HorizontalAlignment="Right" 
-               Height="50"  Width="120" Background="Black">
+                        Margin="0"
+                        x:Name="_back"
+                        Click="_back_Click"
+                        HorizontalAlignment="Right" 
+                        Height="50"  Width="120">
                     <Button.OpacityMask>
                         <ImageBrush ImageSource="/assets/bg.png"/>
                     </Button.OpacityMask>
                 </Button>
 
                 <Button Content="التالي"
-               Margin="0"
-               x:Name="_next"
-                        Visibility="Visible"
-               HorizontalAlignment="Right" 
-               Height="50"  Width="120" Background="Black">
+                        Margin="0"
+                        x:Name="_next"
+                        Click="_next_Click"
+                        HorizontalAlignment="Right" 
+                        Height="50"  Width="120">
                     <Button.OpacityMask>
                         <ImageBrush ImageSource="/assets/bg.png"/>
                     </Button.OpacityMask>
                 </Button>
-
-
             </StackPanel>
-
         </Grid>
     </Border>
-
 </Window>

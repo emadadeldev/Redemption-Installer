@@ -9,12 +9,13 @@
     <Grid>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="229.2"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
 
-        <StackPanel Grid.Row="0" Orientation="Vertical">
+        <StackPanel Grid.Row="0" Orientation="Vertical" Grid.RowSpan="2">
 
             <Border Style="{StaticResource CardStyle}">
                 <Grid>
@@ -24,16 +25,13 @@
                     </Grid.ColumnDefinitions>
 
                     <ComboBox Grid.Column="0"
-                              
                         x:Name="_subtitlesfont"
                         SelectedIndex="0"
                         Width="150"
                         HorizontalAlignment="Left"
                         Foreground="White">
-
                         <ComboBoxItem Content="Arial"/>
                         <ComboBoxItem Content="Cario"/>
-
                     </ComboBox>
 
                     <TextBlock Grid.Column="1"
@@ -57,13 +55,13 @@
                     </Grid.ColumnDefinitions>
 
                     <ComboBox Grid.Column="0"
-                        x:Name="_SubtitlesColor"
+                        x:Name="_subtitlesColor"
                         Width="150"
                         SelectedIndex="0"
                         HorizontalAlignment="Left"
                         Foreground="White">
-                        <ComboBoxItem Content="لا"/>
                         <ComboBoxItem Content="نعم"/>
+                        <ComboBoxItem Content="لا"/>
                     </ComboBox>
 
                     <TextBlock Grid.Column="1"
@@ -75,10 +73,7 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Row="1"  x:Name="_bgSubtitlesPreview" Height="100" Width="510">
-                <Border.Background>
-                    <ImageBrush ImageSource="/assets/bg.png"/>
-                </Border.Background>
+            <Border Grid.Row="1"  x:Name="_bgSubtitlesPreview" Height="100" Width="510" Background="Black">
                 <TextBlock FontSize="22" 
                            x:Name="_fontPreview"
                            VerticalAlignment="Center"
@@ -90,7 +85,7 @@
                            TextAlignment="Center">
         
                     نحن لصوص في عالم لا يريدنا بعد الآن.
-                    
+
                 </TextBlock>
             </Border>
 
