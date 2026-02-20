@@ -10,7 +10,7 @@
         WindowStartupLocation="CenterScreen"
         AllowsTransparency="True"
         FlowDirection="RightToLeft"
-        Title="MainWindow" Height="600" Width="800">
+        Title="MainWindow" Height="400" Width="800">
     <Grid Background="Black">
         <Border>
 
@@ -19,7 +19,7 @@
             </Border.Background>
 
 
-            <TextBlock Text="يتم تحديث المثبت...." Foreground="White" FontSize="20" TextAlignment="Center" x:Name="_updateText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <TextBlock Text="يتم تحديث المثبت يرجى الانتظار..." Foreground="White" FontSize="25" TextAlignment="Center" x:Name="_updateText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
     </Grid>
 </Window>

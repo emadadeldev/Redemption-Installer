@@ -5,8 +5,6 @@ VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Installer", "Installer.csproj", "{A8B5BCCD-07E4-4B5D-B93E-C87E265B86FB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Updater", "Updater\Updater.csproj", "{15ADED3C-EED9-46ED-92C3-882D2C22A0AA}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,10 +15,6 @@ Global
 		{A8B5BCCD-07E4-4B5D-B93E-C87E265B86FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A8B5BCCD-07E4-4B5D-B93E-C87E265B86FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A8B5BCCD-07E4-4B5D-B93E-C87E265B86FB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{15ADED3C-EED9-46ED-92C3-882D2C22A0AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{15ADED3C-EED9-46ED-92C3-882D2C22A0AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{15ADED3C-EED9-46ED-92C3-882D2C22A0AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{15ADED3C-EED9-46ED-92C3-882D2C22A0AA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
