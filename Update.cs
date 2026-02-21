@@ -48,7 +48,7 @@ namespace Installer
             }
             catch (Exception ex)
             {
-                MessageBox.Show("خطأ أثناء التحقق من التحديث:\n" + ex.Message);
+                MessageBox.Show("يتم صيانة المثبت حاليا حاول لاحقا");
             }
 
             return false;

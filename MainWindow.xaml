@@ -12,79 +12,112 @@
         WindowStartupLocation="CenterScreen"
         Background="Transparent"
         Title="MainWindow"
-        Height="540" Width="960">
+        Height="540"
+        Width="960">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome
-            CaptionHeight="20"        
-            CornerRadius="0"
-            GlassFrameThickness="0"
-            UseAeroCaptionButtons="False"/>
+        <WindowChrome CaptionHeight="20"
+                      CornerRadius="0"
+                      GlassFrameThickness="0"
+                      UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
-    <Border BorderThickness="1" CornerRadius="15" BorderBrush="Red">
+    <!-- عنصر واحد فقط داخل الـ Window -->
+    <Grid>
 
-        <Border.Background>
-            <ImageBrush ImageSource="Assets/wall.png" Stretch="Fill"/>
-        </Border.Background>
+        <!-- المحتوى الأساسي -->
+        <Border BorderThickness="1"
+                CornerRadius="15"
+                BorderBrush="Red">
 
-        <Grid>
+            <Border.Background>
+                <ImageBrush ImageSource="Assets/wall.png"
+                            Stretch="Fill"/>
+            </Border.Background>
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition Width="1.3*"/>
-            </Grid.ColumnDefinitions>
+            <Grid>
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="120"/>
-            </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="1.3*"/>
+                </Grid.ColumnDefinitions>
 
-            <TextBlock Text="×" 
-                       MouseLeftButtonDown="CloseBtn"
-                       Grid.Column="1"
-                       Cursor="Hand"
-                       Foreground="Red"
-                       FontSize="30"
-                       Padding="25 0 25 0"
-                       TextAlignment="Center"
-                       HorizontalAlignment="Right"
-                       VerticalAlignment="Center" />
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="120"/>
+                </Grid.RowDefinitions>
 
-            <Grid Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <local:names x:Name="_names" Padding="0 0 0 0" Visibility="Collapsed"/>
-                <local:legal x:Name="_legal" Padding="0 0 0 0" Visibility="Collapsed"/>
-                <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Collapsed"/>
-                <local:welcome x:Name="_welcome" Padding="0 0 0 0" Visibility="Collapsed"/>
-                <local:download x:Name="_download" Padding="0 0 0 0" Visibility="Collapsed"/>
-                <local:thankyou x:Name="_thankyou" Padding="0 0 0 0" Visibility="Collapsed"/>
+                <TextBlock Text="×"
+                           MouseLeftButtonDown="CloseBtn"
+                           Grid.Column="1"
+                           Cursor="Hand"
+                           Foreground="Red"
+                           FontSize="30"
+                           Padding="25 0 25 0"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"/>
+
+                <Grid Grid.Column="1"
+                      Grid.Row="1">
+
+                    <local:names x:Name="_names" Visibility="Collapsed"/>
+                    <local:legal x:Name="_legal" Visibility="Collapsed"/>
+                    <local:options x:Name="_options" Padding="0 0 25 0" Visibility="Collapsed"/>
+                    <local:welcome x:Name="_welcome" Visibility="Collapsed"/>
+                    <local:download x:Name="_download" Visibility="Collapsed"/>
+                    <local:thankyou x:Name="_thankyou" Visibility="Collapsed"/>
+
+                </Grid>
+
+                <StackPanel Margin="20"
+                            Orientation="Horizontal"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            HorizontalAlignment="Right">
+
+                    <Button Content="رجوع"
+                            x:Name="_back"
+                            Click="_back_Click"
+                            Height="50"
+                            Width="120">
+                        <Button.OpacityMask>
+                            <ImageBrush ImageSource="/assets/bg.png"/>
+                        </Button.OpacityMask>
+                    </Button>
+
+                    <Button Content="التالي"
+                            x:Name="_next"
+                            Click="_next_Click"
+                            Height="50"
+                            Width="120">
+                        <Button.OpacityMask>
+                            <ImageBrush ImageSource="/assets/bg.png"/>
+                        </Button.OpacityMask>
+                    </Button>
+
+                </StackPanel>
 
             </Grid>
+        </Border>
 
-            <StackPanel Margin="20" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Grid.Column="1">
-                <Button Content="رجوع"
-                        Margin="0"
-                        x:Name="_back"
-                        Click="_back_Click"
-                        HorizontalAlignment="Right" 
-                        Height="50"  Width="120">
-                    <Button.OpacityMask>
-                        <ImageBrush ImageSource="/assets/bg.png"/>
-                    </Button.OpacityMask>
-                </Button>
+        <Grid x:Name="_Overlay"
+              Background="#CC000000"
+              Visibility="Visible"
+              Panel.ZIndex="9999">
 
-                <Button Content="التالي"
-                        Margin="0"
-                        x:Name="_next"
-                        Click="_next_Click"
-                        HorizontalAlignment="Right" 
-                        Height="50"  Width="120">
-                    <Button.OpacityMask>
-                        <ImageBrush ImageSource="/assets/bg.png"/>
-                    </Button.OpacityMask>
-                </Button>
-            </StackPanel>
+            <TextBlock x:Name="_tipText" Text="انتظر لحظة..."
+                       Foreground="White"
+                       FontSize="40"
+                       Width="555"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       FlowDirection="RightToLeft"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
         </Grid>
-    </Border>
+
+    </Grid>
+
 </Window>

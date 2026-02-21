@@ -5,6 +5,9 @@
 
     <Application.Resources>
 
+
+
+
         <Style x:Key="title" TargetType="TextBlock">
             <Setter Property="Text" Value="هذا نص تجريبي"/>
                 <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -23,7 +26,7 @@
             <Setter Property="TextAlignment" Value="Left"/>
             <Setter Property="FlowDirection" Value="RightToLeft"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="60 0 60 0"/>
             <Setter Property="Foreground" Value="WhiteSmoke"/>

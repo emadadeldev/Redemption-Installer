@@ -58,7 +58,7 @@ namespace Installer.Controls
 
                 prog.Value = 0;
                 prog.Visibility = Visibility.Visible;
-                _loadingText.Text = "..جاري تنزيل أحدث نسخة من التعريب";
+                _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب..";
 
                 string url = "https://github.com/emadadeldev/rdr2ar/releases/latest/download/lml.zip";
                 string zipFilePath = Path.Combine(Path.GetTempPath(), "lml.zip");
@@ -84,7 +84,8 @@ namespace Installer.Controls
                 downloadFailed = true;
                 downloadCompleted = false;
                 main._next.IsEnabled = true;
-                _loadingText.Text = "فشل التحميل، اضغط التالي لإعادة المحاولة";
+                _loadingText.Text = "فشل التحميل،";
+                main._next.Content = "تنزيل";
             }
             finally
             {

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Reflection;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -45,6 +44,7 @@ namespace Installer
     {
         private int currentPage = 0;
         private List<PageInfo> pages;
+        private string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
 
         private string[] quotes =
         {
@@ -56,6 +56,18 @@ namespace Installer
         public MainWindow()
         {
             InitializeComponent();
+
+            string exePath = Path.Combine(GameFolder, "RDR2.exe");
+
+            if (!File.Exists(exePath))
+            {
+                _tipText.Text = "من فضلك انقل المثبت الى فولدر اللعبة وقم بتشغيله مجددا";
+                return;
+            }
+            else
+            {
+                _Overlay.Visibility = Visibility.Hidden;
+            }
 
             // Events
             _legal._agree.Checked += _agree_Checked;
@@ -121,7 +133,7 @@ namespace Installer
         }
 
         // عرض الصفحة الحالية
-        private void ShowPage(int pageIndex)
+        public void ShowPage(int pageIndex)
         {
             if (pageIndex < 0 || pageIndex >= pages.Count) return;
 
