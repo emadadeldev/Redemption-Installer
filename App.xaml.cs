@@ -6,7 +6,7 @@ namespace Installer
     {
         private Update updater = new Update();
 
-        protected override async void OnStartup(System.Windows.StartupEventArgs e)
+        protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
@@ -14,8 +14,12 @@ namespace Installer
 
             if (!updated)
             {
-                MainWindow main = new MainWindow();
-                main.Show();
+                SplashWindow splash = new SplashWindow();
+                splash.Show();
+            }
+            else
+            {
+                Shutdown();
             }
         }
     }

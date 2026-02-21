@@ -10,7 +10,7 @@ namespace Installer
 {
     internal class Update
     {
-        private const string VerUrl = "https://raw.githubusercontent.com/emadadeldev/Redemption-Installer/refs/heads/main/ver.txt";
+        private const string VerUrl = "https://raw.githubusercontent.com/emadadeldev/apitest/refs/heads/main/ver.txt";
         private const string officialLink = "https://github.com/emadadeldev/Redemption-Installer/releases/latest";
 
         public async Task<bool> CheckAndRunUpdaterAsync()
