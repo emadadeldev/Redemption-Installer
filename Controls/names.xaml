@@ -14,18 +14,38 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <Grid Grid.Row="1" ClipToBounds="True" VerticalAlignment="Center">
+            <StackPanel x:Name="Section1" Opacity="0" HorizontalAlignment="Center">
+                <TextBlock Text="تعريب وتدقيق" Style="{StaticResource title}"/>
+                <TextBlock Text="RAGER" Style="{StaticResource names}"/>
+                <TextBlock Text="AbuLafi" Style="{StaticResource names}"/>
+                <TextBlock Text="KOBY" Style="{StaticResource names}"/>
+                <TextBlock Text="Haidara" Style="{StaticResource names}"/>
+                <TextBlock Text="Karar.iraq" Style="{StaticResource names}"/>
+                <TextBlock Text="Mska Flash" Style="{StaticResource names}"/>
+            </StackPanel>
+
+            <StackPanel x:Name="Section2" Opacity="0" HorizontalAlignment="Center">
+                <TextBlock Text="برمجة و تعديل محرك اللعبة" Style="{StaticResource title}"/>
+                <TextBlock Text="عماد عادل" Style="{StaticResource names}"/>
+            </StackPanel>
+
+            <StackPanel x:Name="Section3" Opacity="0" HorizontalAlignment="Center">
+                <TextBlock Text="شعار المثبت و برمجة" Style="{StaticResource title}"/>
+                <TextBlock Text="αпɢεʟα" FontSize="18" Style="{StaticResource names}"/>
+                <TextBlock Text="عماد عادل" FontSize="18" Style="{StaticResource names}"/>
+            </StackPanel>
+
+        </Grid>
+
         <TextBlock Grid.Row="0" Text="- فريق Redemption -"
                    Style="{StaticResource title}" 
                    Foreground="Red"
                    FontSize="25"
                    FontWeight="Bold"
-                   IsVisibleChanged="TextBlock_IsVisibleChanged"
-                   LayoutUpdated="TextBlock_LayoutUpdated"
-                   Initialized="TextBlock_Initialized"/>
+                  />
 
-
-
-        <ScrollViewer Height="auto"  Grid.Row="1" Width="auto" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Height="auto"  Grid.Row="1" Width="auto" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" x:Name="scrollnames" Visibility="Hidden">
 
 
             <StackPanel HorizontalAlignment="Stretch">

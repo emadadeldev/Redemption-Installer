@@ -48,7 +48,7 @@ namespace Installer
             }
             catch (Exception ex)
             {
-                MessageBox.Show("يتم صيانة المثبت حاليا حاول لاحقا");
+                //MessageBox.Show("يتم صيانة المثبت حاليا حاول لاحقا");
             }
 
             return false;

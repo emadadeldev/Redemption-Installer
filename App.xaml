@@ -13,7 +13,7 @@
                 <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
             <Setter Property="FontSize" Value="20"/>
-            <Setter Property="Margin" Value="0 0 0 25"/>
+            <Setter Property="Margin" Value="0 0 0 8"/>
             <Setter Property="FlowDirection" Value="RightToLeft"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="Orange"/>
@@ -28,13 +28,13 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="60 0 60 0"/>
             <Setter Property="Foreground" Value="WhiteSmoke"/>
         </Style>
         
 
         <Style x:Key="names" TargetType="TextBlock">
             <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="Foreground" Value="WhiteSmoke"/>
             <Setter Property="TextAlignment" Value="Center"/>

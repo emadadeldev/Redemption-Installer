@@ -53,8 +53,6 @@ namespace Installer.Controls
                 CopyFolder(colorMap[colorIndex], destColorDir);
             }
 
-            //debug
-            MessageBox.Show("تم تطبيق الخط واللون بنجاح!");
             return true;
         }
 

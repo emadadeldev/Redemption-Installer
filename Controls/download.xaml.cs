@@ -84,7 +84,7 @@ namespace Installer.Controls
                 downloadFailed = true;
                 downloadCompleted = false;
                 main._next.IsEnabled = true;
-                _loadingText.Text = "فشل التحميل،";
+                _loadingText.Text = "فشل التحميل";
                 main._next.Content = "تنزيل";
             }
             finally
@@ -147,7 +147,6 @@ namespace Installer.Controls
                 {
                     string fullPath = Path.Combine(extractPath, entry.FullName);
 
-                    // إذا entry مجلد
                     if (string.IsNullOrEmpty(entry.Name))
                     {
                         Directory.CreateDirectory(fullPath);
@@ -156,7 +155,6 @@ namespace Installer.Controls
 
                     Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
 
-                    // إزالة أي خصائص تمنع الاستبدال
                     if (File.Exists(fullPath))
                         File.SetAttributes(fullPath, FileAttributes.Normal);
 

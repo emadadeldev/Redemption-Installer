@@ -28,7 +28,7 @@
             </TextBlock>
 
             <CheckBox Content="موافق"
-            Margin="0 25 69 0"
+            Margin="0 25 0 0"
             Grid.Row="2"
             x:Name="_agree"
             IsChecked="False"

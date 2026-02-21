@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.Remoting.Contexts;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -58,17 +59,7 @@ namespace Installer
         {
             InitializeComponent();
 
-            string exePath = Path.Combine(GameFolder, "RDR2.exe");
-
-            if (!File.Exists(exePath))
-            {
-                _tipText.Text = "من فضلك انقل المثبت الى فولدر اللعبة وقم بتشغيله مجددا";
-                return;
-            }
-            else
-            {
-                _Overlay.Visibility = Visibility.Hidden;
-            }
+       
 
             // Events
             _legal._agree.Checked += _agree_Checked;
@@ -77,60 +68,90 @@ namespace Installer
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
             _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
 
-            // تعريف الصفحات
-            pages = new List<PageInfo>
-            {
-                new PageInfo { Control = _welcome, NextEnabled = true, BackEnabled = false },
-
-                new PageInfo { Control = _names, NextEnabled = true },
-
-                new PageInfo { Control = _legal, NextEnabled = false, OnShow = LegalCheck ,NextContent = "تنزيل"  },
-
-
-                new PageInfo
+                pages = new List<PageInfo>
                 {
-                    Control = _download,
-                    NextEnabled = false,
-                    BackEnabled = false,
-                    BackVisible = false,
-                    NextContent = "التالي",
-                    OnShow = _download.StartDownload,
-                    OnNext = () => _download.Retry()
-                },
-                new PageInfo
-                {
-                    Control = _options,
-                    NextEnabled = true,
-                    BackEnabled = false,
-                    BackVisible = false,
-                    NextContent = "تطبيق",
-
-                    OnNext = () =>
+                    new PageInfo 
                     {
-                        _options.ApplyOptions_Click(); 
-                        return true;                   
-                    }
-                },
+                        Control = _welcome,
+                        NextEnabled = true,
+                        BackEnabled = false 
+                    
+                    },
 
-                 new PageInfo
-                {
-                    Control = _thankyou,
-                    NextEnabled = true,
-                    BackEnabled = false,
-                    BackVisible = false,
-                    NextContent = "شكرا لكم",
-                    OnNext = () =>
+                    new PageInfo
                     {
-                       Close();
-                        return true;         
-                    }
+                        Control = _names,
+                        NextEnabled = true,
+                        BackEnabled = false,
+                        OnShow = _names.StartCredits,    
+                        OnNext = () => _names.NextPressed()  
+                    },
 
-                },
+                    new PageInfo
+                    { 
+                        Control = _legal,
+                        NextEnabled = false,
+                        OnShow = LegalCheck,
+                        NextContent = "تنزيل"
+                    },
 
-            };
+                    new PageInfo
+                    {
+                        Control = _download,
+                        NextEnabled = false,
+                        BackEnabled = false,
+                        BackVisible = false,
+                        NextContent = "التالي",
+                        OnShow = _download.StartDownload,
+                        OnNext = () => _download.Retry()
+                    },
+                    new PageInfo
+                    {
+                        Control = _options,
+                        NextEnabled = true,
+                        BackEnabled = false,
+                        BackVisible = false,
+                        NextContent = "تطبيق",
+
+                        OnNext = () =>
+                        {
+                            _options.ApplyOptions_Click();
+                            return true;
+                        }
+                    },
+
+                     new PageInfo
+                    {
+                        Control = _thankyou,
+                        NextEnabled = true,
+                        BackEnabled = false,
+                        BackVisible = false,
+                        NextContent = "شكرا لكم",
+                        OnNext = () =>
+                        {
+                           Close();
+                            return true;
+                        }
+
+                    },
+
+                };
 
 
             ShowPage(currentPage);
+
+            string exePath = Path.Combine(GameFolder, "RDR2.exe");
+
+            if (!File.Exists(exePath))
+            {
+                _Overlay.Visibility = Visibility.Visible;
+                _tipText.Text = "من فضلك انقل المثبت الى فولدر اللعبة وقم بتشغيله مجددا";
+                return;
+            }
+            else
+            {
+                _Overlay.Visibility = Visibility.Hidden;
+            }
         }
 
         // عرض الصفحة الحالية
