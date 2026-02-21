@@ -207,8 +207,7 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <Resource Include="assets\cairo.TTF" />
-    <Resource Include="assets\fontello.ttf" />
-    <Resource Include="assets\SocialMediaCircled.ttf" />
+    <Resource Include="assets\icomoon.ttf" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
@@ -221,9 +220,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="assets\wall.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="assets\back.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="assets\bg.png" />
@@ -239,12 +235,6 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="assets\1.png" />
-    <Resource Include="assets\paypal.png" />
-    <Resource Include="assets\rt.png" />
-    <Resource Include="assets\x.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

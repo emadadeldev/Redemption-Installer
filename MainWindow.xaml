@@ -97,13 +97,72 @@
                     </Button>
 
                 </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="15 0 0 0" Grid.Row="2" Grid.Column="0">
+
+                    <Border Background="Black"
+                        Style="{StaticResource icon}"
+                        MouseLeftButtonDown="Border_MouseLeftButtonDown"
+                        Cursor="Hand"
+                        Width="50"
+                        Height="50"
+                        CornerRadius="10"
+                        Margin="5">
+
+                        <TextBlock Text="&#xE901;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        
+                    </Border>
+
+                    <Border Background="Black"
+                        Style="{StaticResource icon}"
+                        MouseLeftButtonDown="Border_MouseLeftButtonDown"
+                        Cursor="Hand"
+                        Width="50"
+                        Height="50"
+                        CornerRadius="10"
+                        Margin="5">
+
+                        <TextBlock Text="&#xe902;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                    </Border>
+
+                    <!--DISCORD-->
+                    <Border Background="Black"
+                        Style="{StaticResource icon}"
+                        MouseLeftButtonDown="Border_MouseLeftButtonDown"
+                        Cursor="Hand"
+                        Width="50"
+                        Height="50"
+                        Tag="https://discord.gg/SM3zf8YPAv"
+                        CornerRadius="10"
+                        Margin="5">
+
+                        <TextBlock Text="&#xe900;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                    </Border>
+
+                    <!--Github-->
+                    <Border Background="Black"
+                      MouseLeftButtonDown="Border_MouseLeftButtonDown"
+                      Cursor="Hand"
+                      Style="{StaticResource icon}"
+                      Tag="https://github.com/emadadeldev"
+                      Width="50"
+                      Height="50"
+                      CornerRadius="10"
+                      Margin="5">
+
+                        <TextBlock Text="&#xe903;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                    </Border>
+
+                </StackPanel>
 
             </Grid>
         </Border>
 
         <Grid x:Name="_Overlay"
               Background="#CC000000"
-              Visibility="Visible"
+              Visibility="Hidden"
               Panel.ZIndex="9999">
 
             <TextBlock x:Name="_tipText" Text="انتظر لحظة..."
