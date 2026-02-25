@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using SharpVectors.Dom.Svg;
+using System.Xml;
+using Installer.Helpers;
 namespace Installer.Controls
 {
     /// <summary>
@@ -19,6 +22,10 @@ namespace Installer.Controls
         private bool isDownloading = false;
         private bool downloadCompleted = false;
         private bool downloadFailed = false;
+
+        public bool SubBG { get; private set; } = false;
+        public bool SubColor { get; private set; } = false;
+        public int Font { get; private set; } = 0;
 
 
         MainWindow main = Application.Current.Windows
@@ -38,6 +45,7 @@ namespace Installer.Controls
             prog.Value = 0;
         }
 
+
         public async void StartDownload()
         {
             if (isDownloading) return;
@@ -50,6 +58,68 @@ namespace Installer.Controls
                 return;
             }
 
+            string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/Subtitles/install.xml");
+            string remoteVersion = "5.0"; // النسخة الحالية على GitHub أو حسب تحديثك
+            string localVersion = null;
+
+            // التحقق من وجود الملف وقراءة النسخة و Metadata
+            if (File.Exists(localXmlPath))
+            {
+                try
+                {
+                    XmlDocument xmlDoc = new XmlDocument();
+                    xmlDoc.Load(localXmlPath);
+
+                    // قراءة النسخة
+                    XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
+                    if (versionNode != null)
+                        localVersion = versionNode.InnerText.Trim();
+
+                    XmlNode metadataNode = xmlDoc.SelectSingleNode("//EasyInstall/Metadata");
+                    if (metadataNode != null)
+                    {
+                        // Font
+                        var fontNode = metadataNode.SelectSingleNode("Font");
+                        if (fontNode != null && int.TryParse(fontNode.InnerText.Trim(), out int fontVal))
+                            Font = fontVal;
+
+                        // SubColor
+                        var subColorNode = metadataNode.SelectSingleNode("SubColor");
+                        if (subColorNode != null && bool.TryParse(subColorNode.InnerText.Trim(), out bool subColorVal))
+                            SubColor = subColorVal;
+
+                        // SubBG
+                        var subBGNode = metadataNode.SelectSingleNode("SubBG");
+                        if (subBGNode != null && bool.TryParse(subBGNode.InnerText.Trim(), out bool subBGVal))
+                            SubBG = subBGVal;
+                    }
+                }
+                catch
+                {
+                    localVersion = null;
+                }
+            }
+
+            // مقارنة النسخة
+            if (localVersion != null)
+            {
+                if (localVersion == remoteVersion)
+                {
+                    _loadingText.Text = "لا يتوفر أي تحديث";
+                    main._next.IsEnabled = true;
+                    return;
+                }
+                else
+                {
+                    _loadingText.Text = "يوجد تحديث جاري التنزيل...";
+                }
+            }
+            else
+            {
+                _loadingText.Text = "جاري تنزيل احدث نسخة من التعريب";
+            }
+
+            // بدء التحميل والتثبيت
             try
             {
                 isDownloading = true;
@@ -58,12 +128,10 @@ namespace Installer.Controls
 
                 prog.Value = 0;
                 prog.Visibility = Visibility.Visible;
-                _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب..";
 
                 string url = "https://github.com/emadadeldev/rdr2ar/releases/latest/download/lml.zip";
-                string zipFilePath = Path.Combine(Path.GetTempPath(), "lml.zip");
+                zipFilePath = Path.Combine(Path.GetTempPath(), "lml.zip");
 
-                // تحميل الملف
                 await DownloadFileAsync(url, zipFilePath);
 
                 _loadingText.Text = "...جاري التثبيت";
@@ -84,7 +152,7 @@ namespace Installer.Controls
                 downloadFailed = true;
                 downloadCompleted = false;
                 main._next.IsEnabled = true;
-                _loadingText.Text = "فشل التحميل";
+                _loadingText.Text = "فشل التحميل، يتم صيانة السيرفر حاليا حاول في وقت لاحق";
                 main._next.Content = "تنزيل";
             }
             finally
@@ -160,6 +228,16 @@ namespace Installer.Controls
 
                     entry.ExtractToFile(fullPath, true);
                 }
+            }
+
+            // keep user options
+            if (SubBG)
+            {
+                Helper.RenameSubtitle(0);
+            }
+            else
+            {
+                Helper.RenameSubtitle(1);
             }
         }
 

@@ -300,17 +300,5 @@ namespace Installer
             if (result == MessageBoxResult.Yes)
                 Close();
         }
-
-        private void Border_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            if (sender is Border border && border.Tag is string url)
-            {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = url,
-                    UseShellExecute = true
-                });
-            }
-        }
     }
 }

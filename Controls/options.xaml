@@ -57,7 +57,7 @@
                     <ComboBox Grid.Column="0"
                         x:Name="_subtitlesColor"
                         Width="150"
-                        SelectedIndex="1"
+                        SelectedIndex="0"
                         HorizontalAlignment="Left"
                         Foreground="White">
                         <ComboBoxItem Content="نعم"/>
@@ -82,7 +82,7 @@
 
                     <ComboBox Grid.Column="0"
                         x:Name="_subBox"
-                        SelectedIndex="1"
+                        SelectedIndex="0"
                         Width="150"
                         HorizontalAlignment="Left"
                         Foreground="White">

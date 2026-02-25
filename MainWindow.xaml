@@ -72,25 +72,9 @@
                 </StackPanel>
 
                 <!-- أيقونات الشبكات -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="15 20 0 0" Grid.Row="2" Grid.Column="0">
-                    <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://discord.gg/SM3zf8YPAv" CornerRadius="10" Margin="5">
-                        <TextBlock Text="&#xE901;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Border>
-                    <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://twitter.com/redemption_rm" CornerRadius="10" Margin="5">
-                        <TextBlock Text="&#xe902;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Border>
-                    <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://discord.gg/SM3zf8YPAv" CornerRadius="10" Margin="5">
-                        <TextBlock Text="&#xe900;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Border>
-                    <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://github.com/emadadeldev" CornerRadius="10" Margin="5">
-                        <TextBlock Text="&#xe903;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Border>
+                <local:links Grid.Row="1" Margin="0 0 0 -25"  Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                    <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://rdr2rt.blogspot.com/" CornerRadius="10" Margin="5">
-                        <TextBlock Text="&#xe904;" FontSize="30" FontFamily="./Assets/#icomoon" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Border>
 
-                </StackPanel>
             </Grid>
         </Border>
 
