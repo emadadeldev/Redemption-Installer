@@ -9,8 +9,8 @@
     <Grid>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="229.2"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
@@ -57,7 +57,7 @@
                     <ComboBox Grid.Column="0"
                         x:Name="_subtitlesColor"
                         Width="150"
-                        SelectedIndex="0"
+                        SelectedIndex="1"
                         HorizontalAlignment="Left"
                         Foreground="White">
                         <ComboBoxItem Content="نعم"/>
@@ -70,6 +70,34 @@
                          Foreground="White"
                          VerticalAlignment="Center"
                          Margin="15 0 0 0"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox Grid.Column="0"
+                        x:Name="_subBox"
+                        SelectedIndex="1"
+                        Width="150"
+                        HorizontalAlignment="Left"
+                        Foreground="White">
+                        <ComboBoxItem Content="نعم"/>
+                        <ComboBoxItem Content="لا"/>
+                    </ComboBox>
+
+                    <TextBlock Grid.Column="1"
+                               
+                       Text="خلفية الحوارات"
+                       FontSize="18"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       Margin="15 0 0 0"/>
+
                 </Grid>
             </Border>
 

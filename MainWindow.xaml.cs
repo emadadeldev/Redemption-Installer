@@ -44,7 +44,7 @@ namespace Installer
 
     public partial class MainWindow : Window
     {
-        private int currentPage = 0;
+        private int currentPage = 4;
         private List<PageInfo> pages;
         private string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
 
@@ -52,7 +52,6 @@ namespace Installer
         {
             "اين ~x~(داتش)~x~!, اعتقد انه ذهب الى ~y~\"تاهيتي\"~y~",
             "اين (داتش)!, اعتقد انه ذهب الى \"تاهيتي\""
-
         };
 
         public MainWindow()
