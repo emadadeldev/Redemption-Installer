@@ -3,7 +3,6 @@ using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Diagnostics;
-using System.IO;
 using System.Windows;
 
 namespace Installer

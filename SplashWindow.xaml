@@ -1,23 +1,29 @@
 ﻿<Window x:Class="Installer.SplashWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Installer"
-        mc:Ignorable="d"
         Background="Transparent"
         WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         AllowsTransparency="True"
-        Title="SplashWindow" Height="450" Width="800">
-    <Grid>
+        Title="Redemption Team"
+        Height="450"
+        Width="800"
+        Icon="/assets/icon.ico">
+
+    <Border BorderBrush="Red"
+            BorderThickness="1.5"
+            CornerRadius="0"
+            Background="Black"
+            ClipToBounds="True">
+
         <Grid>
             <MediaElement Name="SplashVideo"
-                      Source="assets/intro.mp4"
-                      LoadedBehavior="Manual"
-                      UnloadedBehavior="Stop"
-                      Stretch="UniformToFill"
-                      MediaEnded="SplashVideo_MediaEnded"/>
+                          LoadedBehavior="Manual"
+                          UnloadedBehavior="Stop"
+                          Stretch="UniformToFill"
+                          MediaEnded="SplashVideo_MediaEnded"/>
         </Grid>
-    </Grid>
+
+    </Border>
+
 </Window>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Reflection;
 using System.Windows;
 
 namespace Installer
@@ -14,12 +15,17 @@ namespace Installer
 
         private void SplashWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            string videoPath = Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                "assets\\intro.mp4"
-            );
+            string tempVideo = Path.Combine(Path.GetTempPath(), "intro.mp4");
 
-            SplashVideo.Source = new Uri(videoPath);
+            var assembly = Assembly.GetExecutingAssembly();
+
+            using (Stream stream = assembly.GetManifestResourceStream("Installer.assets.intro.mp4"))
+            using (FileStream file = new FileStream(tempVideo, FileMode.Create, FileAccess.Write))
+            {
+                stream.CopyTo(file);
+            }
+
+            SplashVideo.Source = new Uri(tempVideo);
             SplashVideo.Play();
         }
 
