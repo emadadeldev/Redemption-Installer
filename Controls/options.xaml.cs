@@ -15,44 +15,27 @@ namespace Installer.Controls
 
         public bool ApplyOptions_Click()
         {
-            string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/Subtitles/install.xml");
-            int fontIndex = _subtitlesfont.SelectedIndex;
-            int colorIndex = _subtitlesColor.SelectedIndex;
-            int SubBoxIndex = _subBox.SelectedIndex;
+            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA");
 
             var fontMap = new Dictionary<int, string>
-    {
-        { 0, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/fonts/arial") },
-        { 1, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/fonts/opensans") },
-    };
-
-            var colorMap = new Dictionary<int, string>
-    {
-        { 0, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/colors/") },
-        { 1, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "options/nocolors/") },
-    };
-
-            string destFontDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/subtitles/");
-            string destColorDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/subtitles/");
-
-            if (fontMap.ContainsKey(fontIndex))
             {
-                Helper.CopyFolder(fontMap[fontIndex], destFontDir);
+                { 0, Path.Combine(tempDir, "fonts", "arial") },
+                { 1, Path.Combine(tempDir, "fonts", "opensans") },
+            };
+
+            string destDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/subtitles/");
+            Directory.CreateDirectory(destDir);
+
+            if (fontMap.ContainsKey(_subtitlesfont.SelectedIndex))
+            {
+                Helper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
             }
 
-            if (colorMap.ContainsKey(colorIndex))
-            {
-                Helper.CopyFolder(colorMap[colorIndex], destColorDir);
-            }
+            Helper.RenameSubtitle(_subBox.SelectedIndex);
+            Helper.RenameColors(_subtitlesColor.SelectedIndex);
 
-            Helper.RenameSubtitle(SubBoxIndex);
-
-            Helper.SaveUserSettingsToXml(
-                localXmlPath,
-                fontIndex,           
-                colorIndex,          
-                SubBoxIndex    
-            );
+            string localXmlPath = Path.Combine(destDir, "install.xml");
+            Helper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex, _subBox.SelectedIndex);
 
             return true;
         }

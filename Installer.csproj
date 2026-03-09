@@ -302,10 +302,9 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Resource Include="options\colors\install.xml" />
-    <Resource Include="options\fonts\arial\arial.txt" />
-    <Resource Include="options\fonts\opensans\opensans.txt" />
-    <Resource Include="options\nocolors\install.xml" />
+    <EmbeddedResource Include="options\colors\install.xml" />
+    <EmbeddedResource Include="options\fonts\arial\arial.txt" />
+    <EmbeddedResource Include="options\fonts\opensans\opensans.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

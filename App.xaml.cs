@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Installer.Helpers;
 
 namespace Installer
 {
@@ -10,10 +11,12 @@ namespace Installer
         {
             base.OnStartup(e);
 
+            //Check for updates
             bool updated = await updater.CheckAndRunUpdaterAsync();
 
             if (!updated)
             {
+                Helper.ExtractOptionsToTemp();
                 SplashWindow splash = new SplashWindow();
                 splash.Show();
             }

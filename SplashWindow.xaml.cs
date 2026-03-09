@@ -2,6 +2,7 @@
 using System.IO;
 using System.Reflection;
 using System.Windows;
+using Installer.Helpers;
 
 namespace Installer
 {

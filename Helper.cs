@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Reflection;
 using System.Xml;
 
 namespace Installer.Helpers
@@ -35,6 +36,34 @@ namespace Installer.Helpers
 
             string targetFile = subBoxIndex == 1 ? fileNo : fileYmt;
             string sourceFile = subBoxIndex == 1 ? fileYmt : fileNo;
+
+            try
+            {
+                if (File.Exists(sourceFile))
+                {
+                    if (File.Exists(targetFile))
+                        File.Delete(targetFile);
+
+                    File.Move(sourceFile, targetFile);
+                    Console.WriteLine($"Renamed to {Path.GetFileName(targetFile)}");
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error renaming file: " + ex.Message);
+            }
+        }
+
+        public static void RenameColors(int subBoxIndex)
+        {
+            string folderPath = "lml/RT/subtitles/";
+
+            string fileColor = Path.Combine(folderPath, "colors.xml");
+            string fileNo = Path.Combine(folderPath, "colors.no");
+
+            string targetFile = subBoxIndex == 1 ? fileNo : fileColor;
+            string sourceFile = subBoxIndex == 1 ? fileColor : fileNo;
 
             try
             {
@@ -104,6 +133,42 @@ namespace Installer.Helpers
             {
                 Console.WriteLine("فشل حفظ الاختيارات في install.xml: " + ex.Message);
             }
+        }
+
+        public static string ExtractOptionsToTemp()
+        {
+            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA");
+            Directory.CreateDirectory(tempDir);
+
+            var assembly = Assembly.GetExecutingAssembly();
+
+            foreach (var resourceName in assembly.GetManifestResourceNames())
+            {
+                if (resourceName.StartsWith("Installer.options"))
+                {
+                    string relativePath = resourceName.Substring("Installer.options.".Length);
+                    string[] parts = relativePath.Split('.');
+                    if (parts.Length < 2)
+                        continue;
+
+                    string fileName = parts[parts.Length - 2] + "." + parts[parts.Length - 1];
+
+                    string dir = tempDir;
+                    for (int i = 0; i < parts.Length - 2; i++)
+                        dir = Path.Combine(dir, parts[i]);
+
+                    if (!Directory.Exists(dir))
+                        Directory.CreateDirectory(dir);
+
+                    string outPath = Path.Combine(dir, fileName);
+
+                    using (var stream = assembly.GetManifestResourceStream(resourceName))
+                    using (var file = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                        stream.CopyTo(file);
+                }
+            }
+
+            return tempDir;
         }
     }
 }
