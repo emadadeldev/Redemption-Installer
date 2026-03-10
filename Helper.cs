@@ -29,30 +29,30 @@ namespace Installer.Helpers
 
         public static void RenameSubtitle(int subBoxIndex)
         {
-            string folderPath = "lml/replace/update/x64/data/ui/widgets/hud/feeds/subtitle/";
+            //string folderPath = "lml/replace/update/x64/data/ui/widgets/hud/feeds/subtitle/";
 
-            string fileYmt = Path.Combine(folderPath, "subtitle_template.ymt");
-            string fileNo = Path.Combine(folderPath, "subtitle_template.no");
+            //string fileYmt = Path.Combine(folderPath, "subtitle_template.ymt");
+            //string fileNo = Path.Combine(folderPath, "subtitle_template.no");
 
-            string targetFile = subBoxIndex == 1 ? fileNo : fileYmt;
-            string sourceFile = subBoxIndex == 1 ? fileYmt : fileNo;
+            //string targetFile = subBoxIndex == 1 ? fileNo : fileYmt;
+            //string sourceFile = subBoxIndex == 1 ? fileYmt : fileNo;
 
-            try
-            {
-                if (File.Exists(sourceFile))
-                {
-                    if (File.Exists(targetFile))
-                        File.Delete(targetFile);
+            //try
+            //{
+              //  if (File.Exists(sourceFile))
+               // {
+                  //  if (File.Exists(targetFile))
+                 //       File.Delete(targetFile);
 
-                    File.Move(sourceFile, targetFile);
-                    Console.WriteLine($"Renamed to {Path.GetFileName(targetFile)}");
+                   // File.Move(sourceFile, targetFile);
+                    //Console.WriteLine($"Renamed to {Path.GetFileName(targetFile)}");
 
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error renaming file: " + ex.Message);
-            }
+                //}
+           // }
+            //catch (Exception ex)
+            //{
+             //   Console.WriteLine("Error renaming file: " + ex.Message);
+            //}
         }
 
         public static void RenameColors(int subBoxIndex)
@@ -83,7 +83,7 @@ namespace Installer.Helpers
             }
         }
 
-        public static void SaveUserSettingsToXml(string xmlPath, int fontIndex, int subColorIndex, int subBGIndex)
+        public static void SaveUserSettingsToXml(string xmlPath, int fontIndex, int subColorIndex)
         {
             if (!File.Exists(xmlPath))
                 return;
@@ -115,17 +115,7 @@ namespace Installer.Helpers
                         newSubColor.InnerText = subColorIndex.ToString();
                         metadataNode.AppendChild(newSubColor);
                     }
-
-                    XmlNode subBGNode = metadataNode.SelectSingleNode("SubBG");
-                    if (subBGNode != null)
-                        subBGNode.InnerText = subBGIndex.ToString();
-                    else
-                    {
-                        XmlElement newSubBG = xmlDoc.CreateElement("SubBG");
-                        newSubBG.InnerText = subBGIndex.ToString();
-                        metadataNode.AppendChild(newSubBG);
-                    }
-
+                    
                     xmlDoc.Save(xmlPath);
                 }
             }
@@ -137,35 +127,34 @@ namespace Installer.Helpers
 
         public static string ExtractOptionsToTemp()
         {
-            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA");
+            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA/options/");
             Directory.CreateDirectory(tempDir);
 
             var assembly = Assembly.GetExecutingAssembly();
 
             foreach (var resourceName in assembly.GetManifestResourceNames())
             {
-                if (resourceName.StartsWith("Installer.options"))
-                {
-                    string relativePath = resourceName.Substring("Installer.options.".Length);
-                    string[] parts = relativePath.Split('.');
-                    if (parts.Length < 2)
-                        continue;
+                if (!resourceName.StartsWith("Installer.fonts"))
+                    continue;
 
-                    string fileName = parts[parts.Length - 2] + "." + parts[parts.Length - 1];
+                string relativePath = resourceName.Substring("Installer.".Length); // "fonts.arial.file.gfx"
 
-                    string dir = tempDir;
-                    for (int i = 0; i < parts.Length - 2; i++)
-                        dir = Path.Combine(dir, parts[i]);
+                string[] parts = relativePath.Split('.');
+                if (parts.Length < 2)
+                    continue;
 
-                    if (!Directory.Exists(dir))
-                        Directory.CreateDirectory(dir);
+                string fileName = parts[parts.Length - 2] + "." + parts[parts.Length - 1];
 
-                    string outPath = Path.Combine(dir, fileName);
+                string folderPath = string.Join(Path.DirectorySeparatorChar.ToString(), parts, 0, parts.Length - 2);
+                string dir = Path.Combine(tempDir, folderPath);
 
-                    using (var stream = assembly.GetManifestResourceStream(resourceName))
-                    using (var file = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                        stream.CopyTo(file);
-                }
+                Directory.CreateDirectory(dir);
+
+                string outPath = Path.Combine(dir, fileName);
+
+                using (var stream = assembly.GetManifestResourceStream(resourceName))
+                using (var file = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                    stream.CopyTo(file);
             }
 
             return tempDir;

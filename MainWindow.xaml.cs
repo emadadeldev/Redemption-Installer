@@ -44,7 +44,7 @@ namespace Installer
 
     public partial class MainWindow : Window
     {
-        private int currentPage = 4;
+        private int currentPage = 0;
         private List<PageInfo> pages;
         private string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
 
@@ -57,8 +57,6 @@ namespace Installer
         public MainWindow()
         {
             InitializeComponent();
-
-       
 
             // Events
             _legal._agree.Checked += _agree_Checked;
@@ -135,7 +133,6 @@ namespace Installer
                     },
 
                 };
-
 
             ShowPage(currentPage);
 

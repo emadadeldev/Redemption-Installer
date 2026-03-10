@@ -19,8 +19,8 @@ namespace Installer.Controls
 
             var fontMap = new Dictionary<int, string>
             {
-                { 0, Path.Combine(tempDir, "fonts", "arial") },
-                { 1, Path.Combine(tempDir, "fonts", "opensans") },
+                { 0, Path.Combine(tempDir, "options/fonts/", "arial") },
+                { 1, Path.Combine(tempDir, "options/fonts/", "opensans") },
             };
 
             string destDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/subtitles/");
@@ -31,11 +31,11 @@ namespace Installer.Controls
                 Helper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
             }
 
-            Helper.RenameSubtitle(_subBox.SelectedIndex);
+            //Helper.RenameSubtitle(_subBox.SelectedIndex);
             Helper.RenameColors(_subtitlesColor.SelectedIndex);
 
             string localXmlPath = Path.Combine(destDir, "install.xml");
-            Helper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex, _subBox.SelectedIndex);
+            Helper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex);
 
             return true;
         }

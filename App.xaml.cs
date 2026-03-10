@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Net.NetworkInformation;
+using System.Windows;
 using Installer.Helpers;
 
 namespace Installer
@@ -10,6 +11,13 @@ namespace Installer
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
+            bool isNetworkAvailable = NetworkInterface.GetIsNetworkAvailable();
+            if (!isNetworkAvailable)
+            {
+                MessageBox.Show("لا يوجد اتصال بالانترنت.");
+                return;
+            }
 
             //Check for updates
             bool updated = await updater.CheckAndRunUpdaterAsync();

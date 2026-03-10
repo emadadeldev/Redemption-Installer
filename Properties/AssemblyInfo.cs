@@ -11,9 +11,9 @@ using System.Windows;
 [assembly: AssemblyDescription("مثبت تعريب ريد ديد 2")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Emad Adel")]
-[assembly: AssemblyProduct("RDR2")]
-[assembly: AssemblyCopyright("Copyright ©  2026")]
-[assembly: AssemblyTrademark("")]
+[assembly: AssemblyProduct("Red Dead Redemption 2 Arabic Localization")]
+[assembly: AssemblyCopyright("Emad Adel Copyright ©  2026")]
+[assembly: AssemblyTrademark("Emad Adel")]
 [assembly: AssemblyCulture("")]
 
 // Setting ComVisible to false makes the types in this assembly not visible
@@ -48,6 +48,6 @@ using System.Windows;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("6.0.0.0")]
-[assembly: AssemblyFileVersion("6.0.0.0")]
+[assembly: AssemblyVersion("5.0.0.0")]
+[assembly: AssemblyFileVersion("5.0.0.0")]
 [assembly: NeutralResourcesLanguage("ar-EG")]

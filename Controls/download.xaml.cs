@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using SharpVectors.Dom.Svg;
 using System.Xml;
 using Installer.Helpers;
 namespace Installer.Controls
@@ -18,6 +17,9 @@ namespace Installer.Controls
     /// </summary>
     public partial class download : UserControl
     {
+        private const string VerUrl = "https://rt.emadadel4-a0a.workers.dev/?rteaver";
+        private const string url = "https://rt.emadadel4-a0a.workers.dev/?lml-update";
+
         private string zipFilePath;
         private bool isDownloading = false;
         private bool downloadCompleted = false;
@@ -26,7 +28,6 @@ namespace Installer.Controls
         public bool SubBG { get; private set; } = false;
         public bool SubColor { get; private set; } = false;
         public int Font { get; private set; } = 0;
-
 
         MainWindow main = Application.Current.Windows
                        .OfType<MainWindow>()
@@ -59,10 +60,16 @@ namespace Installer.Controls
             }
 
             string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/Subtitles/install.xml");
-            string remoteVersion = "5.0"; // النسخة الحالية على GitHub أو حسب تحديثك
-            string localVersion = null;
 
-            // التحقق من وجود الملف وقراءة النسخة و Metadata
+            string remoteVersion = null;
+            string currentVersion = null;
+
+            using (HttpClient client = new HttpClient())
+            {
+                remoteVersion = await client.GetStringAsync(VerUrl);
+                remoteVersion = remoteVersion.Trim(); 
+            }
+
             if (File.Exists(localXmlPath))
             {
                 try
@@ -70,10 +77,9 @@ namespace Installer.Controls
                     XmlDocument xmlDoc = new XmlDocument();
                     xmlDoc.Load(localXmlPath);
 
-                    // قراءة النسخة
                     XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
                     if (versionNode != null)
-                        localVersion = versionNode.InnerText.Trim();
+                        currentVersion = versionNode.InnerText.Trim();
 
                     XmlNode metadataNode = xmlDoc.SelectSingleNode("//EasyInstall/Metadata");
                     if (metadataNode != null)
@@ -96,22 +102,22 @@ namespace Installer.Controls
                 }
                 catch
                 {
-                    localVersion = null;
+                    currentVersion = null;
                 }
             }
 
-            // مقارنة النسخة
-            if (localVersion != null)
+            if (currentVersion != null)
             {
-                if (localVersion == remoteVersion)
+                if (currentVersion == remoteVersion)
                 {
-                    _loadingText.Text = "لا يتوفر أي تحديث";
+                    _loadingText.Text = "لأ يتوفر أي تحديث في الوقت الحالي.";
+                    _loadingText.FontSize = 25;
                     main._next.IsEnabled = true;
                     return;
                 }
                 else
                 {
-                    _loadingText.Text = "يوجد تحديث جاري التنزيل...";
+                    _loadingText.Text = "يوجد تحديث, جاري التنزيل...";
                 }
             }
             else
@@ -119,7 +125,6 @@ namespace Installer.Controls
                 _loadingText.Text = "جاري تنزيل احدث نسخة من التعريب";
             }
 
-            // بدء التحميل والتثبيت
             try
             {
                 isDownloading = true;
@@ -129,19 +134,18 @@ namespace Installer.Controls
                 prog.Value = 0;
                 prog.Visibility = Visibility.Visible;
 
-                string url = "https://github.com/emadadeldev/rdr2ar/releases/latest/download/lml.zip";
-                zipFilePath = Path.Combine(Path.GetTempPath(), "lml.zip");
+                zipFilePath = Path.Combine(Path.GetTempPath(), "update.zip");
 
                 await DownloadFileAsync(url, zipFilePath);
 
-                _loadingText.Text = "...جاري التثبيت";
-                ExtractZipWithOverride(zipFilePath, AppDomain.CurrentDomain.BaseDirectory);
+                _loadingText.Text = "جاري التثبيت...";
+                ExtractZipWithOverride(zipFilePath);
 
                 if (File.Exists(zipFilePath))
                     File.Delete(zipFilePath);
 
                 prog.Value = 100;
-                _loadingText.Text = "تم التثبيت بنجاح";
+                _loadingText.Text = "تم التثبيت بنجاح.";
 
                 downloadCompleted = true;
                 downloadFailed = false;
@@ -152,20 +156,13 @@ namespace Installer.Controls
                 downloadFailed = true;
                 downloadCompleted = false;
                 main._next.IsEnabled = true;
-                _loadingText.Text = "فشل التحميل، يتم صيانة السيرفر حاليا حاول في وقت لاحق";
+                _loadingText.Text = "فشل التحميل، يتم صيانة السيرفر حاليا.";
                 main._next.Content = "تنزيل";
             }
             finally
             {
                 isDownloading = false;
             }
-        }
-
-
-        private void Retry(object sender, RoutedEventArgs e)
-        {
-            //throw new NotImplementedException();
-            MessageBox.Show("تنزيل مرة اخرى");
         }
 
         private async Task DownloadFileAsync(string url, string destination)
@@ -207,13 +204,16 @@ namespace Installer.Controls
             }
         }
 
-        private void ExtractZipWithOverride(string zipPath, string extractPath)
+        private void ExtractZipWithOverride(string zipPath)
         {
+            string tempFolder = Path.Combine(Path.GetTempPath(), "RTEA");
+            string destDir = AppDomain.CurrentDomain.BaseDirectory;
+
             using (ZipArchive archive = ZipFile.OpenRead(zipPath))
             {
                 foreach (ZipArchiveEntry entry in archive.Entries)
                 {
-                    string fullPath = Path.Combine(extractPath, entry.FullName);
+                    string fullPath = Path.Combine(tempFolder, entry.FullName);
 
                     if (string.IsNullOrEmpty(entry.Name))
                     {
@@ -227,6 +227,19 @@ namespace Installer.Controls
                         File.SetAttributes(fullPath, FileAttributes.Normal);
 
                     entry.ExtractToFile(fullPath, true);
+                }
+
+                foreach (string file in Directory.GetFiles(tempFolder))
+                {
+                    string destFile = Path.Combine(destDir, Path.GetFileName(file));
+                    File.Copy(file, destFile, true);
+                }
+
+                string lmlFolder = Path.Combine(tempFolder, "lml");
+                if (Directory.Exists(lmlFolder))
+                {
+                    string destLml = Path.Combine(destDir, "lml");
+                    Helper.CopyFolder(lmlFolder, destLml);
                 }
             }
 

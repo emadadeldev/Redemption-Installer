@@ -9,8 +9,8 @@ namespace Installer
 {
     internal class Update
     {
-        private const string VerUrl = "https://raw.githubusercontent.com/emadadeldev/apitest/refs/heads/main/ver.txt";
-        private const string officialLink = "https://github.com/emadadeldev/Redemption-Installer/releases/latest";
+        private const string _InstallerVersion = "https://rt.emadadel4-a0a.workers.dev/?installer-version";
+        private const string _DownloadLink = "https://rt.emadadel4-a0a.workers.dev/?download-installer";
 
         public async Task<bool> CheckAndRunUpdaterAsync()
         {
@@ -23,7 +23,7 @@ namespace Installer
                 using (HttpClient client = new HttpClient())
                 {
                     client.DefaultRequestHeaders.Add("User-Agent", "RTInstaller/1.0");
-                    string latestVersion = (await client.GetStringAsync(VerUrl)).Trim();
+                    string latestVersion = (await client.GetStringAsync(_InstallerVersion)).Trim();
 
                     if (currentVersion != latestVersion)
                     {
@@ -36,7 +36,7 @@ namespace Installer
 
                         Process.Start(new ProcessStartInfo
                         {
-                            FileName = officialLink,
+                            FileName = _DownloadLink,
                             UseShellExecute = true
                         });
 
