@@ -19,54 +19,41 @@ jobs:
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
-      - name: Rename EXE to RTEA.exe
+      - name: Rename EXE to RTEA.exe & Get Version
+        id: get_version
         shell: pwsh
         run: |
-          # Find the Release folder
-          $releaseFolder = Get-ChildItem -Path . -Recurse -Directory -Filter "Release" | Select-Object -First 1
+          # البحث عن مجلد Release
+          $releaseFolder = Get-ChildItem -Path . -Recurse -Directory | Where-Object { $_.Name -ieq "Release" } | Select-Object -First 1
           if (-not $releaseFolder) {
             Write-Error "Release folder not found"
             exit 1
           }
 
-          # Find the first EXE
+          # البحث عن EXE
           $exe = Get-ChildItem -Path $releaseFolder.FullName -Filter *.exe | Select-Object -First 1
-          if ($exe) {
-            Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
-            Write-Host "Renamed $($exe.Name) to RTEA.exe"
-          } else {
+          if (-not $exe) {
             Write-Error "No EXE found in $($releaseFolder.FullName)"
             exit 1
           }
 
-      - name: Get version from EXE
-        id: get_version
-        shell: pwsh
-        run: |
-          # Find the Release folder
-          $releaseFolder = Get-ChildItem -Path . -Recurse -Directory -Filter "Release" | Select-Object -First 1
-          if (-not $releaseFolder) {
-            Write-Error "Release folder not found"
-            exit 1
-          }
+          # إعادة تسمية EXE
+          Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
+          $finalExePath = Join-Path $releaseFolder.FullName "RTEA.exe"
 
-          # Path to the EXE
-          $exePath = Join-Path $releaseFolder.FullName "RTEA.exe"
-          if (-not (Test-Path $exePath)) { 
-            Write-Error "RTEA.exe not found in $($releaseFolder.FullName)"; 
-            exit 1 
-          }
-
-          # Get version
-          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path $exePath).Path).ProductVersion
+          # استخراج النسخة
+          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($finalExePath).ProductVersion
           Write-Host "EXE version: $version"
+
+          # تمرير النسخة والمسار كـ outputs
           echo "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8
+          echo "release_exe_path=$finalExePath" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8
 
       - name: Create or Update Release
         uses: ncipollo/release-action@v1
         with:
           tag: U${{ steps.get_version.outputs.version }}
           name: Release ${{ steps.get_version.outputs.version }}
-          artifacts: **/bin/Release/RTEA.exe
+          artifacts: ${{ steps.get_version.outputs.release_exe_path }}
           token: ${{ secrets.PAT_TOKEN }}
           allowUpdates: true
