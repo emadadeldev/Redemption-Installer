@@ -17,8 +17,8 @@ namespace Installer.Controls
     /// </summary>
     public partial class download : UserControl
     {
-        private const string VerUrl = "https://rt.emadadel4-a0a.workers.dev/?rteaver";
-        private const string url = "https://rt.emadadel4-a0a.workers.dev/?lml-update";
+        private const string RTEAVersion = "https://rt.emadadel4-a0a.workers.dev/?rteaver";
+        private const string lml_update = "https://rt.emadadel4-a0a.workers.dev/?lml-update";
 
         private string zipFilePath;
         private bool isDownloading = false;
@@ -66,7 +66,7 @@ namespace Installer.Controls
 
             using (HttpClient client = new HttpClient())
             {
-                remoteVersion = await client.GetStringAsync(VerUrl);
+                remoteVersion = await client.GetStringAsync(RTEAVersion);
                 remoteVersion = remoteVersion.Trim(); 
             }
 
@@ -136,7 +136,7 @@ namespace Installer.Controls
 
                 zipFilePath = Path.Combine(Path.GetTempPath(), "update.zip");
 
-                await DownloadFileAsync(url, zipFilePath);
+                await DownloadFileAsync(lml_update, zipFilePath);
 
                 _loadingText.Text = "جاري التثبيت...";
                 ExtractZipWithOverride(zipFilePath);
