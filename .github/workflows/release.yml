@@ -19,6 +19,15 @@ jobs:
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
+      - name: Rename EXE to RTEA.exe
+        run: |
+          for %%f in (**\bin\Release\*.exe) do (
+            echo Renaming %%f to RTEA.exe
+            move /Y "%%f" "**\bin\Release\RTEA.exe"
+            goto :done
+          )
+          :done
+
       - name: List EXE files
         run: dir **\bin\Release\*.exe /s
 
@@ -26,6 +35,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            **/bin/Release/**/*.exe
+            **/bin/Release/RTEA.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
