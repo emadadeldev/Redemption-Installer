@@ -17,7 +17,7 @@ namespace Installer.Controls
     /// </summary>
     public partial class download : UserControl
     {
-        private const string RTEAVersion = "http://rtea.emadadel4-a0a.workers.dev/?rteaver";
+        private const string RTEAVersion = "http://rtea.emadadel4-a0a.workers.dev/?lml-ver";
         private const string lml_update = "http://rtea.emadadel4-a0a.workers.dev/?lml-update";
 
         private string zipFilePath;
