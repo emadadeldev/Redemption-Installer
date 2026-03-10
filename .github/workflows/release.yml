@@ -43,9 +43,21 @@ jobs:
         id: get_version
         shell: pwsh
         run: |
-          cd ./**/bin/Release
-          $exePath = "RTEA.exe"
-          if (-not (Test-Path $exePath)) { Write-Error "RTEA.exe not found"; exit 1 }
+          # Find the Release folder
+          $releaseFolder = Get-ChildItem -Path . -Recurse -Directory -Filter "Release" | Select-Object -First 1
+          if (-not $releaseFolder) {
+            Write-Error "Release folder not found"
+            exit 1
+          }
+
+          # Path to the EXE
+          $exePath = Join-Path $releaseFolder.FullName "RTEA.exe"
+          if (-not (Test-Path $exePath)) { 
+            Write-Error "RTEA.exe not found in $($releaseFolder.FullName)"; 
+            exit 1 
+          }
+
+          # Get version
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path $exePath).Path).ProductVersion
           Write-Host "EXE version: $version"
           echo "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8
