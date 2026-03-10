@@ -62,7 +62,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: ${{ steps.get_version.outputs.version }}
-          name: Release ${{ steps.get_version.outputs.version }}
+          name: Update ${{ steps.get_version.outputs.version }}
           artifacts: ${{ steps.get_version.outputs.release_exe_path }}
           token: ${{ secrets.PAT_TOKEN }}
           allowUpdates: true
