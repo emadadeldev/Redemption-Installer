@@ -43,16 +43,16 @@ jobs:
             exit 1 
           }
 
-          # إعادة التسمية إلى RTEA.exe
-          Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
-          $finalExePath = Join-Path $releaseFolder.FullName "RTEA.exe"
-
-          Unblock-File -Path $finalExePath
-          
           # استخراج نسخة المنتج
-          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($finalExePath).ProductVersion
+          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "EXE version: $version"
 
+          # إعادة التسمية لتتضمن النسخة بالشكل المطلوب
+          $newExeName = "RTEA v$version.exe"
+          $finalExePath = Join-Path $releaseFolder.FullName $newExeName
+          Rename-Item -Path $exe.FullName -NewName $newExeName -Force
+          Unblock-File -Path $finalExePath
+          
           # تمرير النسخة ومسار EXE كـ outputs
           "version=$version" >> $env:GITHUB_OUTPUT
           "release_exe_path=$finalExePath" >> $env:GITHUB_OUTPUT
@@ -62,7 +62,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: ${{ steps.get_version.outputs.version }}
-          name: Update ${{ steps.get_version.outputs.version }}
+          name: Release ${{ steps.get_version.outputs.version }}
           artifacts: ${{ steps.get_version.outputs.release_exe_path }}
           token: ${{ secrets.PAT_TOKEN }}
           allowUpdates: true
