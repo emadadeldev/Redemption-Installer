@@ -22,19 +22,32 @@ jobs:
       - name: Rename EXE to RTEA.exe
         shell: pwsh
         run: |
-          $exe = Get-ChildItem -Path **\bin\Release\*.exe | Select-Object -First 1
+          cd ./**/bin/Release
+          $exe = Get-ChildItem -Filter *.exe | Select-Object -First 1
           if ($exe) {
             Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
           } else {
             Write-Error "No EXE found in bin\Release"
+            exit 1
           }
 
-      - name: List EXE files
-        run: dir **\bin\Release\*.exe /s
+      - name: Get version from EXE
+        id: get_version
+        shell: pwsh
+        run: |
+          cd ./**/bin/Release
+          $exePath = "RTEA.exe"
+          if (-not (Test-Path $exePath)) { Write-Error "RTEA.exe not found"; exit 1 }
+          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path $exePath).Path).ProductVersion
+          Write-Host "EXE version: $version"
+          echo "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8
 
-      - name: Upload EXE to Release
+      - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: U${{ steps.get_version.outputs.version }}
+          name: Release ${{ steps.get_version.outputs.version }}
+          allowUpdates: true
           files: |
             **/bin/Release/RTEA.exe
         env:
