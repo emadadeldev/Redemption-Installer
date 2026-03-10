@@ -8,47 +8,54 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      # خطوة 1: استنساخ الريبو
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
+      # خطوة 2: إعداد MSBuild
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Restore NuGet
+      # خطوة 3: استعادة الحزم
+      - name: Restore NuGet Packages
         run: nuget restore Installer.sln
 
+      # خطوة 4: بناء المشروع
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
-      - name: Rename EXE to RTEA.exe & Get Version
+      # خطوة 5: إعادة تسمية EXE واستخراج النسخة
+      - name: Rename EXE & Get Version
         id: get_version
         shell: pwsh
         run: |
-          # البحث عن مجلد Release
+          # البحث عن مجلد Release ديناميكيًا
           $releaseFolder = Get-ChildItem -Path . -Recurse -Directory | Where-Object { $_.Name -ieq "Release" } | Select-Object -First 1
-          if (-not $releaseFolder) {
-            Write-Error "Release folder not found"
-            exit 1
+          if (-not $releaseFolder) { 
+            Write-Error "Release folder not found"; 
+            exit 1 
           }
 
-          # البحث عن EXE
+          # البحث عن أول EXE
           $exe = Get-ChildItem -Path $releaseFolder.FullName -Filter *.exe | Select-Object -First 1
-          if (-not $exe) {
-            Write-Error "No EXE found in $($releaseFolder.FullName)"
-            exit 1
+          if (-not $exe) { 
+            Write-Error "No EXE found in $($releaseFolder.FullName)"; 
+            exit 1 
           }
 
-          # إعادة تسمية EXE
+          # إعادة التسمية إلى RTEA.exe
           Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
           $finalExePath = Join-Path $releaseFolder.FullName "RTEA.exe"
 
-          # استخراج النسخة
+          # استخراج نسخة المنتج
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($finalExePath).ProductVersion
           Write-Host "EXE version: $version"
 
-          # تمرير النسخة والمسار كـ outputs
-          echo "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8
-          echo "release_exe_path=$finalExePath" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8
+          # تمرير النسخة ومسار EXE كـ outputs
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "release_exe_path=$finalExePath" >> $env:GITHUB_OUTPUT
 
+      # خطوة 6: إنشاء أو تحديث Release على GitHub
       - name: Create or Update Release
         uses: ncipollo/release-action@v1
         with:
