@@ -1,9 +1,7 @@
 name: Build RTEA
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 jobs:
   build:
@@ -21,10 +19,13 @@ jobs:
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
+      - name: List EXE files
+        run: dir **\bin\Release\*.exe /s
+
       - name: Upload EXE to Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            **/bin/Release/*.exe
+            **/bin/Release/**/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
