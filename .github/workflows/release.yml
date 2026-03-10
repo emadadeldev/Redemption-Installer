@@ -47,6 +47,8 @@ jobs:
           Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
           $finalExePath = Join-Path $releaseFolder.FullName "RTEA.exe"
 
+          Unblock-File -Path $finalExePath
+          
           # استخراج نسخة المنتج
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($finalExePath).ProductVersion
           Write-Host "EXE version: $version"
