@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         AllowsTransparency="True"
         ResizeMode="NoResize"
-        FontFamily="pack://application:,,,/Assets/#Cairo"
+        FontFamily="pack://application:,,,/Assets/#cairo"
         WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         Background="Transparent"

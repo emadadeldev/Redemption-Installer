@@ -146,12 +146,16 @@ namespace Installer
             if (!File.Exists(exePath))
             {
                 _Overlay.Visibility = Visibility.Visible;
-                _tipText.Text = "من فضلك انقل المثبت الى فولدر اللعبة وقم بتشغيله مجددا";
+                _tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
                 return;
             }
-            else
+
+            var versionInfo = FileVersionInfo.GetVersionInfo(exePath);
+            if (versionInfo.ProductName != "Red Dead Redemption 2")
             {
-                _Overlay.Visibility = Visibility.Hidden;
+                _Overlay.Visibility = Visibility.Visible;
+                _tipText.Text = "انت كدا ناصح ؟ انقل المثبت في فولدر اللعبة وبطل هبل";
+                return;
             }
         }
 
