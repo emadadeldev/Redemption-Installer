@@ -22,12 +22,20 @@ jobs:
       - name: Rename EXE to RTEA.exe
         shell: pwsh
         run: |
-          cd ./**/bin/Release
-          $exe = Get-ChildItem -Filter *.exe | Select-Object -First 1
+          # Find the Release folder
+          $releaseFolder = Get-ChildItem -Path . -Recurse -Directory -Filter "Release" | Select-Object -First 1
+          if (-not $releaseFolder) {
+            Write-Error "Release folder not found"
+            exit 1
+          }
+
+          # Find the first EXE
+          $exe = Get-ChildItem -Path $releaseFolder.FullName -Filter *.exe | Select-Object -First 1
           if ($exe) {
             Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
+            Write-Host "Renamed $($exe.Name) to RTEA.exe"
           } else {
-            Write-Error "No EXE found in bin\Release"
+            Write-Error "No EXE found in $($releaseFolder.FullName)"
             exit 1
           }
 
