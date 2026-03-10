@@ -258,10 +258,11 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Resource Include="assets\cairo.TTF" />
     <Resource Include="assets\icomoon.ttf" />
     <EmbeddedResource Include="fonts\arial\font_lib_efigs.gfx" />
     <EmbeddedResource Include="fonts\opensans\font_lib_efigs.gfx" />
+    <Resource Include="assets\cairo.TTF" />
+    <Resource Include="assets\frutiger.ttf" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">

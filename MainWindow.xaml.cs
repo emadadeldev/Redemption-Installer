@@ -50,8 +50,8 @@ namespace Installer
 
         private string[] quotes =
         {
-            "اين ~x~(داتش)~x~!, اعتقد انه ذهب الى ~y~\"تاهيتي\"~y~",
-            "اين (داتش)!, اعتقد انه ذهب الى \"تاهيتي\""
+            "~x~(داتش)~x~, ذهب الى ~y~\"تاهيتي\"~y~",
+            "(داتش), ذهب الى \"تاهيتي\""
         };
 
         public MainWindow()
@@ -114,6 +114,11 @@ namespace Installer
                         {
                             _options.ApplyOptions_Click();
                             return true;
+                        },
+
+                        OnShow = () =>
+                        {
+                            SetColoredText(quotes[0]);
                         }
                     },
 
@@ -236,8 +241,8 @@ namespace Installer
                     _options._fontPreview.FontFamily = new FontFamily("arial");
                     break;
                 case 1:
-                    fontResource = "assets/cairo.ttf";
-                    fontName = "cairo";
+                    fontResource = "assets/frutiger LT Arabic 67 Bold Cn bold.ttf";
+                    fontName = "frutiger LT Arabic 67 Bold Cn bold";
                     var uri = new Uri($"pack://application:,,,/{fontResource}", UriKind.Absolute);
                     _options._fontPreview.FontFamily = new FontFamily(uri, $"./#{fontName}");
                     break;

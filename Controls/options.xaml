@@ -26,12 +26,12 @@
 
                     <ComboBox Grid.Column="0"
                         x:Name="_subtitlesfont"
-                        SelectedIndex="0"
+                        SelectedIndex="1"
                         Width="150"
                         HorizontalAlignment="Left"
                         Foreground="White">
                         <ComboBoxItem Content="Arial"/>
-                        <ComboBoxItem Content="Cario"/>
+                        <ComboBoxItem Content="Frutiger"/>
                     </ComboBox>
 
                     <TextBlock Grid.Column="1"
@@ -79,7 +79,7 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
                            Foreground="White"
-                           FontFamily="arial"
+                           FontFamily="pack://application:,,,/Assets/#frutiger LT Arabic 67 Bold Cn bold" 
                            FlowDirection="RightToLeft"
                            TextWrapping="Wrap"
                            TextAlignment="Center">
