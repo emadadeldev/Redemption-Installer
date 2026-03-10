@@ -22,7 +22,7 @@ namespace Installer
 
                 using (HttpClient client = new HttpClient())
                 {
-                    client.DefaultRequestHeaders.Add("User-Agent", "RTInstaller/1.0");
+                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
                     string latestVersion = (await client.GetStringAsync(_InstallerVersion)).Trim();
 
                     if (currentVersion != latestVersion)
