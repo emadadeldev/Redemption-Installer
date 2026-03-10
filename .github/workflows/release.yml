@@ -20,13 +20,14 @@ jobs:
         run: msbuild Installer.sln /p:Configuration=Release
 
       - name: Rename EXE to RTEA.exe
+        shell: pwsh
         run: |
-          for %%f in (**\bin\Release\*.exe) do (
-            echo Renaming %%f to RTEA.exe
-            move /Y "%%f" "**\bin\Release\RTEA.exe"
-            goto :done
-          )
-          :done
+          $exe = Get-ChildItem -Path **\bin\Release\*.exe | Select-Object -First 1
+          if ($exe) {
+            Rename-Item -Path $exe.FullName -NewName "RTEA.exe" -Force
+          } else {
+            Write-Error "No EXE found in bin\Release"
+          }
 
       - name: List EXE files
         run: dir **\bin\Release\*.exe /s
