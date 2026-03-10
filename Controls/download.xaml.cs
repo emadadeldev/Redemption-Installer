@@ -17,8 +17,8 @@ namespace Installer.Controls
     /// </summary>
     public partial class download : UserControl
     {
-        private const string RTEAVersion = "https://rt.emadadel4-a0a.workers.dev/?rteaver";
-        private const string lml_update = "https://rt.emadadel4-a0a.workers.dev/?lml-update";
+        private const string RTEAVersion = "http://rtea.emadadel4-a0a.workers.dev/?rteaver";
+        private const string lml_update = "http://rtea.emadadel4-a0a.workers.dev/?lml-update";
 
         private string zipFilePath;
         private bool isDownloading = false;
@@ -170,7 +170,7 @@ namespace Installer.Controls
             using (HttpClient client = new HttpClient())
             {
                 client.DefaultRequestHeaders.UserAgent.ParseAdd(
-                    "RDR2AR-Updater/1.0 (+https://github.com/emadadeldev)"
+                    "rtea.Installer.exe"
                 );
 
                 using (HttpResponseMessage response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead))
