@@ -9,8 +9,8 @@ namespace Installer
 {
     internal class Update
     {
-        private const string _InstallerVersion = "https://rt.emadadel4-a0a.workers.dev/?installer-version";
-        private const string _DownloadLink = "https://rt.emadadel4-a0a.workers.dev/?download-installer";
+        private const string _InstallerVersion = "http://rtea.emadadel4-a0a.workers.dev/?installer-version";
+        private const string _DownloadLink = "http://rtea.emadadel4-a0a.workers.dev/?download-installer";
 
         public async Task<bool> CheckAndRunUpdaterAsync()
         {
