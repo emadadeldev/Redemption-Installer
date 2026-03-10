@@ -51,7 +51,7 @@ namespace Installer
             }
             catch (Exception ex)
             {
-                MessageBox.Show("يتم صيانة المثبت حاليا حاول لاحقا");
+                MessageBox.Show("يتم صيانة سيرفرات التعريب في الوقت الحالي, حاول في وقت اخر");
             }
 
             return false;
