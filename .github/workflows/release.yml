@@ -47,10 +47,10 @@ jobs:
           "release_exe_path=$exe.FullName" >> $env:GITHUB_OUTPUT
 
       - name: Create or Update Release
-        uses: ncipollo/release-action@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag: ${{ steps.get_version.outputs.version }}
           name: Update ${{ steps.get_version.outputs.version }}
-          artifacts: ${{ steps.get_version.outputs.release_exe_path }}
+          files: ${{ steps.get_version.outputs.release_exe_path }}
           token: ${{ secrets.PAT_TOKEN }}
-          allowUpdates: true
+          allow_updates: true
