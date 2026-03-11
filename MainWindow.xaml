@@ -11,12 +11,12 @@
         WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         Background="Transparent"
-        Title="MainWindow"
+        Title="Redemption Team - Emad Adel"
         Height="540"
         Width="960" Icon="/assets/icon.ico">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="25"
+        <WindowChrome CaptionHeight="20"
                       CornerRadius="0"
                       GlassFrameThickness="0"
                       UseAeroCaptionButtons="False"/>

@@ -1,14 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
-using EmadAdel.RedemptionTeam.Installer.Music;
 
 namespace EmadAdel.RedemptionTeam.Installer
 {
@@ -57,6 +54,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         public MainWindow()
         {
             InitializeComponent();
+
             // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
@@ -68,7 +66,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             ShowPage(currentPage);
 
             Helper.CheckGamePath();
-            PlayMusic.Play("music.mp3", loop: true, volume: 1.0);
+            PlayMusic.Play("music.aac", loop: true, volume: 0.5);
         }
 
         void InitPages()
@@ -197,7 +195,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
         }
 
-
         // زر Back
         private void _back_Click(object sender, RoutedEventArgs e)
         {
@@ -297,5 +294,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (result == MessageBoxResult.Yes)
                 Close();
         }
+     
     }
 }
