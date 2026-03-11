@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
+using EmadAdel.RedemptionTeam.Installer.Helpers;
 using EmadAdel.RedemptionTeam.Installer.Music;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -47,7 +47,6 @@ namespace EmadAdel.RedemptionTeam.Installer
     {
         private int currentPage = 0;
         private List<PageInfo> pages;
-        private string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
 
         private string[] quotes =
         {
@@ -65,107 +64,90 @@ namespace EmadAdel.RedemptionTeam.Installer
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
             _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
 
-                pages = new List<PageInfo>
-                {
-                    new PageInfo 
-                    {
-                        Control = _welcome,
-                        NextEnabled = true,
-                        BackEnabled = false 
-                    
-                    },
-
-                    new PageInfo
-                    {
-                        Control = _names,
-                        NextEnabled = true,
-                        BackEnabled = false,
-                        OnShow = _names.StartCredits,    
-                        OnNext = () => _names.NextPressed()  
-                    },
-
-                    new PageInfo
-                    { 
-                        Control = _legal,
-                        NextEnabled = false,
-                        OnShow = LegalCheck,
-                        NextContent = "تنزيل"
-                    },
-
-                    new PageInfo
-                    {
-                        Control = _download,
-                        NextEnabled = false,
-                        BackEnabled = false,
-                        BackVisible = false,
-                        NextContent = "التالي",
-                        OnShow = _download.StartDownload,
-                        OnNext = () => _download.Retry()
-                    },
-                    new PageInfo
-                    {
-                        Control = _options,
-                        NextEnabled = true,
-                        BackEnabled = false,
-                        BackVisible = false,
-                        NextContent = "تطبيق",
-
-                        OnNext = () =>
-                        {
-                            _options.ApplyOptions_Click();
-                            return true;
-                        },
-
-                        OnShow = () =>
-                        {
-                            SetColoredText(quotes[0]);
-                        }
-                    },
-
-                     new PageInfo
-                    {
-                        Control = _thankyou,
-                        NextEnabled = true,
-                        BackEnabled = false,
-                        BackVisible = false,
-                        NextContent = "شكرا لكم",
-                        OnNext = () =>
-                        {
-                           Close();
-                            return true;
-                        }
-
-                    },
-
-                };
-
+            InitPages();
             ShowPage(currentPage);
 
-            var assembly = Assembly.GetExecutingAssembly();
-            var resources = assembly.GetManifestResourceNames();
-            foreach (var r in resources)
-            {
-                Console.WriteLine(r); // شوف الأسماء الفعلية
-            }
-
+            Helper.CheckGamePath();
             PlayMusic.Play("music.mp3", loop: true, volume: 1.0);
+        }
 
-            string exePath = Path.Combine(GameFolder, "RDR2.exe");
+        void InitPages()
+        {
 
-            if (!File.Exists(exePath))
+            pages = new List<PageInfo>
             {
-                _Overlay.Visibility = Visibility.Visible;
-                _tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
-                return;
-            }
+                new PageInfo
+                {
+                    Control = _welcome,
+                    NextEnabled = true,
+                    BackEnabled = false
 
-            var versionInfo = FileVersionInfo.GetVersionInfo(exePath);
-            if (versionInfo.ProductName != "Red Dead Redemption 2")
-            {
-                _Overlay.Visibility = Visibility.Visible;
-                _tipText.Text = "انت كدا ناصح ؟ انقل المثبت في فولدر اللعبة وبطل هبل";
-                return;
-            }
+                },
+
+                new PageInfo
+                {
+                    Control = _names,
+                    NextEnabled = true,
+                    BackEnabled = false,
+                    OnShow = _names.StartCredits,
+                    OnNext = () => _names.NextPressed()
+                },
+
+                new PageInfo
+                {
+                    Control = _legal,
+                    NextEnabled = false,
+                    OnShow = LegalCheck,
+                    NextContent = "تنزيل"
+                },
+
+                new PageInfo
+                {
+                    Control = _download,
+                    NextEnabled = false,
+                    BackEnabled = false,
+                    BackVisible = false,
+                    NextContent = "التالي",
+                    OnShow = _download.StartDownload,
+                    OnNext = () => _download.Retry()
+                },
+                new PageInfo
+                {
+                    Control = _options,
+                    NextEnabled = true,
+                    BackEnabled = false,
+                    BackVisible = false,
+                    NextContent = "تطبيق",
+
+                    OnNext = () =>
+                    {
+                        _options.ApplyOptions_Click();
+                        return true;
+                    },
+
+                    OnShow = () =>
+                    {
+                        SetColoredText(quotes[0]);
+                    }
+                },
+
+                    new PageInfo
+                {
+                    Control = _thankyou,
+                    NextEnabled = true,
+                    BackEnabled = false,
+                    BackVisible = false,
+                    NextContent = "شكرا لكم",
+                    OnNext = () =>
+                    {
+                        Close();
+                        return true;
+                    }
+
+                },
+
+            };
+
         }
 
         // عرض الصفحة الحالية

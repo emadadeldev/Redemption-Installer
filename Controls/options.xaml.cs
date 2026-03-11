@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Controls;
-using Installer.Helpers;
+using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {

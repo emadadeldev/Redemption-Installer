@@ -1,12 +1,22 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
+using System.Windows;
 using System.Xml;
 
-namespace Installer.Helpers
+namespace EmadAdel.RedemptionTeam.Installer.Helpers
 {
+
     public static class Helper
     {
+        private static string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
+
+        static MainWindow main = Application.Current.Windows
+               .OfType<MainWindow>()
+               .FirstOrDefault();
+
         public static void CopyFolder(string sourceDir, string destDir)
         {
             if (!Directory.Exists(sourceDir)) return;
@@ -158,6 +168,26 @@ namespace Installer.Helpers
             }
 
             return tempDir;
+        }
+
+        public static void CheckGamePath()
+        {
+            string exePath = Path.Combine(GameFolder, "RDR2.exe");
+
+            if (!File.Exists(exePath))
+            {
+                main._Overlay.Visibility = Visibility.Visible;
+                main._tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
+                return;
+            }
+
+            var versionInfo = FileVersionInfo.GetVersionInfo(exePath);
+            if (versionInfo.ProductName != "Red Dead Redemption 2")
+            {
+                main._Overlay.Visibility = Visibility.Visible;
+                main._tipText.Text = "انت كدا ناصح ؟ انقل المثبت في فولدر اللعبة وبطل هبل";
+                return;
+            }
         }
     }
 }

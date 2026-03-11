@@ -9,7 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Xml;
-using Installer.Helpers;
+using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
