@@ -47,9 +47,14 @@ jobs:
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "EXE version: $version"
 
-          # تمرير النسخة ومسار EXE كـ outputs
+          # إعادة تسمية EXE ليشمل النسخة
+          $newExeName = "RTEA v$version.exe"
+          $newExePath = Join-Path -Path $exe.DirectoryName -ChildPath $newExeName
+          Rename-Item -Path $exe.FullName -NewName $newExeName
+
+          # تمرير النسخة والمسار الجديد كـ outputs
           "version=$version" >> $env:GITHUB_OUTPUT
-          "release_exe_path=$($exe.FullName)" >> $env:GITHUB_OUTPUT
+          "release_exe_path=$newExePath" >> $env:GITHUB_OUTPUT
 
       # 6️⃣ إنشاء أو تحديث الـ release
       - name: Create or Update Release
