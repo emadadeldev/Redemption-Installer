@@ -134,10 +134,10 @@ namespace Installer.Helpers
 
             foreach (var resourceName in assembly.GetManifestResourceNames())
             {
-                if (!resourceName.StartsWith("Installer.fonts"))
+                if (!resourceName.StartsWith("EmadAdel.RedemptionTeam.fonts"))
                     continue;
 
-                string relativePath = resourceName.Substring("Installer.".Length); // "fonts.arial.file.gfx"
+                string relativePath = resourceName.Substring("EmadAdel.RedemptionTeam.".Length); // "fonts.arial.file.gfx"
 
                 string[] parts = relativePath.Split('.');
                 if (parts.Length < 2)

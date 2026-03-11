@@ -20,7 +20,7 @@ namespace Installer
 
             var assembly = Assembly.GetExecutingAssembly();
 
-            using (Stream stream = assembly.GetManifestResourceStream("Installer.assets.intro.mp4"))
+            using (Stream stream = assembly.GetManifestResourceStream("EmadAdel.RedemptionTeam.assets.intro.mp4"))
             using (FileStream file = new FileStream(tempVideo, FileMode.Create, FileAccess.Write))
             {
                 stream.CopyTo(file);
