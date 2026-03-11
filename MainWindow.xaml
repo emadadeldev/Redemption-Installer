@@ -1,9 +1,9 @@
-﻿<Window x:Class="Installer.MainWindow"
+﻿<Window x:Class="EmadAdel.RedemptionTeam.Installer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Installer.Controls"
+        xmlns:local="clr-namespace:EmadAdel.RedemptionTeam.Installer.Controls"
         mc:Ignorable="d"
         AllowsTransparency="True"
         ResizeMode="NoResize"
@@ -16,7 +16,7 @@
         Width="960" Icon="/assets/icon.ico">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0"
+        <WindowChrome CaptionHeight="25"
                       CornerRadius="0"
                       GlassFrameThickness="0"
                       UseAeroCaptionButtons="False"/>
@@ -89,7 +89,7 @@
                    Cursor="Hand"
                    Foreground="Red"
                    FontSize="30"
-                   Panel.ZIndex="1000"
+                   Panel.ZIndex="10"
                    Padding="25,0,25,0"
                    HorizontalAlignment="Right"
                    VerticalAlignment="Top"/>

@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Windows;
 using Installer.Helpers;
 
-namespace Installer
+namespace EmadAdel.RedemptionTeam.Installer
 {
     public partial class SplashWindow : Window
     {

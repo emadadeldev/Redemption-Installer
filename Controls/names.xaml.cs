@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
 
-namespace Installer.Controls
+namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
     public partial class names : UserControl
     {

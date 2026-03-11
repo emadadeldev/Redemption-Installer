@@ -4,7 +4,7 @@ using System.IO;
 using System.Windows.Controls;
 using Installer.Helpers;
 
-namespace Installer.Controls
+namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
     public partial class options : UserControl
     {

@@ -1,7 +1,7 @@
 ﻿using System.Windows.Controls;
 
 
-namespace Installer.Controls
+namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
     /// <summary>
     /// Interaction logic for welcome.xaml

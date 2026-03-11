@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows;
 
-namespace Installer
+namespace EmadAdel.RedemptionTeam.Installer
 {
     internal class Update
     {

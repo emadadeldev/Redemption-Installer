@@ -10,7 +10,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Xml;
 using Installer.Helpers;
-namespace Installer.Controls
+
+
+namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
     /// <summary>
     /// Interaction logic for download.xaml

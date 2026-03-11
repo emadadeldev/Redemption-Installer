@@ -2,13 +2,15 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
+using EmadAdel.RedemptionTeam.Installer.Music;
 
-namespace Installer
+namespace EmadAdel.RedemptionTeam.Installer
 {
     // معلومات لكل صفحة
     public class PageInfo
@@ -56,7 +58,6 @@ namespace Installer
         public MainWindow()
         {
             InitializeComponent();
-
             // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
@@ -139,6 +140,15 @@ namespace Installer
                 };
 
             ShowPage(currentPage);
+
+            var assembly = Assembly.GetExecutingAssembly();
+            var resources = assembly.GetManifestResourceNames();
+            foreach (var r in resources)
+            {
+                Console.WriteLine(r); // شوف الأسماء الفعلية
+            }
+
+            PlayMusic.Play("music.mp3", loop: true, volume: 1.0);
 
             string exePath = Path.Combine(GameFolder, "RDR2.exe");
 

@@ -14,7 +14,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Installer.Controls
+namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
     /// <summary>
     /// Interaction logic for links.xaml
