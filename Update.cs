@@ -51,7 +51,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
             catch (Exception ex)
             {
-                MessageBox.Show("يتم صيانة سيرفرات التعريب في الوقت الحالي, حاول في وقت اخر");
+                MessageBox.Show("لا يوجد اتصال بالانترنت او هناك عطل في سيرفر التعريب حاول في وقت اخر");
             }
 
             return false;
