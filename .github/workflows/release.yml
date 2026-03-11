@@ -24,7 +24,7 @@ jobs:
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
-      # 5️⃣ استخراج نسخة EXE ومساره النسبي
+      # 5️⃣ استخراج نسخة EXE ومساره الكامل
       - name: Get EXE Version
         id: get_version
         shell: pwsh
@@ -47,13 +47,9 @@ jobs:
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "EXE version: $version"
 
-          # تحويل المسار لمسار نسبي من جذر المستودع
-          $repoRoot = (Get-Location).Path
-          $relativePath = $exe.FullName.Replace($repoRoot + "\", "")
-
-          # تمرير النسخة والمسار النسبي كـ outputs
+          # تمرير النسخة ومسار EXE كـ outputs
           "version=$version" >> $env:GITHUB_OUTPUT
-          "release_exe_path=$relativePath" >> $env:GITHUB_OUTPUT
+          "release_exe_path=$($exe.FullName)" >> $env:GITHUB_OUTPUT
 
       # 6️⃣ إنشاء أو تحديث الـ release
       - name: Create or Update Release
