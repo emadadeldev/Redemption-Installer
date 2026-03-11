@@ -53,4 +53,4 @@ jobs:
           name: Update ${{ steps.get_version.outputs.version }}
           files: ${{ steps.get_version.outputs.release_exe_path }}
           token: ${{ secrets.PAT_TOKEN }}
-          allow_updates: true
+          overwrite_files: true
