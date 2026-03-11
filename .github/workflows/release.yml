@@ -8,24 +8,19 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      # خطوة 1: استنساخ الريبو
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # خطوة 2: إعداد MSBuild
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      # خطوة 3: استعادة الحزم
       - name: Restore NuGet Packages
         run: nuget restore Installer.sln
 
-      # خطوة 4: بناء المشروع
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
-      # خطوة 5: إعادة تسمية EXE واستخراج النسخة
-      - name: Rename EXE & Get Version
+      - name: Get EXE Version
         id: get_version
         shell: pwsh
         run: |
@@ -46,18 +41,11 @@ jobs:
           # استخراج نسخة المنتج
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "EXE version: $version"
-
-          # إعادة التسمية لتتضمن النسخة بالشكل المطلوب
-          $newExeName = "RTEA v$version.exe"
-          $finalExePath = Join-Path $releaseFolder.FullName $newExeName
-          Rename-Item -Path $exe.FullName -NewName $newExeName -Force
-          Unblock-File -Path $finalExePath
           
-          # تمرير النسخة ومسار EXE كـ outputs
+          # تمرير النسخة ومسار EXE كـ outputs (بدون إعادة التسمية)
           "version=$version" >> $env:GITHUB_OUTPUT
-          "release_exe_path=$finalExePath" >> $env:GITHUB_OUTPUT
+          "release_exe_path=$exe.FullName" >> $env:GITHUB_OUTPUT
 
-      # خطوة 6: إنشاء أو تحديث Release على GitHub
       - name: Create or Update Release
         uses: ncipollo/release-action@v1
         with:
