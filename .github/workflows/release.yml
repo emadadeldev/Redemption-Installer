@@ -8,18 +8,23 @@ jobs:
     runs-on: windows-latest
 
     steps:
+      # 1️⃣ استنساخ المستودع
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # 2️⃣ إعداد MSBuild
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      # 3️⃣ استعادة الحزم
       - name: Restore NuGet Packages
         run: nuget restore Installer.sln
 
+      # 4️⃣ بناء المشروع
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
+      # 5️⃣ استخراج نسخة EXE ومساره النسبي
       - name: Get EXE Version
         id: get_version
         shell: pwsh
@@ -41,11 +46,16 @@ jobs:
           # استخراج نسخة المنتج
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "EXE version: $version"
-          
-          # تمرير النسخة ومسار EXE كـ outputs (بدون إعادة التسمية)
-          "version=$version" >> $env:GITHUB_OUTPUT
-          "release_exe_path=$exe.FullName" >> $env:GITHUB_OUTPUT
 
+          # تحويل المسار لمسار نسبي من جذر المستودع
+          $repoRoot = (Get-Location).Path
+          $relativePath = $exe.FullName.Replace($repoRoot + "\", "")
+
+          # تمرير النسخة والمسار النسبي كـ outputs
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "release_exe_path=$relativePath" >> $env:GITHUB_OUTPUT
+
+      # 6️⃣ إنشاء أو تحديث الـ release
       - name: Create or Update Release
         uses: softprops/action-gh-release@v2
         with:
