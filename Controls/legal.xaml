@@ -14,10 +14,9 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <TextBlock  Text="- يجب عليك قراءة الشروط -" Style="{StaticResource title}" Grid.Row="0"/>
+        <TextBlock  Text="- يجب عليك الموافقة على الشروط -" Style="{StaticResource title}" Grid.Row="0"/>
 
         <StackPanel Orientation="Vertical" Grid.Row="1">
-
 
             <TextBlock Style="{StaticResource desc}">
             🎮 لا تدع اللعبة تلهيك عن واجباتك الدينية والدنيوية.
