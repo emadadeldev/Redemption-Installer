@@ -6,43 +6,63 @@
 
     <Application.Resources>
 
+        <!--TextBlock Fade-In Base-->
+        <Style x:Key="FadeTextBlock" TargetType="TextBlock">
+            <Setter Property="Opacity" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsVisible" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                            Storyboard.TargetProperty="Opacity"
+                            From="0"
+                            To="1"
+                            Duration="0:0:0.3"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
         <!--Title-->
-        <Style x:Key="title" TargetType="TextBlock">
+        <Style x:Key="title" TargetType="TextBlock"
+       BasedOn="{StaticResource FadeTextBlock}">
             <Setter Property="Text" Value="هذا نص تجريبي"/>
-                <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
-            <Setter Property="FontSize" Value="20"/>
-            <Setter Property="Margin" Value="0 0 0 8"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
             <Setter Property="FlowDirection" Value="RightToLeft"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="Orange"/>
             <Setter Property="TextAlignment" Value="Center"/>
         </Style>
-        <!--Title-->
-        
+
         <!--Desc-->
-        <Style x:Key="desc" TargetType="TextBlock">
+        <Style x:Key="desc" TargetType="TextBlock"
+       BasedOn="{StaticResource FadeTextBlock}">
             <Setter Property="Focusable" Value="True"/>
-            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontSize" Value="16"/>
             <Setter Property="TextAlignment" Value="Left"/>
             <Setter Property="FlowDirection" Value="RightToLeft"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="VerticalAlignment" Value="Top"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
             <Setter Property="Foreground" Value="WhiteSmoke"/>
         </Style>
-        <!--Desc-->
 
-        <!--Name-->
-        <Style x:Key="names" TargetType="TextBlock">
+        <!--Names-->
+        <Style x:Key="names" TargetType="TextBlock"
+       BasedOn="{StaticResource FadeTextBlock}">
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontSize" Value="17"/>
             <Setter Property="Foreground" Value="WhiteSmoke"/>
             <Setter Property="TextAlignment" Value="Center"/>
         </Style>
-        <!--Name-->
-        
+
         <!--Scrollbar Thumbs-->
         <Style x:Key="ScrollThumbs" TargetType="{x:Type Thumb}">
             <Setter Property="Template">
@@ -297,24 +317,6 @@
             </Setter>
         </Style>
         <!--ComboBox Style-->
-
-        <!--Listview Fade in-->
-        <Storyboard x:Key="FadeOutStoryboard">
-            <DoubleAnimation
-            Storyboard.TargetProperty="Opacity"
-            From="0" To="1" Duration="0:0:0.4" />
-        </Storyboard>
-        <!--Listview Fade in-->
-
-        <!--TextBlock fade out-->
-        <Style TargetType="TextBlock">
-            <Style.Triggers>
-                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
-                    <BeginStoryboard Storyboard="{StaticResource FadeOutStoryboard}" />
-                </EventTrigger>
-            </Style.Triggers>
-        </Style>
-        <!--TextBlock fade out-->
 
         <!--CardStyle-->
         <Style x:Key="CardStyle" TargetType="Border">

@@ -7,9 +7,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
     /// </summary>
     public partial class legal : UserControl
     {
-
-        MainWindow window;
-
         public legal()
         {
             InitializeComponent();

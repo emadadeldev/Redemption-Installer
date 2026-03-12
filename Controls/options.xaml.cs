@@ -28,14 +28,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (fontMap.ContainsKey(_subtitlesfont.SelectedIndex))
             {
-                Helper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
+                OptionsHelper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
             }
 
             //Helper.RenameSubtitle(_subBox.SelectedIndex);
-            Helper.RenameColors(_subtitlesColor.SelectedIndex);
+            OptionsHelper.RenameColors(_subtitlesColor.SelectedIndex);
 
             string localXmlPath = Path.Combine(destDir, "install.xml");
-            Helper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex);
+            OptionsHelper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex);
 
             return true;
         }

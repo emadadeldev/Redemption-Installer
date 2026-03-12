@@ -55,18 +55,16 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             InitializeComponent();
 
-            // Events
-            _legal._agree.Checked += _agree_Checked;
-            _legal._agree.Unchecked += _disagree_Checked;
-
-            _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
-            _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
-
             InitPages();
             ShowPage(currentPage);
 
-            Helper.CheckGamePath();
-            PlayMusic.Play("music.aac", loop: true, volume: 0.5);
+            OptionsHelper.CheckGamePath();
+
+            // Events
+            _legal._agree.Checked += _agree_Checked;
+            _legal._agree.Unchecked += _disagree_Checked;
+            _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
+            _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
         }
 
         void InitPages()
@@ -78,7 +76,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 {
                     Control = _welcome,
                     NextEnabled = true,
-                    BackEnabled = false
+                    BackVisible = false,
 
                 },
 
@@ -86,7 +84,9 @@ namespace EmadAdel.RedemptionTeam.Installer
                 {
                     Control = _names,
                     NextEnabled = true,
+                    BackVisible = true,
                     BackEnabled = false,
+
                     OnShow = _names.StartCredits,
                     OnNext = () => _names.NextPressed()
                 },
@@ -292,6 +292,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             );
 
             if (result == MessageBoxResult.Yes)
+                TempFolderHelper.Delete();
                 Close();
         }
      

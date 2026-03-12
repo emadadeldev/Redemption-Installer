@@ -3,7 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
-using System.Net.NetworkInformation;
+using System.Security.Policy;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,9 +19,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
     /// </summary>
     public partial class download : UserControl
     {
-        private const string RTEAVersion = "http://rtea.emadadel4-a0a.workers.dev/?lml-ver";
-        private const string lml_update = "http://rtea.emadadel4-a0a.workers.dev/?lml-update";
-
         private string zipFilePath;
         private bool isDownloading = false;
         private bool downloadCompleted = false;
@@ -51,25 +48,41 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         public async void StartDownload()
         {
-            if (isDownloading) return;
-
-            bool isNetworkAvailable = NetworkInterface.GetIsNetworkAvailable();
-            if (!isNetworkAvailable)
+            if (!NetworkHelper.IsInternetAvailable())
             {
-                _loadingText.Text = "لا يوجد اتصال بالانترنت.";
+                _loadingText.Text = "لا يوجد اتصال بالإنترنت.";
                 downloadFailed = true;
                 return;
             }
+
+            if (isDownloading) return;
 
             string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/Subtitles/install.xml");
 
             string remoteVersion = null;
             string currentVersion = null;
 
-            using (HttpClient client = new HttpClient())
+            try
             {
-                remoteVersion = await client.GetStringAsync(RTEAVersion);
-                remoteVersion = remoteVersion.Trim(); 
+                using (HttpClient client = new HttpClient())
+                {
+                    remoteVersion = await client.GetStringAsync(Urls.RTEAVersion);
+                    remoteVersion = remoteVersion.Trim();
+                }
+            }
+            catch (HttpRequestException)
+            {
+                _loadingText.Text = "لا يوجد اتصال بالإنترنت، أو السيرفر تحت الصيانة حالياً.";
+                _loadingText.FontSize = 25;
+                downloadFailed = true;
+                return;
+            }
+            catch (TaskCanceledException)
+            {
+                _loadingText.Text = "انقطع الاتصال.";
+                _loadingText.FontSize = 25;
+                downloadFailed = true;
+                return;
             }
 
             if (File.Exists(localXmlPath))
@@ -138,7 +151,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 zipFilePath = Path.Combine(Path.GetTempPath(), "update.zip");
 
-                await DownloadFileAsync(lml_update, zipFilePath);
+                await DownloadFileAsync(Urls.LmlUpdate, zipFilePath);
 
                 _loadingText.Text = "جاري التثبيت...";
                 ExtractZipWithOverride(zipFilePath);
@@ -210,6 +223,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             string tempFolder = Path.Combine(Path.GetTempPath(), "RTEA");
             string destDir = AppDomain.CurrentDomain.BaseDirectory;
 
+            TempFolderHelper.CreateClean();
+
             using (ZipArchive archive = ZipFile.OpenRead(zipPath))
             {
                 foreach (ZipArchiveEntry entry in archive.Entries)
@@ -240,18 +255,18 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 if (Directory.Exists(lmlFolder))
                 {
                     string destLml = Path.Combine(destDir, "lml");
-                    Helper.CopyFolder(lmlFolder, destLml);
+                    OptionsHelper.CopyFolder(lmlFolder, destLml);
                 }
             }
 
             // keep user options
             if (SubBG)
             {
-                Helper.RenameSubtitle(0);
+                OptionsHelper.RenameSubtitle(0);
             }
             else
             {
-                Helper.RenameSubtitle(1);
+                OptionsHelper.RenameSubtitle(1);
             }
         }
 

@@ -24,7 +24,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             if (!updated)
             {
-                Helper.ExtractOptionsToTemp();
+                OptionsHelper.ExtractOptionsToTemp();
                 SplashWindow splash = new SplashWindow();
                 splash.Show();
             }

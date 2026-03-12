@@ -3,13 +3,30 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Xml;
 
 namespace EmadAdel.RedemptionTeam.Installer.Helpers
 {
+    public static class Urls
+    {
+        public const string RTEAVersion = "http://rtea.emadadel4-a0a.workers.dev/?lml-ver";
+        public const string LmlUpdate = "http://rtea.emadadel4-a0a.workers.dev/?lml-update";
+    }
 
-    public static class Helper
+    public static class NetworkHelper
+    {
+        [DllImport("wininet.dll")]
+        private static extern bool InternetGetConnectedState(out int flags, int reserved);
+
+        public static bool IsInternetAvailable()
+        {
+            return InternetGetConnectedState(out int flags, 0);
+        }
+    }
+
+    public static class OptionsHelper
     {
         private static string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
 
@@ -188,6 +205,28 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 main._tipText.Text = "انت كدا ناصح ؟ انقل المثبت في فولدر اللعبة وبطل هبل";
                 return;
             }
+
+            PlayMusic.Play("music.aac", loop: true, volume: 0.5);
+        }
+    }
+
+    public static class TempFolderHelper
+    {
+        private static readonly string tempFolder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RTEA");
+
+        public static string Path => tempFolder;
+
+        public static void CreateClean()
+        {
+            if (Directory.Exists(tempFolder))
+                Directory.Delete(tempFolder, true);
+            Directory.CreateDirectory(tempFolder);
+        }
+
+        public static void Delete()
+        {
+            if (Directory.Exists(tempFolder))
+                Directory.Delete(tempFolder, true);
         }
     }
 }

@@ -35,7 +35,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 Section1,
                 Section2,
-                Section3
+                Section3,
+                Section4,
+                Section5,
+                Section6,
+                Section7,
+                Section8,
+                Section9,
+                Section10,
             };
 
             FadeSectionsSequentially(allSections, ShowScrollNames);
@@ -53,8 +60,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             var section = sections[index];
 
             var fadeIn = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1));
-            var stay = new DoubleAnimation(1, 1, TimeSpan.FromSeconds(2)) { BeginTime = TimeSpan.FromSeconds(1) };
-            var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(1)) { BeginTime = TimeSpan.FromSeconds(3) };
+            var stay = new DoubleAnimation(1, 1, TimeSpan.FromSeconds(4.9)) { BeginTime = TimeSpan.FromSeconds(1) };
+            var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromSeconds(1)) { BeginTime = TimeSpan.FromSeconds(5) };
 
             var sb = new Storyboard();
             _currentStoryboard = sb;
@@ -92,6 +99,18 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 Section1.Opacity = 0;
                 Section2.Opacity = 0;
                 Section3.Opacity = 0;
+                Section4.Opacity = 0;
+
+                //Testers
+                Section5.Opacity = 0;
+
+
+                //Thank to
+                Section6.Opacity = 0;
+                Section7.Opacity = 0;
+                Section8.Opacity = 0;
+                Section9.Opacity = 0;
+                Section10.Opacity = 0;
 
                 ShowScrollNames();
                 _creditsSkipped = true;
