@@ -154,7 +154,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
         public static string ExtractOptionsToTemp()
         {
-            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA/options/");
+            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA/installer/options/");
             Directory.CreateDirectory(tempDir);
 
             var assembly = Assembly.GetExecutingAssembly();

@@ -43,9 +43,9 @@
                 </Grid.RowDefinitions>
 
                 <!-- المحتوى الرئيسي (الصفحات) -->
-                <Grid Grid.Column="1" Margin="15 35 25 0" Grid.Row="0">
+                <Grid Grid.Column="1" Margin="15 40 25 0" Grid.Row="0">
                     <local:names x:Name="_names" Visibility="Collapsed"/>
-                    <local:legal x:Name="_legal" Visibility="Visible"/>
+                    <local:legal x:Name="_legal" Margin="0 0 25 0" Visibility="Visible"/>
                     <local:options x:Name="_options" Margin="0 20 0 0" Visibility="Collapsed"/>
                     <local:welcome x:Name="_welcome" Visibility="Collapsed"/>
                     <local:download x:Name="_download" Visibility="Collapsed"/>

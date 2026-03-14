@@ -24,6 +24,8 @@
             <TextBlock x:Name="_loadingText"
             Grid.Row="1"
             TextAlignment="Center"
+            VerticalAlignment="Center"
+            FontSize="25"
             Style="{StaticResource desc}"
             Foreground="White"/>
 

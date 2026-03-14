@@ -3,7 +3,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
-using System.Security.Policy;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,12 +10,8 @@ using System.Windows.Input;
 using System.Xml;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
-
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
-    /// <summary>
-    /// Interaction logic for download.xaml
-    /// </summary>
     public partial class download : UserControl
     {
         private string zipFilePath;
@@ -45,7 +40,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             prog.Value = 0;
         }
 
-
         public async void StartDownload()
         {
             if (!NetworkHelper.IsInternetAvailable())
@@ -57,7 +51,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (isDownloading) return;
 
-            string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/Subtitles/install.xml");
+            string localXmlPath = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "lml/RT/Subtitles/install.xml");
 
             string remoteVersion = null;
             string currentVersion = null;
@@ -70,17 +66,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     remoteVersion = remoteVersion.Trim();
                 }
             }
-            catch (HttpRequestException)
+            catch
             {
-                _loadingText.Text = "لا يوجد اتصال بالإنترنت، أو السيرفر تحت الصيانة حالياً.";
-                _loadingText.FontSize = 25;
-                downloadFailed = true;
-                return;
-            }
-            catch (TaskCanceledException)
-            {
-                _loadingText.Text = "انقطع الاتصال.";
-                _loadingText.FontSize = 25;
+                _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً.";
                 downloadFailed = true;
                 return;
             }
@@ -97,19 +85,17 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                         currentVersion = versionNode.InnerText.Trim();
 
                     XmlNode metadataNode = xmlDoc.SelectSingleNode("//EasyInstall/Metadata");
+
                     if (metadataNode != null)
                     {
-                        // Font
                         var fontNode = metadataNode.SelectSingleNode("Font");
                         if (fontNode != null && int.TryParse(fontNode.InnerText.Trim(), out int fontVal))
                             Font = fontVal;
 
-                        // SubColor
                         var subColorNode = metadataNode.SelectSingleNode("SubColor");
                         if (subColorNode != null && bool.TryParse(subColorNode.InnerText.Trim(), out bool subColorVal))
                             SubColor = subColorVal;
 
-                        // SubBG
                         var subBGNode = metadataNode.SelectSingleNode("SubBG");
                         if (subBGNode != null && bool.TryParse(subBGNode.InnerText.Trim(), out bool subBGVal))
                             SubBG = subBGVal;
@@ -125,19 +111,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 if (currentVersion == remoteVersion)
                 {
-                    _loadingText.Text = "لأ يتوفر أي تحديث في الوقت الحالي.";
-                    _loadingText.FontSize = 25;
-                    main._next.IsEnabled = true;
+                    _loadingText.Text = "لا يوجد تحديث حالياً.";
+                    if (main != null) main._next.IsEnabled = true;
                     return;
                 }
-                else
-                {
-                    _loadingText.Text = "يوجد تحديث, جاري التنزيل...";
-                }
-            }
-            else
-            {
-                _loadingText.Text = "جاري تنزيل احدث نسخة من التعريب";
+
+                _loadingText.Text = "يوجد تحديث، جاري التنزيل...";
             }
 
             try
@@ -154,25 +133,42 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 await DownloadFileAsync(Urls.LmlUpdate, zipFilePath);
 
                 _loadingText.Text = "جاري التثبيت...";
-                ExtractZipWithOverride(zipFilePath);
+
+                try
+                {
+                    await Task.Run(() => ExtractZipWithOverride(zipFilePath));
+                }
+                catch
+                {
+                    _loadingText.Text = "حدث خطأ أثناء التثبيت.";
+                    return;
+                }
 
                 if (File.Exists(zipFilePath))
                     File.Delete(zipFilePath);
 
                 prog.Value = 100;
+
                 _loadingText.Text = "تم التثبيت بنجاح.";
 
                 downloadCompleted = true;
                 downloadFailed = false;
-                main._next.IsEnabled = true;
+
+                if (main != null)
+                    main._next.IsEnabled = true;
             }
             catch
             {
                 downloadFailed = true;
                 downloadCompleted = false;
-                main._next.IsEnabled = true;
-                _loadingText.Text = "فشل التحميل، يتم صيانة السيرفر حاليا.";
-                main._next.Content = "تنزيل";
+
+                if (main != null)
+                {
+                    main._next.IsEnabled = true;
+                    main._next.Content = "تنزيل";
+                }
+
+                _loadingText.Text = "فشل التحميل.";
             }
             finally
             {
@@ -184,33 +180,45 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         {
             using (HttpClient client = new HttpClient())
             {
-                client.DefaultRequestHeaders.UserAgent.Clear();
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("rtea.Installer.exe");
 
-                using (HttpResponseMessage response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead))
+                using (HttpResponseMessage response = await client.GetAsync(
+                    url,
+                    HttpCompletionOption.ResponseHeadersRead))
                 {
                     response.EnsureSuccessStatusCode();
 
-                    long totalBytes = response.Content.Headers.ContentLength ?? -1L;
-                    long totalRead = 0L;
+                    _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
+
+                    long totalBytes = response.Content.Headers.ContentLength ?? -1;
+                    long totalRead = 0;
 
                     byte[] buffer = new byte[81920];
 
                     using (Stream contentStream = await response.Content.ReadAsStreamAsync())
-                    using (FileStream fileStream = new FileStream(destination, FileMode.Create, FileAccess.Write, FileShare.None))
+                    using (FileStream fileStream = new FileStream(
+                        destination,
+                        FileMode.Create,
+                        FileAccess.Write,
+                        FileShare.None))
                     {
                         int bytesRead;
+
                         while ((bytesRead = await contentStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
                         {
                             await fileStream.WriteAsync(buffer, 0, bytesRead);
+
                             totalRead += bytesRead;
 
                             if (totalBytes > 0)
                             {
-                                double progress = ((double)totalRead / totalBytes) * 100.0;
-                                if (progress > 100) progress = 100;
-                                int displayProgress = (int)Math.Round(progress);
-                                Dispatcher.Invoke(() => prog.Value = displayProgress);
+                                double progress = ((double)totalRead / totalBytes) * 100;
+                                int display = (int)Math.Round(progress);
+
+                                Dispatcher.Invoke(() =>
+                                {
+                                    prog.Value = display;
+                                });
                             }
                         }
                     }
@@ -252,6 +260,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
 
                 string lmlFolder = Path.Combine(tempFolder, "lml");
+
                 if (Directory.Exists(lmlFolder))
                 {
                     string destLml = Path.Combine(destDir, "lml");
@@ -259,15 +268,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
             }
 
-            // keep user options
             if (SubBG)
-            {
                 OptionsHelper.RenameSubtitle(0);
-            }
             else
-            {
                 OptionsHelper.RenameSubtitle(1);
-            }
         }
 
         public void StopDownload()
@@ -283,20 +287,20 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         public bool Retry()
         {
-            if (isDownloading) return false; 
+            if (isDownloading) return false;
 
             if (downloadFailed)
             {
-                StartDownload(); 
+                StartDownload();
                 return false;
             }
 
-            return true; 
+            return true;
         }
+
         private void prog_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            //للتجربة فقط
-            //StartDownload();
+            // StartDownload();
         }
     }
 }

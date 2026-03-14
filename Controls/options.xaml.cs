@@ -19,8 +19,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             var fontMap = new Dictionary<int, string>
             {
-                { 0, Path.Combine(tempDir, "options/fonts/", "arial") },
-                { 1, Path.Combine(tempDir, "options/fonts/", "opensans") },
+                { 0, Path.Combine(tempDir, "installer/options/fonts/", "arial") },
+                { 1, Path.Combine(tempDir, "installer/options/fonts/", "opensans") },
             };
 
             string destDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/subtitles/");
