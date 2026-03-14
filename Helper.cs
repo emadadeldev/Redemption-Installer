@@ -208,6 +208,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             PlayMusic.Play("music.aac", loop: true, volume: 0.5);
         }
+        public static string GetProgramVersion() =>
+    Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
     }
 
     public static class TempFolderHelper
@@ -229,4 +231,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 Directory.Delete(tempFolder, true);
         }
     }
+
+
 }

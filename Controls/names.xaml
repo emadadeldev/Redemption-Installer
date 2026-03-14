@@ -61,6 +61,7 @@
             </StackPanel>
 
             <StackPanel x:Name="Section7" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="شكر خاص للاعضاء السابقين" Style="{StaticResource title}"/>
                 <TextBlock Style="{StaticResource names}" Text="Oufra" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="BIGAZK" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Reda23" TextAlignment="Center"/>
@@ -70,6 +71,7 @@
             </StackPanel>
 
             <StackPanel x:Name="Section8" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="شكر خاص للاعضاء السابقين" Style="{StaticResource title}"/>
                 <TextBlock Style="{StaticResource names}" Text="yousef alhmdany" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="adam abs Ahmed Halawa" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Ahmed Zahran" TextAlignment="Center"/>
@@ -79,6 +81,7 @@
             </StackPanel>
 
             <StackPanel x:Name="Section9" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="شكر خاص للاعضاء السابقين" Style="{StaticResource title}"/>
                 <TextBlock Style="{StaticResource names}" Text="Claire2042" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="REDA GAMES" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Majed Abdullah" TextAlignment="Center"/>
@@ -88,6 +91,7 @@
             </StackPanel>
 
             <StackPanel x:Name="Section10" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="شكر خاص للاعضاء السابقين" Style="{StaticResource title}"/>
                 <TextBlock Style="{StaticResource names}" Text="Saad Shubber" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Tahar Jaafer" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="AhmedZezo" TextAlignment="Center"/>

@@ -4,12 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:EmadAdel.RedemptionTeam.Installer.Controls"
-             mc:Ignorable="d" 
-             FontSize="16">
+             mc:Ignorable="d">
     <Grid>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
@@ -18,87 +16,119 @@
         <StackPanel Grid.Row="0" Orientation="Vertical" Grid.RowSpan="2">
 
             <Border Style="{StaticResource CardStyle}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                <StackPanel>
 
-                    <ComboBox Grid.Column="0"
-                        x:Name="_subtitlesfont"
-                        SelectedIndex="1"
-                        Width="150"
-                        HorizontalAlignment="Left"
-                        Foreground="White">
-                        <ComboBoxItem Content="Arial"/>
-                        <ComboBoxItem Content="Frutiger"/>
-                    </ComboBox>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="1"
-                               
+                        <ComboBox Grid.Column="0"
+                      x:Name="_subtitlesfont"
+                      SelectedIndex="1"
+                      Width="150"
+                      HorizontalAlignment="Left"
+                      Foreground="White">
+                            <ComboBoxItem Content="Arial"/>
+                            <ComboBoxItem Content="Frutiger"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Column="1"
                        Text="خط الحوارات"
-                       FontSize="18"
+                       FontSize="20"
                        Foreground="White"
                        VerticalAlignment="Center"
                        Margin="15 0 0 0"/>
+                    </Grid>
 
-                </Grid>
+                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                   FontSize="14"
+                   TextAlignment="Right"
+                   Foreground="#AAAAAA"
+                   Margin="0,5,0,0"/>
+
+                </StackPanel>
             </Border>
 
             <Border Style="{StaticResource CardStyle}">
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                <StackPanel>
 
-                    <ComboBox Grid.Column="0"
-                        x:Name="_subtitlesColor"
-                        Width="150"
-                        SelectedIndex="0"
-                        HorizontalAlignment="Left"
-                        Foreground="White">
-                        <ComboBoxItem Content="نعم"/>
-                        <ComboBoxItem Content="لا"/>
-                    </ComboBox>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="1"
-                         Text="حوارات ملونة"
-                         FontSize="18"
-                         Foreground="White"
-                         VerticalAlignment="Center"
-                         Margin="15 0 0 0"/>
-                </Grid>
+                        <ComboBox Grid.Column="0"
+                      x:Name="_subtitlesColor"
+                      Width="150"
+                      SelectedIndex="0"
+                      HorizontalAlignment="Left"
+                      Foreground="White">
+                            <ComboBoxItem Content="نعم"/>
+                            <ComboBoxItem Content="لا"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Column="1"
+                       Text="حوارات ملونة"
+                       FontSize="20"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       Margin="15 0 0 0"/>
+                    </Grid>
+
+                    <!-- Hint -->
+                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                   FontSize="14"
+                   TextAlignment="Right"
+                   Foreground="#AAAAAA"
+                   Margin="0,5,0,0"/>
+
+                </StackPanel>
+
             </Border>
 
             <Border Style="{StaticResource CardStyle}">
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                <StackPanel>
 
-                    <ComboBox Grid.Column="0"
-                x:Name="_subBox"
-                Width="150"
-                SelectedIndex="0"
-                HorizontalAlignment="Left"
-                Foreground="White">
-                        <ComboBoxItem Content="نعم"/>
-                        <ComboBoxItem Content="لا"/>
-                    </ComboBox>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="1"
-                 Text="خلفية الحوارات"
-                 FontSize="18"
-                 Foreground="White"
-                 VerticalAlignment="Center"
-                 Margin="15 0 0 0"/>
-                </Grid>
+                        <ComboBox Grid.Column="0"
+                      x:Name="_subBox"
+                      Width="150"
+                      SelectedIndex="0"
+                      HorizontalAlignment="Left"
+                      Foreground="White">
+                            <ComboBoxItem Content="نعم"/>
+                            <ComboBoxItem Content="لا"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Column="1"
+                       Text="خلفية الحوارات"
+                       FontSize="20"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       Margin="15 0 0 0"/>
+                    </Grid>
+
+                    <!-- Hint -->
+                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                       FontSize="14"
+                       TextAlignment="Right"
+                       Foreground="#AAAAAA"
+                       Margin="0,5,0,0"/>
+
+                </StackPanel>
+
             </Border>
 
             <!--Preview Text-->

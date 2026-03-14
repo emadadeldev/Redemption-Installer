@@ -1,4 +1,5 @@
 ﻿using System.Windows.Controls;
+using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
@@ -8,9 +9,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
     /// </summary>
     public partial class welcome : UserControl
     {
+        public string InstallerVersion { get; set; }
+
         public welcome()
         {
             InitializeComponent();
+            InstallerVersion = OptionsHelper.GetProgramVersion();
+            this.DataContext = this;
         }
     }
 }
