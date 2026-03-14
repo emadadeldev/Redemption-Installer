@@ -13,6 +13,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
     {
         public const string RTEAVersion = "http://rtea.emadadel4-a0a.workers.dev/?lml-ver";
         public const string LmlUpdate = "http://rtea.emadadel4-a0a.workers.dev/?lml-update";
+        public const string _InstallerVersion = "http://rtea.emadadel4-a0a.workers.dev/?installer-version";
+        public const string _DownloadLink = "http://rtea.emadadel4-a0a.workers.dev/?download-installer";
     }
 
     public static class NetworkHelper

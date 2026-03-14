@@ -44,11 +44,11 @@
 
                 <!-- المحتوى الرئيسي (الصفحات) -->
                 <Grid Grid.Column="1" Margin="20 50 20 0" Grid.Row="0">
-                    <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Visible"/>
+                    <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:names x:Name="_names" Visibility="Collapsed"/>
                     <local:legal x:Name="_legal" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:download x:Name="_download" Visibility="Collapsed"/>
-                    <local:options x:Name="_options" Visibility="Collapsed"/>
+                    <local:options x:Name="_options" Visibility="Visible"/>
                     <local:thankyou x:Name="_thankyou" Visibility="Collapsed"/>
                 </Grid>
 

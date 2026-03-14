@@ -42,7 +42,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
     public partial class MainWindow : Window
     {
-        private int currentPage = 0;
+        private int currentPage = 4;
         private List<PageInfo> pages;
 
         private string[] quotes =

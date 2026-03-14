@@ -8,13 +8,13 @@
     <Grid>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <StackPanel Grid.Row="0" Orientation="Vertical">
 
-        <StackPanel Grid.Row="0" Orientation="Vertical" Grid.RowSpan="2">
-
+            <!-- Font Option -->
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
 
@@ -25,130 +25,121 @@
                         </Grid.ColumnDefinitions>
 
                         <ComboBox Grid.Column="0"
-                      x:Name="_subtitlesfont"
-                      SelectedIndex="1"
-                      Width="150"
-                      HorizontalAlignment="Left"
-                      Foreground="White">
+                                  x:Name="_subtitlesfont"
+                                  SelectedIndex="1"
+                                  Width="120"
+                                  HorizontalAlignment="Left"
+                                  Foreground="White">
                             <ComboBoxItem Content="Arial"/>
                             <ComboBoxItem Content="Frutiger"/>
                         </ComboBox>
 
                         <TextBlock Grid.Column="1"
-                       Text="خط الحوارات"
-                       FontSize="20"
-                       Foreground="White"
-                       VerticalAlignment="Center"
-                       Margin="15 0 0 0"/>
+                                   Text="خط الحوارات"
+                                   FontSize="18"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,5,0"/>
                     </Grid>
 
                     <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
-                   FontSize="14"
-                   TextAlignment="Right"
-                   Foreground="#AAAAAA"
-                   Margin="0,5,0,0"/>
+                               TextAlignment="Right"
+                               Foreground="#AAAAAA"
+                               FontSize="12"/>
 
                 </StackPanel>
             </Border>
 
+            <!-- Colored Subtitles Option -->
             <Border Style="{StaticResource CardStyle}">
-
                 <StackPanel>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
                         <ComboBox Grid.Column="0"
-                      x:Name="_subtitlesColor"
-                      Width="150"
-                      SelectedIndex="0"
-                      HorizontalAlignment="Left"
-                      Foreground="White">
+                                  x:Name="_subtitlesColor"
+                                  Width="120"
+                                  SelectedIndex="0"
+                                  HorizontalAlignment="Left"
+                                  Foreground="White">
                             <ComboBoxItem Content="نعم"/>
                             <ComboBoxItem Content="لا"/>
                         </ComboBox>
 
                         <TextBlock Grid.Column="1"
-                       Text="حوارات ملونة"
-                       FontSize="20"
-                       Foreground="White"
-                       VerticalAlignment="Center"
-                       Margin="15 0 0 0"/>
+                                   Text="حوارات ملونة"
+                                   FontSize="18"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,5,0"/>
                     </Grid>
 
-                    <!-- Hint -->
                     <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
-                   FontSize="14"
-                   TextAlignment="Right"
-                   Foreground="#AAAAAA"
-                   Margin="0,5,0,0"/>
+                               TextAlignment="Right"
+                               Foreground="#AAAAAA"
+                               FontSize="12"/>
 
                 </StackPanel>
-
             </Border>
 
+            <!-- Background Option -->
             <Border Style="{StaticResource CardStyle}">
-
                 <StackPanel>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
                         <ComboBox Grid.Column="0"
-                      x:Name="_subBox"
-                      Width="150"
-                      SelectedIndex="0"
-                      HorizontalAlignment="Left"
-                      Foreground="White">
+                                  x:Name="_subBox"
+                                  Width="120"
+                                  SelectedIndex="0"
+                                  HorizontalAlignment="Left"
+                                  Foreground="White">
                             <ComboBoxItem Content="نعم"/>
                             <ComboBoxItem Content="لا"/>
                         </ComboBox>
 
                         <TextBlock Grid.Column="1"
-                       Text="خلفية الحوارات"
-                       FontSize="20"
-                       Foreground="White"
-                       VerticalAlignment="Center"
-                       Margin="15 0 0 0"/>
+                                   Text="خلفية الحوارات"
+                                   FontSize="18"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,5,0"/>
                     </Grid>
 
-                    <!-- Hint -->
                     <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
-                       FontSize="14"
-                       TextAlignment="Right"
-                       Foreground="#AAAAAA"
-                       Margin="0,5,0,0"/>
+                               TextAlignment="Right"
+                               Foreground="#AAAAAA"
+                               FontSize="12"/>
 
                 </StackPanel>
-
-            </Border>
-
-            <!--Preview Text-->
-            <Border Grid.Row="1"  x:Name="_bgSubtitlesPreview" Height="100" Width="510" Background="Black">
-                <TextBlock FontSize="22" 
-                           x:Name="_fontPreview"
-                           VerticalAlignment="Center"
-                           HorizontalAlignment="Center"
-                           Foreground="White"
-                           FontFamily="pack://application:,,,/Assets/#frutiger LT Arabic 67 Bold Cn bold" 
-                           FlowDirection="RightToLeft"
-                           TextWrapping="Wrap"
-                           TextAlignment="Center">
-        
-                    نحن لصوص في عالم لا يريدنا بعد الآن.
-
-                </TextBlock>
             </Border>
 
         </StackPanel>
+
+        <!-- Preview Text -->
+        <Border Grid.Row="1" x:Name="_bgSubtitlesPreview" Height="70" Margin="10,5,10,0" Background="Black" CornerRadius="5">
+            <TextBlock 
+                       FontSize="20" 
+                       x:Name="_fontPreview"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Foreground="White"
+                       FontFamily="pack://application:,,,/Assets/#frutiger LT Arabic 67 Bold Cn bold" 
+                       FlowDirection="RightToLeft"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       Padding="5">
+                نحن لصوص في عالم لا يريدنا بعد الآن.
+            </TextBlock>
+        </Border>
 
     </Grid>
 </UserControl>

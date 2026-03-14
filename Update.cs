@@ -1,16 +1,14 @@
-﻿using System;
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows;
+using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
 {
     internal class Update
     {
-        private const string _InstallerVersion = "http://rtea.emadadel4-a0a.workers.dev/?installer-version";
-        private const string _DownloadLink = "http://rtea.emadadel4-a0a.workers.dev/?download-installer";
 
         public async Task<bool> CheckAndRunUpdaterAsync()
         {
@@ -24,7 +22,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 {
                     client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
 
-                    var response = await client.GetAsync(_InstallerVersion);
+                    var response = await client.GetAsync(Urls._InstallerVersion);
                     if (!response.IsSuccessStatusCode) return false;
 
                     string latestVersion = (await response.Content.ReadAsStringAsync()).Trim();
@@ -40,7 +38,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                         Process.Start(new ProcessStartInfo
                         {
-                            FileName = _DownloadLink,
+                            FileName = Urls._DownloadLink,
                             UseShellExecute = true
                         });
 
@@ -49,9 +47,9 @@ namespace EmadAdel.RedemptionTeam.Installer
                     }
                 }
             }
-            catch (Exception)
+            catch
             {
-               //MessageBox.Show("لا يوجد اتصال بالانترنت او هناك عطل في سيرفر التعريب حاول في وقت اخر");
+
             }
 
             return false;
