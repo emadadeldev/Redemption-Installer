@@ -56,30 +56,30 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
         public static void RenameSubtitle(int subBoxIndex)
         {
-            //string folderPath = "lml/replace/update/x64/data/ui/widgets/hud/feeds/subtitle/";
+            string folderPath = "lml/replace/update/x64/data/ui/widgets/hud/feeds/subtitle/";
 
-            //string fileYmt = Path.Combine(folderPath, "subtitle_template.ymt");
-            //string fileNo = Path.Combine(folderPath, "subtitle_template.no");
+            string fileYmt = Path.Combine(folderPath, "subtitle_template.ymt");
+            string fileNo = Path.Combine(folderPath, "subtitle_template.no");
 
-            //string targetFile = subBoxIndex == 1 ? fileNo : fileYmt;
-            //string sourceFile = subBoxIndex == 1 ? fileYmt : fileNo;
+            string targetFile = subBoxIndex == 1 ? fileNo : fileYmt;
+            string sourceFile = subBoxIndex == 1 ? fileYmt : fileNo;
 
-            //try
-            //{
-              //  if (File.Exists(sourceFile))
-               // {
-                  //  if (File.Exists(targetFile))
-                 //       File.Delete(targetFile);
+            try
+            {
+                if (File.Exists(sourceFile))
+                {
+                    if (File.Exists(targetFile))
+                        File.Delete(targetFile);
 
-                   // File.Move(sourceFile, targetFile);
-                    //Console.WriteLine($"Renamed to {Path.GetFileName(targetFile)}");
+                    File.Move(sourceFile, targetFile);
+                    Console.WriteLine($"Renamed to {Path.GetFileName(targetFile)}");
 
-                //}
-           // }
-            //catch (Exception ex)
-            //{
-             //   Console.WriteLine("Error renaming file: " + ex.Message);
-            //}
+                }
+           }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error renaming file: " + ex.Message);
+            }
         }
 
         public static void RenameColors(int subBoxIndex)

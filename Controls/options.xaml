@@ -73,6 +73,35 @@
                 </Grid>
             </Border>
 
+            <Border Style="{StaticResource CardStyle}">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox Grid.Column="0"
+                x:Name="_subBox"
+                Width="150"
+                SelectedIndex="0"
+                HorizontalAlignment="Left"
+                Foreground="White">
+                        <ComboBoxItem Content="نعم"/>
+                        <ComboBoxItem Content="لا"/>
+                    </ComboBox>
+
+                    <TextBlock Grid.Column="1"
+                 Text="خلفية الحوارات"
+                 FontSize="18"
+                 Foreground="White"
+                 VerticalAlignment="Center"
+                 Margin="15 0 0 0"/>
+                </Grid>
+            </Border>
+
+            <!--Preview Text-->
             <Border Grid.Row="1"  x:Name="_bgSubtitlesPreview" Height="100" Width="510" Background="Black">
                 <TextBlock FontSize="22" 
                            x:Name="_fontPreview"
