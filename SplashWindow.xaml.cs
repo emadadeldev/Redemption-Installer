@@ -10,7 +10,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         public SplashWindow()
         {
             InitializeComponent();
-            Loaded += SplashWindow_Loaded;
+            Loaded += SplashVideo_MediaEnded;
         }
 
         private void SplashWindow_Loaded(object sender, RoutedEventArgs e)

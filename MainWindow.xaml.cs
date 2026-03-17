@@ -161,7 +161,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                     OnNext = () =>
                     {
                         _installed.ApplyLML();
-                        Close();
                         return false;
                     },
                     OnBack = () =>
