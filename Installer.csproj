@@ -155,19 +155,26 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Controls\installed.xaml.cs">
+      <DependentUpon>installed.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Controls\links.xaml.cs">
       <DependentUpon>links.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\thankyou.xaml.cs">
       <DependentUpon>thankyou.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Helper.cs" />
+    <Compile Include="class\Helper.cs" />
     <Compile Include="PlayMusic.cs" />
     <Compile Include="SplashWindow.xaml.cs">
       <DependentUpon>SplashWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Update.cs" />
+    <Compile Include="class\Update.cs" />
     <Page Include="Controls\download.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\installed.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -258,6 +265,7 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <Resource Include="assets\icomoon.ttf" />
     <EmbeddedResource Include="fonts\arial\font_lib_efigs.gfx" />
@@ -303,6 +311,24 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="assets\music.aac" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="assets\BG.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="assets\card1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="View\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="assets\RedemptionTeam2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="assets\dis1.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="assets\dis2.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -6,7 +6,7 @@ using System;
 public static class PlayMusic
 {
     private static MediaPlayer player;
-    private static bool isMuted = false; // حالة الميوت
+    private static bool isMuted = false;
 
     public static void Play(string resourceName, bool loop = true, double volume = 0.4)
     {

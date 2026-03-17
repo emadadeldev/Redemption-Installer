@@ -1,4 +1,4 @@
-﻿using System.Net.NetworkInformation;
+﻿using System.Threading.Tasks;
 using System.Windows;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
@@ -8,23 +8,30 @@ namespace EmadAdel.RedemptionTeam.Installer
     {
         private Update updater = new Update();
 
-        protected override async void OnStartup(StartupEventArgs e)
+        // نسخة واحدة من MainWindow لكل التطبيق
+        public static MainWindow MainAppWindow { get; private set; }
+
+        protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            bool isNetworkAvailable = NetworkInterface.GetIsNetworkAvailable();
-            if (!isNetworkAvailable)
-            {
-                MessageBox.Show("لا يوجد اتصال بالانترنت.");
-                return;
-            }
+            // تشغيل async بشكل آمن
+            _ = StartAsync();
+        }
 
-            //Check for updates
+        private async Task StartAsync()
+        {
+            // إنشاء MainWindow مرة واحدة فقط
+            MainAppWindow = new MainWindow();
+
+            // التحقق من التحديث
             bool updated = await updater.CheckAndRunUpdaterAsync();
 
             if (!updated)
             {
                 OptionsHelper.ExtractOptionsToTemp();
+
+                // عرض Splash
                 SplashWindow splash = new SplashWindow();
                 splash.Show();
             }

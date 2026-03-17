@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,6 +26,8 @@ namespace EmadAdel.RedemptionTeam.Installer
         public Action OnShow { get; set; }
 
         public Func<bool> OnNext { get; set; }
+        public Func<bool> OnBack { get; set; }
+
 
         public bool BackVisible { get; set; }
 
@@ -42,7 +45,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
     public partial class MainWindow : Window
     {
-        private int currentPage = 0;
+        public int currentPage = 0;
         private List<PageInfo> pages;
 
         private string[] quotes =
@@ -54,20 +57,22 @@ namespace EmadAdel.RedemptionTeam.Installer
         public MainWindow()
         {
             InitializeComponent();
-
             InitPages();
-            ShowPage(currentPage);
 
-            OptionsHelper.CheckGamePath();
+            ShowPage(currentPage);
 
             // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
             _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
+
+            OptionsHelper.CheckGamePath();
+            CheckLML();
+
         }
 
-        void InitPages()
+        public void InitPages()
         {
 
             pages = new List<PageInfo>
@@ -129,7 +134,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     }
                 },
 
-                    new PageInfo
+                 new PageInfo
                 {
                     Control = _thankyou,
                     NextEnabled = true,
@@ -144,8 +149,28 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                 },
 
-            };
+                 new PageInfo
+                {
+                    Control = _installed,
+                    NextEnabled = true,
+                    BackEnabled = true,
+                    BackVisible = true,
+                    NextContent = "تطبيق",
+                    BackContent = "خيارات",
 
+                    OnNext = () =>
+                    {
+                        _installed.ApplyLML();
+                        Close();
+                        return false;
+                    },
+                    OnBack = () =>
+                    {
+                        ShowPage(4);
+                        return false; 
+                    }
+                },
+            };
         }
 
         // عرض الصفحة الحالية
@@ -185,7 +210,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (page.OnNext != null)
             {
                 bool canContinue = page.OnNext();
-                if (!canContinue) return; // لو رجعت false يمنع الانتقال
+                if (!canContinue) return;
             }
 
             if (currentPage < pages.Count - 1)
@@ -196,8 +221,18 @@ namespace EmadAdel.RedemptionTeam.Installer
         }
 
         // زر Back
+        // زر Back
         private void _back_Click(object sender, RoutedEventArgs e)
         {
+            var page = pages[currentPage];
+
+            // لو فيه دالة OnBack للصفحة الحالية، نفذها
+            if (page.OnBack != null)
+            {
+                bool canGoBack = page.OnBack();
+                if (!canGoBack) return; // لو رجوع غير مسموح، نوقف هنا
+            }
+
             if (currentPage > 0)
             {
                 currentPage--;
@@ -292,9 +327,28 @@ namespace EmadAdel.RedemptionTeam.Installer
             );
 
             if (result == MessageBoxResult.Yes)
+            {
                 TempFolderHelper.Delete();
                 Close();
+            }
         }
-     
+
+        public void CheckLML()
+        {
+            string filePath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "lml/RT/Subtitles/install.xml"
+            );
+
+            if (File.Exists(filePath))
+            {
+                currentPage = 6;
+                ShowPage(currentPage);
+            }
+            else
+            {
+                ShowPage(currentPage);
+            }
+        }
     }
 }

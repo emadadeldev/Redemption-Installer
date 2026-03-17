@@ -48,8 +48,9 @@
                     <local:names x:Name="_names" Visibility="Collapsed"/>
                     <local:legal x:Name="_legal" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:download x:Name="_download" Visibility="Collapsed"/>
-                    <local:options x:Name="_options" Visibility="Visible"/>
+                    <local:options x:Name="_options" Visibility="Collapsed"/>
                     <local:thankyou x:Name="_thankyou" Visibility="Collapsed"/>
+                    <local:installed x:Name="_installed" Visibility="Visible"/>
                 </Grid>
 
                 <!-- أزرار Next و Back -->
