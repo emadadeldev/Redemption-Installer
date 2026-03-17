@@ -13,7 +13,7 @@
         Background="Transparent"
         Title="Redemption Team - Emad Adel"
         Height="540"
-        Width="960" Icon="/assets/icon.ico">
+        Width="960" Icon="/assets/icon.ico" Loaded="Window_Loaded">
 
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="20"

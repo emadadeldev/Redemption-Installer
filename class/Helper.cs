@@ -234,5 +234,24 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         }
     }
 
+    public static class CheckHleper
+    {
+        public static void CheckLML()
+        {
+            string filePath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "lml/RT/Subtitles/install.xml"
+            );
 
+            if (File.Exists(filePath))
+            {
+                App.MainAppWindow.currentPage = 6;
+                App.MainAppWindow.ShowPage(App.MainAppWindow.currentPage);
+            }
+            else
+            {
+                App.MainAppWindow.ShowPage(App.MainAppWindow.currentPage);
+            }
+        }
+    }
 }

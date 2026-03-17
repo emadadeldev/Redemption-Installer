@@ -58,7 +58,6 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             InitializeComponent();
             InitPages();
-
             ShowPage(currentPage);
 
             // Events
@@ -66,10 +65,11 @@ namespace EmadAdel.RedemptionTeam.Installer
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
             _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
-
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
             OptionsHelper.CheckGamePath();
-            CheckLML();
-
+            CheckHleper.CheckLML();
         }
 
         public void InitPages()
@@ -166,8 +166,9 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnBack = () =>
                     {
-                        ShowPage(4);
-                        return false; 
+                        currentPage = 4;
+                        ShowPage(currentPage);
+                        return false;
                     }
                 },
             };
@@ -333,22 +334,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
         }
 
-        public void CheckLML()
-        {
-            string filePath = System.IO.Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                "lml/RT/Subtitles/install.xml"
-            );
-
-            if (File.Exists(filePath))
-            {
-                currentPage = 6;
-                ShowPage(currentPage);
-            }
-            else
-            {
-                ShowPage(currentPage);
-            }
-        }
+      
     }
 }
