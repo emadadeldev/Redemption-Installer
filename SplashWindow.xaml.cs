@@ -10,7 +10,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         public SplashWindow()
         {
             InitializeComponent();
-            Loaded += SplashVideo_MediaEnded;
+            Loaded += SplashWindow_Loaded;
         }
 
         private void SplashWindow_Loaded(object sender, RoutedEventArgs e)
@@ -25,8 +25,8 @@ namespace EmadAdel.RedemptionTeam.Installer
                 stream.CopyTo(file);
             }
 
-            //SplashVideo.Source = new Uri(tempVideo);
-            //SplashVideo.Play();
+            SplashVideo.Source = new Uri(tempVideo);
+            SplashVideo.Play();
         }
 
         private void SplashVideo_MediaEnded(object sender, RoutedEventArgs e)

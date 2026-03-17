@@ -313,22 +313,7 @@
     <EmbeddedResource Include="assets\music.aac" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="assets\BG.jpg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="assets\card1.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Folder Include="View\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="assets\RedemptionTeam2.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="assets\dis1.PNG" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="assets\dis2.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
