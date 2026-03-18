@@ -18,7 +18,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         {
             string filePath = System.IO.Path.Combine(
                  AppDomain.CurrentDomain.BaseDirectory,
-                 "lml/RT/Subtitles/install.xml"
+                 "lml/RTEA/Subtitles/install.xml"
              );
 
             if (File.Exists(filePath))
