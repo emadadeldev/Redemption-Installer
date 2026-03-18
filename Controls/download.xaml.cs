@@ -48,17 +48,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             prog.Value = 0;
         }
 
-        public async void StartDownload(bool force)
+        public async void CheckNewVer()
         {
-            if (!NetworkHelper.IsInternetAvailable())
-            {
-                _loadingText.Text = "لا يوجد اتصال بالإنترنت.";
-                downloadFailed = true;
-                return;
-            }
-
-            if (isDownloading) return;
-
             string localXmlPath = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
                 "lml/RTEA/Subtitles/install.xml");
@@ -115,20 +106,39 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
             }
 
-            if (currentVersion != null && !force)
+            if (currentVersion == remoteVersion)
             {
-                if (currentVersion == remoteVersion)
-                {
-                    _loadingText.Text = "لا يوجد تحديث حالياً.";
-                    if (main != null) main._next.IsEnabled = true;
-                    return;
-                }
-
-                _loadingText.Text = "يوجد تحديث، جاري التنزيل...";
+                _loadingText.Text = "لا يوجد تحديث حالياً.";
+                if (main != null)
+                    main._next.IsEnabled = true;
+                    main._next.Content = "إصلاح الملفات";
+                return;
             }
+            else
+            {
+                _loadingText.Text = "يوجد تحديث، يمكنك تنزيل النسخة الجديدة.";
+                if (main != null)
+                {
+                    main._next.IsEnabled = true;
+                    main._next.Content = "تنزيل"; 
+                }
+            }
+        }
+
+        public async void StartDownload()
+        {
+            if (!NetworkHelper.IsInternetAvailable())
+            {
+                _loadingText.Text = "لا يوجد اتصال بالإنترنت.";
+                downloadFailed = true;
+                return;
+            }
+
+            if (isDownloading) return;
 
             try
             {
+                _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
                 OnDownloading?.Invoke();
                 isDownloading = true;
                 downloadFailed = false;
@@ -197,8 +207,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     HttpCompletionOption.ResponseHeadersRead))
                 {
                     response.EnsureSuccessStatusCode();
-
-                    _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
 
                     long totalBytes = response.Content.Headers.ContentLength ?? -1;
                     long totalRead = 0;
@@ -301,7 +309,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (downloadFailed)
             {
-                StartDownload(true);
+                StartDownload();
                 return false;
             }
 

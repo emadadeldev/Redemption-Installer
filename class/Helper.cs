@@ -246,7 +246,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (File.Exists(filePath))
             {
-                MainWindow.MainAppWindow.GoToPage(6);
+                MainWindow.MainAppWindow.GoToPage(3);
+                MainWindow.MainAppWindow._back.Content = "خيارات";
+                MainWindow.MainAppWindow._back.IsEnabled = true;
+                MainWindow.MainAppWindow._delete.Visibility = Visibility.Visible;  
             }
             else
             {

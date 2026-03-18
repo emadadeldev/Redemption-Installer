@@ -46,7 +46,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             InitializeComponent();
             MainAppWindow = this;
 
-            // أحداث العناصر
+            // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
@@ -54,7 +54,12 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             InitPages();
             ShowPage(currentPage);
+
+            //Check Game
             OptionsHelper.CheckGamePath();
+
+            // NOT FIRST TIME TO START
+            CheckHleper.CheckLML();
         }
 
         public void InitPages()
@@ -85,46 +90,45 @@ namespace EmadAdel.RedemptionTeam.Installer
                     BackEnabled = true,
                     BackVisible = true,
                     OnShow = LegalCheck,
-                    NextContent = "تنزيل"
+                    NextContent = "التالي"
                 },
 
 
                 new PageInfo
                 {
                     Control = _download,
-                    NextEnabled = true,  // Next initially enabled (or false if you want)
-                    BackEnabled = true,
+                    NextEnabled = false,
+                    BackEnabled = false,
                     BackVisible = true,
-                    NextContent = "التالي",
                     BackContent = "رجوع",
                     OnShow = () =>
                     {
-                        _download.OnDownloading = () =>
-                        {
-                            _next.IsEnabled = false;
-                            _back.IsEnabled = false;
-                        };
-
-                        _download.OnDownloadCompleted = () =>
-                        {
-                            _next.Content = "التالي";
-                            _next.IsEnabled = true;
-                            _back.IsEnabled = false;
-                        };
-
-                        _download.StartDownload(false); 
+                        _download.CheckNewVer();
+                        _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
+                        _next.Content = _download.DownloadCompleted ? "التالي" : "...";
                     },
                     OnNext = () =>
                     {
-                        if (!_download.IsDownloading && !_download.DownloadCompleted)
+                        if (!_download.IsDownloading)
                         {
-                            _download.StartDownload(true);
+                            _download.StartDownload();
                             _next.IsEnabled = false; 
-                            return false;
+                            return false; 
                         }
 
-                        if (_download.DownloadCompleted) return true;
-                        return false; 
+                        if (_download.DownloadCompleted)
+                        {
+                            _next.Content = "التالي";
+                            return true; 
+                        }
+
+                        return false;
+                    },
+
+                    OnBack = () =>
+                    {
+                        MainWindow.MainAppWindow.GoToPage(4);
+                        return false;
                     }
                 },
                 new PageInfo
@@ -143,6 +147,12 @@ namespace EmadAdel.RedemptionTeam.Installer
                     OnShow = () =>
                     {
                         SetColoredText(quotes[0]);
+                    },
+
+                    OnBack = () =>
+                    {
+                        CheckHleper.CheckLML();
+                        return false;
                     }
                 },
 
@@ -163,13 +173,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 new PageInfo
                 {
                     Control = _installed,
-                    NextEnabled = true,
-                    BackEnabled = true,
-                    BackVisible = true,
-                    DeleteVisible = true,
-                    RepairVisible = true,
-                    NextContent = "تطبيق",
-                    BackContent = "خيارات",
+             
                     OnNext = () =>
                     {
                         _installed.ApplyLML();
@@ -254,14 +258,11 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
         }
 
-        
-
         private void _repair_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
             page.OnRepair?.Invoke();
         }
-
 
         private void _delete_Click(object sender, RoutedEventArgs e)
         {
@@ -279,7 +280,6 @@ namespace EmadAdel.RedemptionTeam.Installer
         private void LegalCheck() => _next.IsEnabled = _legal._agree.IsChecked == true;
         private void _agree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
         private void _disagree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
-
         private void _subtitlesfont_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             switch (_options._subtitlesfont.SelectedIndex)
@@ -293,14 +293,12 @@ namespace EmadAdel.RedemptionTeam.Installer
                     break;
             }
         }
-
         private void _BGSubtitles_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             int idx = _options._subtitlesColor.SelectedIndex;
             if (idx < 0 || idx >= quotes.Length) return;
             SetColoredText(quotes[idx]);
         }
-
         private void SetColoredText(string input)
         {
             _options._fontPreview.Inlines.Clear();

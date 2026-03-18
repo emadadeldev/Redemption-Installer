@@ -18,9 +18,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             {
                 OptionsHelper.ExtractOptionsToTemp();
             }
-
-            // NOT FIRST TIME TO START
-            CheckHleper.CheckLML();
         }
     }
 }
