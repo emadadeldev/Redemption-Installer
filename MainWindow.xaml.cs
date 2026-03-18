@@ -28,9 +28,12 @@ namespace EmadAdel.RedemptionTeam.Installer
 
         public Func<bool> OnNext { get; set; }
         public Func<bool> OnBack { get; set; }
+        public Func<bool> OnDelete { get; set; }
 
+        public Func<bool> OnRepair { get; set; }
 
         public bool BackVisible { get; set; }
+        public bool DeleteVisible { get; set; }
 
 
         public PageInfo()
@@ -154,6 +157,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     NextEnabled = true,
                     BackEnabled = true,
                     BackVisible = true,
+                    DeleteVisible = true,
                     NextContent = "تطبيق",
                     BackContent = "خيارات",
 
@@ -167,6 +171,44 @@ namespace EmadAdel.RedemptionTeam.Installer
                         currentPage = 4;
                         ShowPage(currentPage);
                         return false;
+                    },
+
+                    OnDelete = () =>
+                    {
+
+                        MessageBoxResult result = MessageBox.Show(
+                            "هل تريد حذف التعريب؟",
+                            "تأكيد",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Question
+                        );
+
+                        if (result == MessageBoxResult.Yes)
+                        {
+                            //Helpers.CheckHleper.DeleteRTEAFolder();
+                            Close();
+                        }
+
+                        return true;
+                    },
+
+                    OnRepair = () =>
+                    {
+
+                        MessageBoxResult result = MessageBox.Show(
+                            "هل تريد اصلاح التعريب؟",
+                            "تأكيد",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Question
+                        );
+
+                        if (result == MessageBoxResult.Yes)
+                        {
+                            //Helpers.CheckHleper.DeleteRTEAFolder();
+                            Close();
+                        }
+
+                        return true;
                     }
                 },
             };
@@ -195,6 +237,8 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             // التحكم في زر Back
             _back.Visibility = p.BackVisible ? Visibility.Visible : Visibility.Collapsed;
+
+            _delete.Visibility = p.DeleteVisible ? Visibility.Visible : Visibility.Collapsed;
 
             // أي أكشن إضافي
             if (p.OnShow != null) p.OnShow();
@@ -235,6 +279,17 @@ namespace EmadAdel.RedemptionTeam.Installer
             {
                 currentPage--;
                 ShowPage(currentPage);
+            }
+        }
+
+        private void _delete_Click(object sender, RoutedEventArgs e)
+        {
+            var page = pages[currentPage];
+
+            if (page.OnDelete != null)
+            {
+                bool canDelete = page.OnDelete();
+                if (!canDelete) return;
             }
         }
 

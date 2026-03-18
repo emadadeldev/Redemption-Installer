@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Xml;
 
@@ -252,6 +253,106 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             {
                 MainWindow.MainAppWindow.ShowPage(MainWindow.MainAppWindow.currentPage);
             }
+        }
+
+     
+        public static void DisableLML()
+        {
+            string folderPath = AppDomain.CurrentDomain.BaseDirectory;
+
+            Task.Run(() =>
+            {
+                string[] files = new string[]
+                {
+                    "dinput8.dll",
+                    "ModManager.Core.dll",
+                    "ModManager.NativeInterop.dll",
+                    "NLog.dll",
+                    "ScriptHookRDR2.dll",
+                    "vfs.asi"
+                };
+
+                foreach (var fileName in files)
+                {
+                    string filePath = System.IO.Path.Combine(folderPath, fileName);
+
+                    if (File.Exists(filePath))
+                    {
+                        string newFilePath = System.IO.Path.Combine(
+                            folderPath,
+                            System.IO.Path.GetFileNameWithoutExtension(fileName) +
+                            "_backup" +
+                            System.IO.Path.GetExtension(fileName)
+                        );
+
+                        try
+                        {
+                            if (File.Exists(newFilePath))
+                                File.Delete(newFilePath);
+
+                            File.Move(filePath, newFilePath);
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.WriteLine($"حدث خطأ مع الملف {fileName}: {ex.Message}");
+                        }
+                    }
+                }
+            });
+        }
+
+        public static void EnableLML()
+        {
+            string folderPath = AppDomain.CurrentDomain.BaseDirectory;
+
+            Task.Run(() =>
+            {
+                string[] files = new string[]
+                {
+                    "dinput8.dll",
+                    "ModManager.Core.dll",
+                    "ModManager.NativeInterop.dll",
+                    "NLog.dll",
+                    "ScriptHookRDR2.dll",
+                    "vfs.asi"
+                };
+
+                foreach (var fileName in files)
+                {
+                    string backupFilePath = System.IO.Path.Combine(
+                        folderPath,
+                        System.IO.Path.GetFileNameWithoutExtension(fileName) + "_backup" + System.IO.Path.GetExtension(fileName)
+                    );
+
+                    string originalFilePath = System.IO.Path.Combine(folderPath, fileName);
+
+                    if (File.Exists(backupFilePath))
+                    {
+                        try
+                        {
+                            if (File.Exists(originalFilePath))
+                                File.Delete(originalFilePath);
+
+                            File.Move(backupFilePath, originalFilePath);
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.WriteLine($"حدث خطأ مع الملف {fileName}: {ex.Message}");
+                        }
+                    }
+                    else
+                    {
+                        Debug.WriteLine($"{fileName} موجود بالفعل، لا حاجة لإعادة التسمية");
+                    }
+                }
+            });
+        }
+        public static void DeleteRTEAFolder()
+        {
+            var rt = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml", "RT");
+
+            if (Directory.Exists(rt))
+                Directory.Delete(rt, true);
         }
     }
 }

@@ -60,17 +60,12 @@
                             Grid.Row="1"
                             Grid.Column="1"
                             HorizontalAlignment="Right">
-                    <Button Content="رجوع" x:Name="_back" Click="_back_Click" Height="50" Width="120">
-                        <Button.OpacityMask>
-                            <ImageBrush ImageSource="/assets/bg.png"/>
-                        </Button.OpacityMask>
-                    </Button>
 
-                    <Button Content="التالي" x:Name="_next" Click="_next_Click" Height="50" Width="120">
-                        <Button.OpacityMask>
-                            <ImageBrush ImageSource="/assets/bg.png"/>
-                        </Button.OpacityMask>
-                    </Button>
+
+                    <Button Content="حذف التعريب" Visibility="Collapsed" x:Name="_delete" Click="_delete_Click" Height="50" Width="120"/>
+                    <Button Content="رجوع" x:Name="_back" Click="_back_Click" Height="50" Width="120"/>
+                    <Button Content="التالي" x:Name="_next" Click="_next_Click" Height="50" Width="120"/>
+
                 </StackPanel>
 
                 <!-- أيقونات الشبكات -->
