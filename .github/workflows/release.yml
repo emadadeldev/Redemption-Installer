@@ -44,16 +44,21 @@ jobs:
           }
 
           # استخراج نسخة المنتج
-          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
-          Write-Host "EXE version: $version"
+          $fullVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
+          Write-Host "Full EXE version: $fullVersion"
 
-          # إعادة تسمية EXE ليشمل النسخة
-          $newExeName = "RTEA v$version.exe"
+          # تحويل النسخة إلى Major.Minor فقط
+          $versionParts = $fullVersion.Split('.')
+          $shortVersion = "$($versionParts[0]).$($versionParts[1])"
+          Write-Host "Short version: $shortVersion"
+
+          # إعادة تسمية EXE ليشمل النسخة المبسطة
+          $newExeName = "RTEA v$shortVersion.exe"
           $newExePath = Join-Path -Path $exe.DirectoryName -ChildPath $newExeName
           Rename-Item -Path $exe.FullName -NewName $newExeName
 
           # تمرير النسخة والمسار الجديد كـ outputs
-          "version=$version" >> $env:GITHUB_OUTPUT
+          "version=$shortVersion" >> $env:GITHUB_OUTPUT
           "release_exe_path=$newExePath" >> $env:GITHUB_OUTPUT
 
       # 6️⃣ إنشاء أو تحديث الـ release
