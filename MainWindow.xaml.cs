@@ -95,7 +95,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     NextEnabled = true,  // Next initially enabled (or false if you want)
                     BackEnabled = true,
                     BackVisible = true,
-                    NextContent = "التالي",
+                    NextContent = "اصلاح",
                     BackContent = "رجوع",
                     OnShow = () =>
                     {
@@ -116,18 +116,15 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnNext = () =>
                     {
-                        if (_download.IsDownloading) return false;
-                        if (_download.DownloadCompleted)
-                        {
-                            _back.IsEnabled = false;
-                            return true;
-                        }
-                        if (_download.DownloadFailed)
+                        if (!_download.IsDownloading && !_download.DownloadCompleted)
                         {
                             _download.StartDownload(true);
+                            _next.IsEnabled = false; 
                             return false;
                         }
-                        return false;
+
+                        if (_download.DownloadCompleted) return true;
+                        return false; 
                     }
                 },
                 new PageInfo

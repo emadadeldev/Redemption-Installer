@@ -59,11 +59,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (isDownloading) return;
 
-
-
             string localXmlPath = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
-                "lml/RT/Subtitles/install.xml");
+                "lml/RTEA/Subtitles/install.xml");
 
             string remoteVersion = null;
             string currentVersion = null;
