@@ -1,6 +1,4 @@
-﻿using System.Net.NetworkInformation;
-using System.Windows;
-using EmadAdel.RedemptionTeam.Installer.Helpers;
+﻿using System.Windows;
 
 namespace EmadAdel.RedemptionTeam.Installer
 {

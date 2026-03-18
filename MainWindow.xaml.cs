@@ -47,7 +47,6 @@ namespace EmadAdel.RedemptionTeam.Installer
     {
         public int currentPage = 0;
         private List<PageInfo> pages;
-        public static MainWindow MainAppWindow { get; private set; }
 
         private string[] quotes =
         {
@@ -59,7 +58,6 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             InitializeComponent();
             InitPages();
-            MainAppWindow = this;
             ShowPage(currentPage);
 
             // Events
@@ -71,7 +69,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             OptionsHelper.CheckGamePath();
-            CheckHleper.CheckLML();
+            //CheckHleper.CheckLML();
         }
 
         public void InitPages()
@@ -333,6 +331,5 @@ namespace EmadAdel.RedemptionTeam.Installer
                 Close();
             }
         }
-
     }
 }

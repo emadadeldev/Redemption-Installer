@@ -245,12 +245,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (File.Exists(filePath))
             {
-                MainWindow.MainAppWindow.currentPage = 6;
-                MainWindow.MainAppWindow.ShowPage(MainWindow.MainAppWindow.currentPage);
+                //MainWindow.MainAppWindow.currentPage = 6;
+                //MainWindow.MainAppWindow.ShowPage(MainWindow.MainAppWindow.currentPage);
             }
             else
             {
-                MainWindow.MainAppWindow.ShowPage(MainWindow.MainAppWindow.currentPage);
+                //MainWindow.MainAppWindow.ShowPage(MainWindow.MainAppWindow.currentPage);
             }
         }
     }
