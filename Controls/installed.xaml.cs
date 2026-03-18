@@ -1,9 +1,7 @@
-﻿using System.Threading.Tasks;
-using System;
+﻿using System;
 using System.Windows.Controls;
 using System.IO;
 using System.Diagnostics;
-using System.Windows;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {

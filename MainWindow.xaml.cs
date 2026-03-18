@@ -112,7 +112,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                             _back.IsEnabled = false;
                         };
 
-                        _download.StartDownload(true); 
+                        _download.StartDownload(false); 
                     },
                     OnNext = () =>
                     {
