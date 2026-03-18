@@ -112,7 +112,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             else
             {
-                _loadingText.Text = $"يتوفر تحديث جديد الإصدار v{remoteVersion}.";
+                _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}.";
                 if (MainWindow.MainAppWindow != null)
                 {
                     MainWindow.MainAppWindow._next.IsEnabled = true;
