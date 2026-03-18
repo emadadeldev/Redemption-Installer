@@ -31,7 +31,6 @@ namespace EmadAdel.RedemptionTeam.Installer
 
         private void SplashVideo_MediaEnded(object sender, RoutedEventArgs e)
         {
-            App.MainAppWindow.Show();
             this.Close();
         }
     }

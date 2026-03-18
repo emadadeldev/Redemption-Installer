@@ -7,13 +7,10 @@ namespace EmadAdel.RedemptionTeam.Installer
     public partial class App : Application
     {
         private Update updater = new Update();
-        public static MainWindow MainAppWindow { get; private set; }
 
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-
-            MainAppWindow = new MainWindow();
 
             //Check for updates
             bool updated = await updater.CheckAndRunUpdaterAsync();
@@ -21,12 +18,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (!updated)
             {
                 OptionsHelper.ExtractOptionsToTemp();
-                SplashWindow splash = new SplashWindow();
-                splash.Show();
-            }
-            else
-            {
-                Shutdown();
             }
         }
     }
