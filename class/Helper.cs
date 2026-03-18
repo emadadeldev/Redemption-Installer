@@ -347,12 +347,23 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 }
             });
         }
+
         public static void DeleteRTEAFolder()
         {
-            var rt = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml", "RTEA");
+            var basePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml");
 
-            if (Directory.Exists(rt))
-                Directory.Delete(rt, true);
+            var file1 = Path.Combine(basePath, "replace", "update", "x64", "patch", "textures", "ui", "ui_startup_textures", "landing_page.ytd");
+            var file2 = Path.Combine(basePath, "replace", "update", "x64", "data", "ui", "widgets", "hud", "feeds", "subtitle", "subtitle_template.ymt");
+            var file3 = Path.Combine(basePath, "replace", "update_4", "x64", "data", "ui", "stylescatalog.ymt");
+
+            var folderRTEA = Path.Combine(basePath, "RTEA");
+
+            if (File.Exists(file1)) File.Delete(file1);
+            if (File.Exists(file2)) File.Delete(file2);
+            if (File.Exists(file3)) File.Delete(file3);
+
+            // حذف فولدر RTEA
+            if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
         }
     }
 }
