@@ -31,7 +31,7 @@
 
             <StackPanel x:Name="Section3" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <TextBlock Text="شعار المثبت" Style="{StaticResource title}"/>
-                <TextBlock Text="αпɢεʟα" FontSize="30" Style="{StaticResource names}"/>
+                <TextBlock Text="angelablue21" FontSize="30" Style="{StaticResource names}"/>
             </StackPanel>
 
             <StackPanel x:Name="Section4" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">

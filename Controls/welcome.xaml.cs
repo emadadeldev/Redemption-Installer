@@ -1,12 +1,9 @@
-﻿using System.Windows.Controls;
+﻿using System;
+using System.Windows.Controls;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
-
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
-    /// <summary>
-    /// Interaction logic for welcome.xaml
-    /// </summary>
     public partial class welcome : UserControl
     {
         public string InstallerVersion { get; set; }
@@ -14,7 +11,17 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         public welcome()
         {
             InitializeComponent();
-            InstallerVersion = OptionsHelper.GetProgramVersion();
+
+            Version version;
+            if (Version.TryParse(OptionsHelper.GetProgramVersion(), out version))
+            {
+                InstallerVersion = $"v{version.Major}.{version.Minor}";
+            }
+            else
+            {
+                InstallerVersion = "مجهول";
+            }
+
             this.DataContext = this;
         }
     }
