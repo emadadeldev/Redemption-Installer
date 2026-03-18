@@ -13,7 +13,7 @@
         Background="Transparent"
         Title="Redemption Team - Emad Adel"
         Height="540"
-        Width="960" Icon="/assets/icon.ico" Loaded="Window_Loaded">
+        Width="960" Icon="/assets/icon.ico">
 
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="20"
@@ -23,6 +23,7 @@
     </WindowChrome.WindowChrome>
 
     <Grid>
+
         <!-- المحتوى الأساسي -->
         <Border BorderThickness="1.5"
                 CornerRadius="0"
@@ -94,5 +95,6 @@
                    Padding="25,0,25,0"
                    HorizontalAlignment="Right"
                    VerticalAlignment="Top"/>
+
     </Grid>
 </Window>

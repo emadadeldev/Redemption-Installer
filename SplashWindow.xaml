@@ -19,7 +19,7 @@
         <Grid>
             <MediaElement Name="SplashVideo"
                           LoadedBehavior="Manual"
-                          UnloadedBehavior="Stop"
+                          UnloadedBehavior="Play"
                           Stretch="UniformToFill"
                           MediaEnded="SplashVideo_MediaEnded"/>
         </Grid>

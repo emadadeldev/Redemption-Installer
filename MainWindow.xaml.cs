@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -47,7 +48,7 @@ namespace EmadAdel.RedemptionTeam.Installer
     {
         public int currentPage = 0;
         private List<PageInfo> pages;
-
+        public static MainWindow MainAppWindow { get; private set; }
         private string[] quotes =
         {
             "~x~(داتش)~x~, ذهب الى ~y~\"تاهيتي\"~y~",
@@ -57,19 +58,17 @@ namespace EmadAdel.RedemptionTeam.Installer
         public MainWindow()
         {
             InitializeComponent();
-            InitPages();
-            ShowPage(currentPage);
+            MainAppWindow = this;
 
             // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
             _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
-        }
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-        {
+
+            InitPages();
+            ShowPage(currentPage);
             OptionsHelper.CheckGamePath();
-            //CheckHleper.CheckLML();
         }
 
         public void InitPages()
