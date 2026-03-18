@@ -29,36 +29,34 @@ jobs:
         id: get_version
         shell: pwsh
         run: |
-          # البحث عن مجلد Release ديناميكيًا
           $releaseFolder = Get-ChildItem -Path . -Recurse -Directory | Where-Object { $_.Name -ieq "Release" } | Select-Object -First 1
           if (-not $releaseFolder) { 
             Write-Error "Release folder not found"; 
             exit 1 
           }
-
-          # البحث عن أول EXE
+      
           $exe = Get-ChildItem -Path $releaseFolder.FullName -Filter *.exe | Select-Object -First 1
           if (-not $exe) { 
             Write-Error "No EXE found in $($releaseFolder.FullName)"; 
             exit 1 
           }
-
-          # استخراج نسخة المنتج
+      
           $fullVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
-          Write-Host "Full EXE version: $fullVersion"
-
-          # تحويل النسخة إلى Major.Minor فقط
+          Write-Host "Full EXE version (for tag): $fullVersion"
+      
+          # نسخة مبسطة للملف (Major.Minor)
           $versionParts = $fullVersion.Split('.')
           $shortVersion = "$($versionParts[0]).$($versionParts[1])"
-          Write-Host "Short version: $shortVersion"
-
-          # إعادة تسمية EXE ليشمل النسخة المبسطة
+          Write-Host "Short version for file: $shortVersion"
+      
+          # إعادة تسمية EXE ليشمل النسخة المبسطة فقط
           $newExeName = "RTEA v$shortVersion.exe"
           $newExePath = Join-Path -Path $exe.DirectoryName -ChildPath $newExeName
           Rename-Item -Path $exe.FullName -NewName $newExeName
-
-          # تمرير النسخة والمسار الجديد كـ outputs
-          "version=$shortVersion" >> $env:GITHUB_OUTPUT
+      
+          # تمرير النسخة الكاملة للـ tag ونسخة مبسطة للملف
+          "tag_version=$fullVersion" >> $env:GITHUB_OUTPUT
+          "file_version=$shortVersion" >> $env:GITHUB_OUTPUT
           "release_exe_path=$newExePath" >> $env:GITHUB_OUTPUT
 
       # 6️⃣ إنشاء أو تحديث الـ release
