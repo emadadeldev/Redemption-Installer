@@ -108,18 +108,28 @@ namespace EmadAdel.RedemptionTeam.Installer
                         _next.Content = _download.DownloadCompleted ? "التالي" : "...";
                     },
                     OnNext = () =>
-                    {
+{
+                        // 1️⃣ لو التحميل نجح → روح للصفحة التالية
+                        if (_download.DownloadCompleted)
+                        {
+                            MainWindow.MainAppWindow.GoToPage(4);
+                            return true;
+                        }
+
+                        if (_download.DownloadFailed)
+                        {
+                            _download.StartDownload();
+                            _next.Content = "...";
+                            _next.IsEnabled = false;
+                            return false;
+                        }
+
                         if (!_download.IsDownloading)
                         {
                             _download.StartDownload();
-                            _next.IsEnabled = false; 
-                            return false; 
-                        }
-
-                        if (_download.DownloadCompleted)
-                        {
-                            _next.Content = "التالي";
-                            return true; 
+                            _next.Content = "...";
+                            _next.IsEnabled = false;
+                            return false;
                         }
 
                         return false;

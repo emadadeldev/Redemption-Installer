@@ -169,6 +169,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 prog.Value = 100;
 
                 _loadingText.Text = "تم التثبيت بنجاح.";
+                main._next.Content = "التالي";
+
 
                 downloadCompleted = true;
                 downloadFailed = false;
