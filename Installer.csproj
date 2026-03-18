@@ -301,9 +301,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="assets\intro.mp4" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="assets\icon.ico" />
   </ItemGroup>
   <ItemGroup>
