@@ -41,9 +41,5 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     break;
             }
         }
-        
-        public void ApplyRTEA()
-        {
-        }
     }
 }

@@ -23,7 +23,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 { 1, Path.Combine(tempDir, "installer/options/fonts/", "opensans") },
             };
 
-            string destDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RT/subtitles/");
+            string destDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RTEA/subtitles/");
             Directory.CreateDirectory(destDir);
 
             if (fontMap.ContainsKey(_subtitlesfont.SelectedIndex))

@@ -19,6 +19,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         private bool downloadCompleted = false;
         private bool downloadFailed = false;
 
+        public bool IsDownloading => isDownloading;
+        public bool DownloadCompleted => downloadCompleted;
+        public bool DownloadFailed => downloadFailed;
+
+        public Action OnDownloading { get; set; }
+        public Action OnDownloadCompleted { get; set; }
+
+
         public bool SubBG { get; private set; } = false;
         public bool SubColor { get; private set; } = false;
         public int Font { get; private set; } = 0;
@@ -40,7 +48,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             prog.Value = 0;
         }
 
-        public async void StartDownload()
+        public async void StartDownload(bool force)
         {
             if (!NetworkHelper.IsInternetAvailable())
             {
@@ -50,6 +58,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
 
             if (isDownloading) return;
+
+
 
             string localXmlPath = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
@@ -107,7 +117,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
             }
 
-            if (currentVersion != null)
+            if (currentVersion != null && !force)
             {
                 if (currentVersion == remoteVersion)
                 {
@@ -121,6 +131,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
+                OnDownloading?.Invoke();
                 isDownloading = true;
                 downloadFailed = false;
                 downloadCompleted = false;
@@ -173,6 +184,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             finally
             {
                 isDownloading = false;
+                OnDownloadCompleted?.Invoke();
             }
         }
 
@@ -291,7 +303,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (downloadFailed)
             {
-                StartDownload();
+                StartDownload(true);
                 return false;
             }
 

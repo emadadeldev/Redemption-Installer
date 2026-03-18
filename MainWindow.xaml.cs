@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,47 +9,32 @@ using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
 {
-    // معلومات لكل صفحة
     public class PageInfo
     {
         public UIElement Control { get; set; }
-
-        public bool NextEnabled { get; set; }
-
-        public bool BackEnabled { get; set; }
-
-        public string BackContent { get; set; }
-
-        public string NextContent { get; set; }
-
+        public bool NextEnabled { get; set; } = true;
+        public bool BackEnabled { get; set; } = true;
+        public string BackContent { get; set; } = "رجوع";
+        public string NextContent { get; set; } = "التالي";
         public Action OnShow { get; set; }
-
         public Func<bool> OnNext { get; set; }
         public Func<bool> OnBack { get; set; }
         public Func<bool> OnDelete { get; set; }
-
+        public Action OnDownloading { get; set; }
         public Func<bool> OnRepair { get; set; }
+        public bool BackVisible { get; set; } = true;
+        public bool DeleteVisible { get; set; } = false;
+        public bool RepairVisible { get; set; } = false;
 
-        public bool BackVisible { get; set; }
-        public bool DeleteVisible { get; set; }
-
-
-        public PageInfo()
-        {
-            NextContent = "التالي";
-            BackContent = "رجوع";
-            OnShow = null;
-            BackEnabled = true;
-            BackVisible = true;
-
-        }
     }
 
     public partial class MainWindow : Window
     {
-        public int currentPage = 0;
         private List<PageInfo> pages;
+        private Stack<int> pageHistory = new Stack<int>();
         public static MainWindow MainAppWindow { get; private set; }
+        public int currentPage = 0;
+
         private string[] quotes =
         {
             "~x~(داتش)~x~, ذهب الى ~y~\"تاهيتي\"~y~",
@@ -63,7 +46,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             InitializeComponent();
             MainAppWindow = this;
 
-            // Events
+            // أحداث العناصر
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
@@ -76,15 +59,13 @@ namespace EmadAdel.RedemptionTeam.Installer
 
         public void InitPages()
         {
-
             pages = new List<PageInfo>
             {
                 new PageInfo
                 {
                     Control = _welcome,
                     NextEnabled = true,
-                    BackVisible = false,
-
+                    BackVisible = false
                 },
 
                 new PageInfo
@@ -93,7 +74,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                     NextEnabled = true,
                     BackVisible = true,
                     BackEnabled = false,
-
                     OnShow = _names.StartCredits,
                     OnNext = () => _names.NextPressed()
                 },
@@ -102,65 +82,97 @@ namespace EmadAdel.RedemptionTeam.Installer
                 {
                     Control = _legal,
                     NextEnabled = false,
+                    BackEnabled = true,
+                    BackVisible = true,
                     OnShow = LegalCheck,
                     NextContent = "تنزيل"
                 },
 
+
                 new PageInfo
                 {
                     Control = _download,
-                    NextEnabled = false,
-                    BackEnabled = false,
-                    BackVisible = false,
+                    NextEnabled = true,  // Next initially enabled (or false if you want)
+                    BackEnabled = true,
+                    BackVisible = true,
                     NextContent = "التالي",
-                    OnShow = _download.StartDownload,
-                    OnNext = () => _download.Retry()
+                    BackContent = "رجوع",
+                    OnShow = () =>
+                    {
+                        _download.OnDownloading = () =>
+                        {
+                            _next.IsEnabled = false;
+                            _back.IsEnabled = false;
+                        };
+
+                        _download.OnDownloadCompleted = () =>
+                        {
+                            _next.Content = "التالي";
+                            _next.IsEnabled = true;
+                            _back.IsEnabled = false;
+                        };
+
+                        _download.StartDownload(true); 
+                    },
+                    OnNext = () =>
+                    {
+                        if (_download.IsDownloading) return false;
+                        if (_download.DownloadCompleted)
+                        {
+                            _back.IsEnabled = false;
+                            return true;
+                        }
+                        if (_download.DownloadFailed)
+                        {
+                            _download.StartDownload(true);
+                            return false;
+                        }
+                        return false;
+                    }
                 },
                 new PageInfo
                 {
                     Control = _options,
                     NextEnabled = true,
-                    BackEnabled = false,
-                    BackVisible = false,
+                    BackEnabled = true,
+                    BackVisible = true,
                     NextContent = "تطبيق",
-
+                    BackContent = "رجوع",
                     OnNext = () =>
                     {
                         _options.ApplyOptions_Click();
                         return true;
                     },
-
                     OnShow = () =>
                     {
                         SetColoredText(quotes[0]);
                     }
                 },
 
-                 new PageInfo
+                new PageInfo
                 {
                     Control = _thankyou,
                     NextEnabled = true,
-                    BackEnabled = false,
-                    BackVisible = false,
+                    BackEnabled = true,
+                    BackVisible = true,
                     NextContent = "شكرا لكم",
                     OnNext = () =>
                     {
                         Close();
                         return true;
                     }
-
                 },
 
-                 new PageInfo
+                new PageInfo
                 {
                     Control = _installed,
                     NextEnabled = true,
                     BackEnabled = true,
                     BackVisible = true,
                     DeleteVisible = true,
+                    RepairVisible = true,
                     NextContent = "تطبيق",
                     BackContent = "خيارات",
-
                     OnNext = () =>
                     {
                         _installed.ApplyLML();
@@ -168,170 +180,123 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnBack = () =>
                     {
-                        currentPage = 4;
-                        ShowPage(currentPage);
+                        GoToPage(4);
                         return false;
                     },
-
-                    OnDelete = () =>
-                    {
-
-                        MessageBoxResult result = MessageBox.Show(
-                            "هل تريد حذف التعريب؟",
-                            "تأكيد",
-                            MessageBoxButton.YesNo,
-                            MessageBoxImage.Question
-                        );
-
-                        if (result == MessageBoxResult.Yes)
-                        {
-                            //Helpers.CheckHleper.DeleteRTEAFolder();
-                            Close();
-                        }
-
-                        return true;
-                    },
-
                     OnRepair = () =>
                     {
-
-                        MessageBoxResult result = MessageBox.Show(
-                            "هل تريد اصلاح التعريب؟",
-                            "تأكيد",
-                            MessageBoxButton.YesNo,
-                            MessageBoxImage.Question
-                        );
-
-                        if (result == MessageBoxResult.Yes)
-                        {
-                            //Helpers.CheckHleper.DeleteRTEAFolder();
-                            Close();
-                        }
-
+                        GoToPage(3);
                         return true;
                     }
-                },
+                }
             };
         }
 
-        // عرض الصفحة الحالية
+        // الانتقال لأي صفحة وتسجيل التاريخ
+        public void GoToPage(int pageIndex)
+        {
+            if (currentPage != pageIndex)
+            {
+                pageHistory.Push(currentPage);
+            }
+            ShowPage(pageIndex);
+        }
+
+        // عرض الصفحة الحالية وتحديث زر Back ديناميكي
         public void ShowPage(int pageIndex)
         {
-            if (pageIndex < 0 || pageIndex >= pages.Count) return;
+            currentPage = pageIndex;
+            var p = pages[pageIndex];
 
-            // إخفاء كل الصفحات
             foreach (var page in pages)
                 page.Control.Visibility = Visibility.Collapsed;
 
-            // عرض الصفحة المطلوبة
-            var p = pages[pageIndex];
             p.Control.Visibility = Visibility.Visible;
 
-            // إعداد زر Next
             _next.IsEnabled = p.NextEnabled;
             _next.Content = p.NextContent;
 
-            // إعداد زر Back
-            _back.IsEnabled = p.BackEnabled;
-            _back.Content = p.BackContent;
+            if (pageHistory.Count > 0 && p.BackVisible)
+            {
+                _back.IsEnabled = p.BackEnabled;
+                _back.Content = !string.IsNullOrEmpty(p.BackContent) ? p.BackContent : "رجوع";
+            }
+            else
+            {
+                _back.IsEnabled = false;
+                _back.Content = "رجوع";
+            }
 
-            // التحكم في زر Back
             _back.Visibility = p.BackVisible ? Visibility.Visible : Visibility.Collapsed;
-
             _delete.Visibility = p.DeleteVisible ? Visibility.Visible : Visibility.Collapsed;
+            _repair.Visibility = p.RepairVisible ? Visibility.Visible : Visibility.Collapsed;
 
-            // أي أكشن إضافي
-            if (p.OnShow != null) p.OnShow();
+            p.OnShow?.Invoke();
         }
 
-        // زر Next
         private void _next_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
 
-            // لو فيه دالة OnNext للصفحة، نفذها
-            if (page.OnNext != null)
-            {
-                bool canContinue = page.OnNext();
-                if (!canContinue) return;
-            }
+            if (page.OnNext != null && !page.OnNext()) return;
 
             if (currentPage < pages.Count - 1)
-            {
-                currentPage++;
-                ShowPage(currentPage);
-            }
+                GoToPage(currentPage + 1);
         }
 
-        // زر Back
         private void _back_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
 
-            // لو فيه دالة OnBack للصفحة الحالية، نفذها
-            if (page.OnBack != null)
-            {
-                bool canGoBack = page.OnBack();
-                if (!canGoBack) return; // لو رجوع غير مسموح، نوقف هنا
-            }
+            if (page.OnBack != null && !page.OnBack()) return;
 
-            if (currentPage > 0)
+            if (pageHistory.Count > 0)
             {
-                currentPage--;
-                ShowPage(currentPage);
+                int previousPage = pageHistory.Pop();
+                ShowPage(previousPage);
             }
         }
+
+        
+
+        private void _repair_Click(object sender, RoutedEventArgs e)
+        {
+            var page = pages[currentPage];
+            page.OnRepair?.Invoke();
+        }
+
 
         private void _delete_Click(object sender, RoutedEventArgs e)
         {
-            var page = pages[currentPage];
-
-            if (page.OnDelete != null)
+            if (MessageBox.Show(
+                            "هل تريد حذف التعريب؟",
+                            "تأكيد",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                bool canDelete = page.OnDelete();
-                if (!canDelete) return;
+                Helpers.CheckHleper.DeleteRTEAFolder();
+                Close();
             }
         }
 
-        // تحقق من Legal
-        private void LegalCheck()
-        {
-            _next.IsEnabled = _legal._agree.IsChecked == true;
-        }
+        private void LegalCheck() => _next.IsEnabled = _legal._agree.IsChecked == true;
+        private void _agree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
+        private void _disagree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
 
-        private void _agree_Checked(object sender, RoutedEventArgs e)
-        {
-            LegalCheck();
-        }
-
-        private void _disagree_Checked(object sender, RoutedEventArgs e)
-        {
-            LegalCheck();
-        }
-
-        // تغيير خط الـ Subtitles
         private void _subtitlesfont_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            string fontResource = "";
-            string fontName = "";
-
             switch (_options._subtitlesfont.SelectedIndex)
             {
                 case 0:
                     _options._fontPreview.FontFamily = new FontFamily("arial");
                     break;
                 case 1:
-                    fontResource = "assets/frutiger LT Arabic 67 Bold Cn bold.ttf";
-                    fontName = "frutiger LT Arabic 67 Bold Cn bold";
-                    var uri = new Uri($"pack://application:,,,/{fontResource}", UriKind.Absolute);
-                    _options._fontPreview.FontFamily = new FontFamily(uri, $"./#{fontName}");
+                    var uri = new Uri("pack://application:,,,/assets/frutiger LT Arabic 67 Bold Cn bold.ttf", UriKind.Absolute);
+                    _options._fontPreview.FontFamily = new FontFamily(uri, "./#frutiger LT Arabic 67 Bold Cn bold");
                     break;
-                default:
-                    return;
             }
         }
 
-        // تغيير ألوان النصوص
         private void _BGSubtitles_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             int idx = _options._subtitlesColor.SelectedIndex;
@@ -339,7 +304,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             SetColoredText(quotes[idx]);
         }
 
-        // نصوص ملونة بـ ~x~ و ~y~
         private void SetColoredText(string input)
         {
             _options._fontPreview.Inlines.Clear();
@@ -354,32 +318,20 @@ namespace EmadAdel.RedemptionTeam.Installer
                 }
                 else
                 {
-                    string coloredText = parts[i];
-                    if (coloredText.StartsWith("~x~") && coloredText.EndsWith("~x~"))
-                    {
-                        coloredText = coloredText.Substring(3, coloredText.Length - 6);
-                        _options._fontPreview.Inlines.Add(new Run(coloredText) { Foreground = Brushes.DeepSkyBlue });
-                    }
-                    else if (coloredText.StartsWith("~y~") && coloredText.EndsWith("~y~"))
-                    {
-                        coloredText = coloredText.Substring(3, coloredText.Length - 6);
-                        _options._fontPreview.Inlines.Add(new Run(coloredText) { Foreground = Brushes.Gold });
-                    }
+                    string text = parts[i].Substring(3, parts[i].Length - 6);
+                    Brush color = parts[i].StartsWith("~x~") ? Brushes.DeepSkyBlue : Brushes.Gold;
+                    _options._fontPreview.Inlines.Add(new Run(text) { Foreground = color });
                 }
             }
         }
 
-        // زر إغلاق
         private void CloseBtn(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show(
+            if (MessageBox.Show(
                 "هل أنت متأكد من الخروج؟",
                 "تأكيد",
                 MessageBoxButton.YesNo,
-                MessageBoxImage.Question
-            );
-
-            if (result == MessageBoxResult.Yes)
+                MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 TempFolderHelper.Delete();
                 Close();

@@ -87,7 +87,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
         public static void RenameColors(int subBoxIndex)
         {
-            string folderPath = "lml/RT/subtitles/";
+            string folderPath = "lml/RTEA/subtitles/";
 
             string fileColor = Path.Combine(folderPath, "colors.xml");
             string fileNo = Path.Combine(folderPath, "colors.no");
@@ -241,13 +241,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         {
             string filePath = System.IO.Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
-                "lml/RT/Subtitles/install.xml"
+                "lml/RTEA/Subtitles/install.xml"
             );
 
             if (File.Exists(filePath))
             {
-                MainWindow.MainAppWindow.currentPage = 6;
-                MainWindow.MainAppWindow.ShowPage(MainWindow.MainAppWindow.currentPage);
+                MainWindow.MainAppWindow.GoToPage(6);
             }
             else
             {
@@ -349,7 +348,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         }
         public static void DeleteRTEAFolder()
         {
-            var rt = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml", "RT");
+            var rt = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml", "RTEA");
 
             if (Directory.Exists(rt))
                 Directory.Delete(rt, true);

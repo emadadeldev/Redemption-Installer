@@ -24,7 +24,6 @@
 
     <Grid>
 
-        <!-- المحتوى الأساسي -->
         <Border BorderThickness="1.5"
                 CornerRadius="0"
                 BorderBrush="Red">
@@ -43,7 +42,6 @@
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- المحتوى الرئيسي (الصفحات) -->
                 <Grid Grid.Column="1" Margin="20 50 20 0" Grid.Row="0">
                     <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:names x:Name="_names" Visibility="Collapsed"/>
@@ -54,7 +52,6 @@
                     <local:installed x:Name="_installed" Visibility="Visible"/>
                 </Grid>
 
-                <!-- أزرار Next و Back -->
                 <StackPanel Margin="20"
                             Orientation="Horizontal"
                             Grid.Row="1"
@@ -62,25 +59,23 @@
                             HorizontalAlignment="Right">
 
 
-                    <Button Content="حذف التعريب" Visibility="Collapsed" x:Name="_delete" Click="_delete_Click" Height="50" Width="120"/>
+                    <Button Content="حذف" Visibility="Collapsed" x:Name="_delete" Click="_delete_Click" Height="50" Width="120"/>
+                    <Button Content="اصلاح" Visibility="Collapsed" x:Name="_repair" Click="_repair_Click" Height="50" Width="120"/>
                     <Button Content="رجوع" x:Name="_back" Click="_back_Click" Height="50" Width="120"/>
                     <Button Content="التالي" x:Name="_next" Click="_next_Click" Height="50" Width="120"/>
 
                 </StackPanel>
 
-                <!-- أيقونات الشبكات -->
                 <local:links Grid.Row="1" Margin="0 0 0 -25"  Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
 
             </Grid>
         </Border>
 
-        <!-- Overlay فوق كل شيء -->
         <Grid x:Name="_Overlay" Background="Black" Visibility="Collapsed" Opacity="0.9" Panel.ZIndex="1">
             <TextBlock x:Name="_tipText" Text="انتظر لحظة..." Foreground="White" FontSize="40" Width="555" TextWrapping="Wrap" TextAlignment="Center" FlowDirection="RightToLeft" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Grid>
 
-        <!-- زر الإغلاق × أعلى كل شيء -->
         <TextBlock Text="×"
                    MouseLeftButtonDown="CloseBtn"
                    Cursor="Hand"
