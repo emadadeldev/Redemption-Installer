@@ -8,7 +8,7 @@
              mc:Ignorable="d">
     <Grid>
         <StackPanel Orientation="Horizontal">
-            <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="#" CornerRadius="10" Margin="5">
+            <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://discord.gg/agVWHH6aDq" CornerRadius="10" Margin="5">
                 <TextBlock Text="&#xE901;" FontSize="30" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
             
