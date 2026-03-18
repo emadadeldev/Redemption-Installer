@@ -30,12 +30,12 @@
             </StackPanel>
 
             <StackPanel x:Name="Section3" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text="شعار المثبت" Style="{StaticResource title}"/>
+                <TextBlock Text="جرافيك المثبت" Style="{StaticResource title}"/>
                 <TextBlock Text="angelablue21" FontSize="30" Style="{StaticResource names}"/>
             </StackPanel>
 
             <StackPanel x:Name="Section4" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text="واجهة المثبت و برمجة" Style="{StaticResource title}"/>
+                <TextBlock Text="تصميم المثبت و برمجة" Style="{StaticResource title}"/>
                 <TextBlock Text="عماد عادل" FontSize="30" Style="{StaticResource names}"/>
             </StackPanel>
 
@@ -126,9 +126,11 @@
                            FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="شعار المثبت و برمجة"
-                           FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
-                <TextBlock Style="{StaticResource names}" Text="αпɢεʟα" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource title}" Text="جرافيك المثبت"
+             FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="angelablue21" TextAlignment="Center"/>
+
+                <TextBlock Text="تصميم المثبت برمجة" Style="{StaticResource title}"/>
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
 
                 <TextBlock Style="{StaticResource title}" Text="تجربة التعريب"
