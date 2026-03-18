@@ -109,10 +109,8 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnNext = () =>
 {
-                        // 1️⃣ لو التحميل نجح → روح للصفحة التالية
                         if (_download.DownloadCompleted)
                         {
-                            MainWindow.MainAppWindow.GoToPage(4);
                             return true;
                         }
 

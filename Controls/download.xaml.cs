@@ -31,10 +31,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         public bool SubColor { get; private set; } = false;
         public int Font { get; private set; } = 0;
 
-        MainWindow main = Application.Current.Windows
-                       .OfType<MainWindow>()
-                       .FirstOrDefault();
-
         public download()
         {
             InitializeComponent();
@@ -109,18 +105,18 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             if (currentVersion == remoteVersion)
             {
                 _loadingText.Text = "لا يوجد تحديث حالياً.";
-                if (main != null)
-                    main._next.IsEnabled = true;
-                    main._next.Content = "إصلاح الملفات";
+                if (MainWindow.MainAppWindow != null)
+                    MainWindow.MainAppWindow._next.IsEnabled = true;
+                    MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";
                 return;
             }
             else
             {
                 _loadingText.Text = "يوجد تحديث، يمكنك تنزيل النسخة الجديدة.";
-                if (main != null)
+                if (MainWindow.MainAppWindow != null)
                 {
-                    main._next.IsEnabled = true;
-                    main._next.Content = "تنزيل"; 
+                    MainWindow.MainAppWindow._next.IsEnabled = true;
+                    MainWindow.MainAppWindow._next.Content = "تنزيل"; 
                 }
             }
         }
@@ -140,6 +136,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
                 OnDownloading?.Invoke();
+                MainWindow.MainAppWindow._back.IsEnabled = false;
+                MainWindow.MainAppWindow._delete.IsEnabled = false;
                 isDownloading = true;
                 downloadFailed = false;
                 downloadCompleted = false;
@@ -169,24 +167,24 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 prog.Value = 100;
 
                 _loadingText.Text = "تم التثبيت بنجاح.";
-                main._next.Content = "التالي";
+                MainWindow.MainAppWindow._next.Content = "التالي";
 
 
                 downloadCompleted = true;
                 downloadFailed = false;
 
-                if (main != null)
-                    main._next.IsEnabled = true;
+                if (MainWindow.MainAppWindow != null)
+                    MainWindow.MainAppWindow._next.IsEnabled = true;
             }
             catch
             {
                 downloadFailed = true;
                 downloadCompleted = false;
 
-                if (main != null)
+                if (MainWindow.MainAppWindow != null)
                 {
-                    main._next.IsEnabled = true;
-                    main._next.Content = "تنزيل";
+                    MainWindow.MainAppWindow._next.IsEnabled = true;
+                    MainWindow.MainAppWindow._next.Content = "تنزيل";
                 }
 
                 _loadingText.Text = "فشل التحميل.";
