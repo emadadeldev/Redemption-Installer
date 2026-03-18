@@ -362,7 +362,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             if (File.Exists(file2)) File.Delete(file2);
             if (File.Exists(file3)) File.Delete(file3);
 
-            // حذف فولدر RTEA
             if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
         }
     }
