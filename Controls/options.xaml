@@ -125,7 +125,7 @@
         </StackPanel>
 
         <!-- Preview Text -->
-        <Border Grid.Row="1" x:Name="_bgSubtitlesPreview" Height="70" Margin="10,5,10,0" Background="Black" CornerRadius="5">
+        <Border Grid.Row="1" x:Name="_bgSubtitlesPreview" Height="auto" Margin="0 35 0 35" Background="Black" CornerRadius="5">
             <TextBlock 
                        FontSize="20" 
                        x:Name="_fontPreview"
