@@ -208,8 +208,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 main._tipText.Text = "انت كدا ناصح ؟ انقل المثبت في فولدر اللعبة وبطل هبل";
                 return;
             }
-
-            PlayMusic.Play("music.aac", loop: true, volume: 0.5);
         }
         public static string GetProgramVersion() =>
     Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";

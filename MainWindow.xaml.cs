@@ -60,6 +60,9 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             // NOT FIRST TIME TO START
             CheckHleper.CheckLML();
+
+            // Play music
+            PlayMusic.Play("music.aac", loop: true, volume: 1);
         }
 
         public void InitPages()
