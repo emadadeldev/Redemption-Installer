@@ -108,7 +108,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     {
                         await _download.CheckNewVer();
                         _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
-                        _next.Content = _download.DownloadCompleted ? "التالي" : "تنزيل";
+                        _next.Content = _download.DownloadCompleted ? "التالي" : "إصلاح";
                     },
                     OnNext = () =>
 {

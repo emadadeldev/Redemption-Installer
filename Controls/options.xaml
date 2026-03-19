@@ -99,11 +99,11 @@
                         <ComboBox Grid.Column="0"
                                   x:Name="_subBox"
                                   Width="120"
-                                  SelectedIndex="0"
+                                  SelectedIndex="1"
                                   HorizontalAlignment="Left"
                                   Foreground="White">
-                            <ComboBoxItem Content="نعم"/>
                             <ComboBoxItem Content="لا"/>
+                            <ComboBoxItem Content="نعم"/>
                         </ComboBox>
 
                         <TextBlock Grid.Column="1"

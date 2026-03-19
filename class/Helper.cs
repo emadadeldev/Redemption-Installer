@@ -61,8 +61,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         {
             string folderPath = "lml/replace/update/x64/data/ui/widgets/hud/feeds/subtitle/";
 
-            string fileYmt = Path.Combine(folderPath, "subtitle_template.ymt");
-            string fileNo = Path.Combine(folderPath, "subtitle_template.no");
+            string fileNo = Path.Combine(folderPath, "subtitle_template.ymt");
+            string fileYmt = Path.Combine(folderPath, "subtitle_template.no");
 
             string targetFile = subBoxIndex == 1 ? fileNo : fileYmt;
             string sourceFile = subBoxIndex == 1 ? fileYmt : fileNo;
@@ -90,7 +90,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             string folderPath = "lml/RTEA/subtitles/";
 
             string fileColor = Path.Combine(folderPath, "colors.xml");
-            string fileNo = Path.Combine(folderPath, "colors.no");
+            string fileNo = Path.Combine(folderPath, "_co");
 
             string targetFile = subBoxIndex == 1 ? fileNo : fileColor;
             string sourceFile = subBoxIndex == 1 ? fileColor : fileNo;
