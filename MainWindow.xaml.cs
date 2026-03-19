@@ -150,7 +150,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 {
                     Control = _options,
                     NextEnabled = true,
-                    BackEnabled = true,
+                    BackEnabled = false,
                     BackVisible = true,
                     NextContent = "تطبيق",
                     BackContent = "رجوع",

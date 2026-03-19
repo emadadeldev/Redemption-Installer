@@ -18,13 +18,13 @@
             Visibility="Collapsed"
             MouseLeftButtonDown="prog_MouseDown"
             HorizontalContentAlignment="Center"
-            VerticalContentAlignment="Center"
+            VerticalContentAlignment="Top"
            />
 
             <TextBlock x:Name="_loadingText"
             Grid.Row="1"
             TextAlignment="Center"
-            VerticalAlignment="Center"
+            VerticalAlignment="Top"
             FontSize="25"
             Style="{StaticResource desc}"
             Foreground="White"/>

@@ -216,7 +216,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (File.Exists(filePath))
             {
+                // Show thoes buttons only on go topage
                 MainWindow.MainAppWindow.pages[3].DeleteVisible = true;
+                MainWindow.MainAppWindow.pages[4].BackEnabled = true;
+                // Show thoes buttons only
+
 
                 MainWindow.MainAppWindow.GoToPage(3);
                 MainWindow.MainAppWindow._back.Content = "خيارات";
