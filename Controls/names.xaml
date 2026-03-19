@@ -20,6 +20,7 @@
                 <TextBlock Text="AbuLafi" Style="{StaticResource names}"/>
                 <TextBlock Text="KOBY" Style="{StaticResource names}"/>
                 <TextBlock Text="Haidara" Style="{StaticResource names}"/>
+                <TextBlock Text="idre2d" Style="{StaticResource names}"/>
             </StackPanel>
 
             <StackPanel x:Name="Section2" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -99,6 +100,7 @@
                 <TextBlock Style="{StaticResource names}" Text="Ashen_One188" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="رجل بدولة خاصة" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="apple slice zyad" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="Karar.iraq" TextAlignment="Center"/>
             </StackPanel>
         </Grid>
 
@@ -117,8 +119,9 @@
 
                 <TextBlock Style="{StaticResource names}" Text="RAGER" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="AbuLafi" TextAlignment="Center"/>
-                <TextBlock Style="{StaticResource names}" Text="Haidara" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="KOBY" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="Haidara" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="idre2d" TextAlignment="Center"/>
 
                 <TextBlock Style="{StaticResource title}" Text="برمجة و تعديل محرك اللعبة"
                            FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
@@ -173,8 +176,7 @@
                 <TextBlock Style="{StaticResource names}" Text="أيوب عبدالسلام" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="orange juice" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="apple slice zyad" TextAlignment="Center"/>
-
-
+                <TextBlock Style="{StaticResource names}" Text="Karar.iraq" TextAlignment="Center"/>
 
             </StackPanel>
 
