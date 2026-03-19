@@ -135,8 +135,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
                 OnDownloading?.Invoke();
-                MainWindow.MainAppWindow._back.IsEnabled = false;
-                MainWindow.MainAppWindow._delete.IsEnabled = false;
                 isDownloading = true;
                 downloadFailed = false;
                 downloadCompleted = false;

@@ -216,6 +216,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (File.Exists(filePath))
             {
+                MainWindow.MainAppWindow.pages[3].DeleteVisible = true;
+
                 MainWindow.MainAppWindow.GoToPage(3);
                 MainWindow.MainAppWindow._back.Content = "خيارات";
                 MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";

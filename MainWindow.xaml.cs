@@ -30,7 +30,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
     public partial class MainWindow : Window
     {
-        private List<PageInfo> pages;
+        public List<PageInfo> pages;
         private Stack<int> pageHistory = new Stack<int>();
         public static MainWindow MainAppWindow { get; private set; }
         public int currentPage = 0;
@@ -100,8 +100,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     Control = _download,
                     NextEnabled = false,
                     BackEnabled = false,
-                    BackVisible = true,
-                    DeleteVisible = true,
+                    DeleteVisible = false,
                     BackContent = "رجوع",
                     OnShow = async () =>
                     {
