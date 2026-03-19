@@ -31,7 +31,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 OptionsHelper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
             }
 
-            OptionsHelper.RenameSubtitle(_subBox.SelectedIndex);
+            //OptionsHelper.RenameSubtitle(_subBox.SelectedIndex);
             OptionsHelper.RenameColors(_subtitlesColor.SelectedIndex);
 
             string localXmlPath = Path.Combine(destDir, "install.xml");

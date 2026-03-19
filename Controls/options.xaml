@@ -87,7 +87,7 @@
             </Border>
 
             <!-- Background Option -->
-            <Border Style="{StaticResource CardStyle}">
+            <!--<Border Style="{StaticResource CardStyle}">
                 <StackPanel>
 
                     <Grid>
@@ -99,11 +99,11 @@
                         <ComboBox Grid.Column="0"
                                   x:Name="_subBox"
                                   Width="120"
-                                  SelectedIndex="1"
+                                  SelectedIndex="0"
                                   HorizontalAlignment="Left"
                                   Foreground="White">
-                            <ComboBoxItem Content="لا"/>
                             <ComboBoxItem Content="نعم"/>
+                            <ComboBoxItem Content="لا"/>
                         </ComboBox>
 
                         <TextBlock Grid.Column="1"
@@ -120,7 +120,7 @@
                                FontSize="12"/>
 
                 </StackPanel>
-            </Border>
+            </Border>-->
 
         </StackPanel>
 

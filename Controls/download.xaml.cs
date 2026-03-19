@@ -285,10 +285,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
             }
 
-            if (SubBG)
-                OptionsHelper.RenameSubtitle(0);
-            else
-                OptionsHelper.RenameSubtitle(1);
+            //if (SubBG)
+              //  OptionsHelper.RenameSubtitle(0);
+            //else
+              //  OptionsHelper.RenameSubtitle(1);
         }
 
         public void StopDownload()
