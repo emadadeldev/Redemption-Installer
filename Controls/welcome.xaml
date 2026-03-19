@@ -20,10 +20,10 @@
             <LineBreak/>
             🌐 يتطلب المثبت الاتصال بالإنترنت.
             <LineBreak/>
+            ✅ متوافق مع نسخة اللعبة v1491 وما فوق.
+            <LineBreak/>
             🔹 إصدار المثبت: 
             <Run Text="{Binding InstallerVersion}" />
-            <LineBreak/>
-             ✅ متوافق مع نسخة اللعبة v1491 وما فوق.
         </TextBlock>
 
     </Grid>

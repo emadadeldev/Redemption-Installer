@@ -1,5 +1,7 @@
 ﻿using System;
+using System.IO;
 using System.Windows.Controls;
+using System.Xml;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
@@ -7,6 +9,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
     public partial class welcome : UserControl
     {
         public string InstallerVersion { get; set; }
+        public string LMLVer { get; set; }
+
 
         public welcome()
         {

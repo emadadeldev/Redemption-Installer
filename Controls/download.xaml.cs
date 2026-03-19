@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.IO.Compression;
-using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Windows;
@@ -104,7 +103,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (currentVersion == remoteVersion)
             {
-                _loadingText.Text = "لا يوجد تحديث حالياً.";
+                _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب: v{currentVersion}";
                 if (MainWindow.MainAppWindow != null)
                     MainWindow.MainAppWindow._next.IsEnabled = true;
                     MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";

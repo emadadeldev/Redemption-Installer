@@ -364,5 +364,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
         }
+
     }
 }
