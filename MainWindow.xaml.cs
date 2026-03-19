@@ -104,11 +104,11 @@ namespace EmadAdel.RedemptionTeam.Installer
                     BackEnabled = false,
                     BackVisible = true,
                     BackContent = "رجوع",
-                    OnShow = () =>
+                    OnShow = async () =>
                     {
-                        _download.CheckNewVer();
+                        await _download.CheckNewVer();
                         _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
-                        _next.Content = _download.DownloadCompleted ? "التالي" : "...";
+                        _next.Content = _download.DownloadCompleted ? "التالي" : "تنزيل";
                     },
                     OnNext = () =>
 {

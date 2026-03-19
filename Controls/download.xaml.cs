@@ -43,12 +43,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             prog.Value = 0;
         }
 
-        public async void CheckNewVer()
+        public async Task CheckNewVer()
         {
-            string localXmlPath = Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                "lml/RTEA/Subtitles/install.xml");
-
+            string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RTEA/Subtitles/install.xml");
             string remoteVersion = null;
             string currentVersion = null;
 
@@ -56,13 +53,15 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 using (HttpClient client = new HttpClient())
                 {
-                    remoteVersion = await client.GetStringAsync(Urls.RTEAVersion);
-                    remoteVersion = remoteVersion.Trim();
+                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
+                    remoteVersion = (await client.GetStringAsync(Urls.RTEAVersion)).Trim();
                 }
             }
             catch
             {
                 _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً.";
+                if (MainWindow.MainAppWindow != null)
+                    MainWindow.MainAppWindow._next.Content = "تنزيل";
                 downloadFailed = true;
                 return;
             }
@@ -79,18 +78,17 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                         currentVersion = versionNode.InnerText.Trim();
 
                     XmlNode metadataNode = xmlDoc.SelectSingleNode("//EasyInstall/Metadata");
-
                     if (metadataNode != null)
                     {
-                        var fontNode = metadataNode.SelectSingleNode("Font");
+                        XmlNode fontNode = metadataNode.SelectSingleNode("Font");
                         if (fontNode != null && int.TryParse(fontNode.InnerText.Trim(), out int fontVal))
                             Font = fontVal;
 
-                        var subColorNode = metadataNode.SelectSingleNode("SubColor");
+                        XmlNode subColorNode = metadataNode.SelectSingleNode("SubColor");
                         if (subColorNode != null && bool.TryParse(subColorNode.InnerText.Trim(), out bool subColorVal))
                             SubColor = subColorVal;
 
-                        var subBGNode = metadataNode.SelectSingleNode("SubBG");
+                        XmlNode subBGNode = metadataNode.SelectSingleNode("SubBG");
                         if (subBGNode != null && bool.TryParse(subBGNode.InnerText.Trim(), out bool subBGVal))
                             SubBG = subBGVal;
                     }
@@ -104,10 +102,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             if (currentVersion == remoteVersion)
             {
                 _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب: v{currentVersion}";
+
                 if (MainWindow.MainAppWindow != null)
+                {
                     MainWindow.MainAppWindow._next.IsEnabled = true;
                     MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";
-                return;
+                }
             }
             else
             {
@@ -115,7 +115,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 if (MainWindow.MainAppWindow != null)
                 {
                     MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "تنزيل"; 
+                    MainWindow.MainAppWindow._next.Content = "تنزيل";
                 }
             }
         }
