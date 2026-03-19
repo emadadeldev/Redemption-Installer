@@ -192,6 +192,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 isDownloading = false;
                 OnDownloadCompleted?.Invoke();
+                MainWindow.MainAppWindow.GoToPage(4);
             }
         }
 

@@ -93,25 +93,30 @@ namespace EmadAdel.RedemptionTeam.Installer
                     BackEnabled = true,
                     BackVisible = true,
                     OnShow = LegalCheck,
-                    NextContent = "التالي"
+                    NextContent = "التالي",
                 },
-
-
                 new PageInfo
                 {
                     Control = _download,
                     NextEnabled = false,
                     BackEnabled = false,
                     BackVisible = true,
+                    DeleteVisible = true,
                     BackContent = "رجوع",
                     OnShow = async () =>
                     {
                         await _download.CheckNewVer();
+
+                        if (_download.DownloadCompleted)
+                        {
+                            _next.Content = "التالي";
+                        }
+
                         _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
-                        _next.Content = _download.DownloadCompleted ? "التالي" : "إصلاح";
+                        //_next.Content = _download.DownloadCompleted ? "التالي" : "إصلاح الملفات";
                     },
                     OnNext = () =>
-{
+                    {
                         if (_download.DownloadCompleted)
                         {
                             return true;

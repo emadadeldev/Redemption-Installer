@@ -104,7 +104,7 @@
             </StackPanel>
         </Grid>
 
-        <TextBlock Grid.Row="0" Text="- فريق Redemption -"
+        <TextBlock Grid.Row="0" Text="༺ Redemption Team ༻"
                    Style="{StaticResource title}" 
                    Foreground="Red"
                    FontSize="25"

@@ -218,8 +218,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             {
                 MainWindow.MainAppWindow.GoToPage(3);
                 MainWindow.MainAppWindow._back.Content = "خيارات";
+                MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";
                 MainWindow.MainAppWindow._back.IsEnabled = true;
-                MainWindow.MainAppWindow._delete.Visibility = Visibility.Visible;  
             }
             else
             {
