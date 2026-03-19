@@ -20,8 +20,6 @@
                 <TextBlock Text="AbuLafi" Style="{StaticResource names}"/>
                 <TextBlock Text="KOBY" Style="{StaticResource names}"/>
                 <TextBlock Text="Haidara" Style="{StaticResource names}"/>
-                <TextBlock Text="Karar.iraq" Style="{StaticResource names}"/>
-                <TextBlock Text="Mska Flash" Style="{StaticResource names}"/>
             </StackPanel>
 
             <StackPanel x:Name="Section2" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -88,6 +86,8 @@
                 <TextBlock Style="{StaticResource names}" Text="Majed AL-Qahtani" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Mousa" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Omar Alghamdi" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="أيوب عبدالسلام" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="orange juice" TextAlignment="Center"/>
             </StackPanel>
 
             <StackPanel x:Name="Section10" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -98,7 +98,7 @@
                 <TextBlock Style="{StaticResource names}" Text="yazan qu" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Ashen_One188" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="رجل بدولة خاصة" TextAlignment="Center"/>
-                <TextBlock Style="{StaticResource names}" Text="أيوب عبدالسلام" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="apple slice zyad" TextAlignment="Center"/>
             </StackPanel>
         </Grid>
 
@@ -117,10 +117,8 @@
 
                 <TextBlock Style="{StaticResource names}" Text="RAGER" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="AbuLafi" TextAlignment="Center"/>
-                <TextBlock Style="{StaticResource names}" Text="KOBY" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Haidara" TextAlignment="Center"/>
-                <TextBlock Style="{StaticResource names}" Text="Karar.iraq" TextAlignment="Center"/>
-                <TextBlock Style="{StaticResource names}" Text="Mska Flash" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="KOBY" TextAlignment="Center"/>
 
                 <TextBlock Style="{StaticResource title}" Text="برمجة و تعديل محرك اللعبة"
                            FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
@@ -173,6 +171,10 @@
                 <TextBlock Style="{StaticResource names}" Text="Ashen_One188" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="رجل بدولة خاصة" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="أيوب عبدالسلام" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="orange juice" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource names}" Text="apple slice zyad" TextAlignment="Center"/>
+
+
 
             </StackPanel>
 
