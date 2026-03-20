@@ -172,14 +172,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 main._tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
                 return;
             }
-
-            var versionInfo = FileVersionInfo.GetVersionInfo(exePath);
-            if (versionInfo.ProductName != "Red Dead Redemption 2")
-            {
-                main._Overlay.Visibility = Visibility.Visible;
-                main._tipText.Text = "انت كدا ناصح ؟ انقل المثبت في فولدر اللعبة وبطل هبل";
-                return;
-            }
         }
         public static string GetProgramVersion() =>
     Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
