@@ -161,9 +161,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Controls\installed.xaml.cs">
-      <DependentUpon>installed.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Controls\links.xaml.cs">
       <DependentUpon>links.xaml</DependentUpon>
     </Compile>
@@ -177,10 +174,6 @@
     </Compile>
     <Compile Include="class\Update.cs" />
     <Page Include="Controls\download.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Controls\installed.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

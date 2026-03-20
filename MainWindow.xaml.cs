@@ -75,7 +75,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                     NextEnabled = true,
                     BackVisible = false
                 },
-
                 new PageInfo
                 {
                     Control = _names,
@@ -85,7 +84,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                     OnShow = _names.StartCredits,
                     OnNext = () => _names.NextPressed()
                 },
-
                 new PageInfo
                 {
                     Control = _legal,
@@ -170,7 +168,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                         return false;
                     }
                 },
-
                 new PageInfo
                 {
                     Control = _thankyou,
@@ -184,27 +181,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                         return true;
                     }
                 },
-
-                new PageInfo
-                {
-                    Control = _installed,
-             
-                    OnNext = () =>
-                    {
-                        _installed.ApplyLML();
-                        return false;
-                    },
-                    OnBack = () =>
-                    {
-                        GoToPage(4);
-                        return false;
-                    },
-                    OnRepair = () =>
-                    {
-                        GoToPage(3);
-                        return true;
-                    }
-                }
             };
         }
 
@@ -334,7 +310,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                 }
             }
         }
-
         private void CloseBtn(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show(

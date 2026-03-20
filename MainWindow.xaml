@@ -49,7 +49,6 @@
                     <local:download x:Name="_download" Visibility="Collapsed"/>
                     <local:options x:Name="_options" Visibility="Collapsed"/>
                     <local:thankyou x:Name="_thankyou" Margin="20 0 20 0" Visibility="Collapsed"/>
-                    <local:installed x:Name="_installed" Visibility="Collapsed"/>
                 </Grid>
 
                 <StackPanel Margin="0 0 30 20"
