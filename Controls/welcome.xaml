@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="- تثبيت تعريب ريد ديد ريدمبشن 2 -" Style="{StaticResource title}"/>
+        <TextBlock Grid.Row="0" Text="- تثبيت تعريب ريد ديد ريدميشن 2 -" Style="{StaticResource title}"/>
         <TextBlock Grid.Row="1" Style="{StaticResource desc}">
             يسرنا تقديم هذا التعريب لكم، والذي يهدف إلى تحسين تجربة اللاعبين وجعل اللعبة أكثر وضوحًا. تم بذل جهد كبير من قبل المعربين لتقديم ترجمة دقيقة ومنسقة، وقام المطور بتعديل محرك اللعبة ومراجعة كافة الأكواد والنصوص داخل اللعبة لضمان توافقها مع اللغة العربية وإظهارها بشكل صحيح.
             <LineBreak/>
