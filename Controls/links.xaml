@@ -28,7 +28,7 @@
                 <TextBlock Text="&#xe900;" FontSize="30"  Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
 
-            <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://rdr2rt.blogspot.com/" CornerRadius="10" Margin="5">
+            <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://rdr2rt.mystrikingly.com/" CornerRadius="10" Margin="5">
                 <TextBlock Text="&#xe904;" FontSize="30" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
 
