@@ -11,7 +11,7 @@ using System.Windows;
 [assembly: AssemblyDescription("مثبت تعريب ريد ديد 2")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Emad Adel")]
-[assembly: AssemblyProduct("Red Dead Redemption 2 Arabic Localization")]
+[assembly: AssemblyProduct("RDR2 Arabic Localization")]
 [assembly: AssemblyCopyright("Emad Adel Copyright ©  2026")]
 [assembly: AssemblyTrademark("Emad Adel")]
 [assembly: AssemblyCulture("")]
@@ -50,4 +50,4 @@ using System.Windows;
 //
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: NeutralResourcesLanguage("ar-EG")]
+[assembly: NeutralResourcesLanguage("en-US")]
