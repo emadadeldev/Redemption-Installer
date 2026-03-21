@@ -22,8 +22,9 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                 using (HttpClient client = new HttpClient())
                 {
-                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
+                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer");
 
+                    // استخدم HTTPS دائمًا
                     HttpResponseMessage response = await client.GetAsync(Urls._InstallerVersion);
                     if (!response.IsSuccessStatusCode) return false;
 
@@ -33,8 +34,8 @@ namespace EmadAdel.RedemptionTeam.Installer
                     if (!currentVersion.Equals(latestVersion, StringComparison.OrdinalIgnoreCase))
                     {
                         MessageBox.Show(
-                            "أنت تستخدم نسخة أقدم من المثبت. سيتم توجيهك لتحميل النسخة الأحدث.",
-                            "تحديث مطلوب",
+                            $"سيتم الآن تحميل أحدث نسخة من المثبت.\n\nالإصدار الحالي: {currentVersion}\nالإصدار الجديد: {latestVersion}",
+                            "تحديث متوفر",
                             MessageBoxButton.OK,
                             MessageBoxImage.Information
                         );
@@ -46,26 +47,26 @@ namespace EmadAdel.RedemptionTeam.Installer
                                 FileName = Urls._DownloadLink,
                                 UseShellExecute = true
                             });
+
+                            Application.Current.Shutdown();
+                            return true;
                         }
                         catch (Exception ex)
                         {
                             MessageBox.Show(
-                                "حدث خطأ أثناء محاولة فتح رابط التحميل:\n" + ex.Message,
+                                "فشل فتح رابط التحميل:\n" + ex.Message,
                                 "خطأ",
                                 MessageBoxButton.OK,
                                 MessageBoxImage.Error
                             );
                         }
-
-                        Application.Current.Shutdown();
-                        return true;
                     }
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "حدث خطأ أثناء التحقق من التحديث :\n" + ex.Message,
+                    "حدث خطأ أثناء التحقق من التحديث:\n" + ex.Message,
                     "خطأ",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error
