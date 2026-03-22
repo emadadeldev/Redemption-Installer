@@ -22,9 +22,8 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                 using (HttpClient client = new HttpClient())
                 {
-                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer");
+                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
 
-                    // استخدم HTTPS دائمًا
                     HttpResponseMessage response = await client.GetAsync(Urls._InstallerVersion);
                     if (!response.IsSuccessStatusCode) return false;
 
@@ -33,33 +32,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                     if (!currentVersion.Equals(latestVersion, StringComparison.OrdinalIgnoreCase))
                     {
-                        MessageBox.Show(
-                            $"سيتم الآن تحميل أحدث نسخة من المثبت.\n\nالإصدار الحالي: {currentVersion}\nالإصدار الجديد: {latestVersion}",
-                            "تحديث متوفر",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Information
-                        );
-
-                        try
-                        {
-                            Process.Start(new ProcessStartInfo
-                            {
-                                FileName = Urls._DownloadLink,
-                                UseShellExecute = true
-                            });
-
-                            Application.Current.Shutdown();
-                            return true;
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(
-                                "فشل فتح رابط التحميل:\n" + ex.Message,
-                                "خطأ",
-                                MessageBoxButton.OK,
-                                MessageBoxImage.Error
-                            );
-                        }
+                        return true; 
                     }
                 }
             }
@@ -73,7 +46,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 );
             }
 
-            return false;
+            return false; 
         }
     }
 }

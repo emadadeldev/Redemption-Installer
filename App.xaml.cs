@@ -18,6 +18,10 @@ namespace EmadAdel.RedemptionTeam.Installer
             {
                 OptionsHelper.ExtractOptionsToTemp();
             }
+            else
+            {
+                Urls.UpdaterNotify("تحديث مطلوب\nيتوفر تحديث جديد للمثبت");
+            }
         }
     }
 }

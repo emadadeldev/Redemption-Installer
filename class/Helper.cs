@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Navigation;
 using System.Xml;
 
 namespace EmadAdel.RedemptionTeam.Installer.Helpers
@@ -16,6 +17,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public const string LmlUpdate = "https://rtea.emadadel4-a0a.workers.dev/?lml-update";
         public const string _InstallerVersion = "https://rtea.emadadel4-a0a.workers.dev/?installer-version";
         public const string _DownloadLink = "https://emadadeldev.github.io/rtea/";
+
+        public static void UpdaterNotify(string message)
+        {
+            MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
+            MainWindow.MainAppWindow._okBtn.Visibility = Visibility.Visible;
+            MainWindow.MainAppWindow._tipText.Text = message;
+        }
+        
     }
 
     public static class NetworkHelper

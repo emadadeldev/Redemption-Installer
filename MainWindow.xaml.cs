@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -320,6 +322,22 @@ namespace EmadAdel.RedemptionTeam.Installer
             {
                 TempFolderHelper.Delete();
                 Close();
+            }
+        }
+
+        private void GoToDownloadPage(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = Urls._DownloadLink,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("فشل فتح صفحة التحميل:\n" + ex.Message, "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
