@@ -24,7 +24,6 @@ jobs:
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
-      # 5️⃣ استخراج نسخة EXE ومساره الكامل
       - name: Get EXE Version
         id: get_version
         shell: pwsh
@@ -40,21 +39,21 @@ jobs:
             Write-Error "No EXE found in $($releaseFolder.FullName)"; 
             exit 1 
           }
-      
+
+          Write-Host "Unblocking EXE..."
+          Unblock-File -Path $exe.FullName
+
           $fullVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "Full EXE version (for tag): $fullVersion"
       
-          # نسخة مبسطة للملف (Major.Minor)
           $versionParts = $fullVersion.Split('.')
           $shortVersion = "$($versionParts[0]).$($versionParts[1])"
           Write-Host "Short version for file: $shortVersion"
       
-          # إعادة تسمية EXE ليشمل النسخة المبسطة فقط
           $newExeName = "RTEA v$shortVersion.exe"
           $newExePath = Join-Path -Path $exe.DirectoryName -ChildPath $newExeName
           Rename-Item -Path $exe.FullName -NewName $newExeName
       
-          # تمرير النسخة الكاملة للـ tag ونسخة مبسطة للملف
           "tag_version=$fullVersion" >> $env:GITHUB_OUTPUT
           "file_version=$shortVersion" >> $env:GITHUB_OUTPUT
           "release_exe_path=$newExePath" >> $env:GITHUB_OUTPUT
