@@ -15,7 +15,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public const string RTEAVersion = "https://rtea.emadadel4-a0a.workers.dev/?lml-ver";
         public const string LmlUpdate = "https://rtea.emadadel4-a0a.workers.dev/?lml-update";
         public const string _InstallerVersion = "https://rtea.emadadel4-a0a.workers.dev/?installer-version";
-        public const string _DownloadLink = "https://rtea.emadadel4-a0a.workers.dev/?download-installer";
+        public const string _DownloadLink = "https://emadadeldev.github.io/rtea/";
     }
 
     public static class NetworkHelper
