@@ -40,8 +40,14 @@ jobs:
             exit 1 
           }
 
+          # 🔓 فقط Unblock للملف
           Write-Host "Unblocking EXE..."
-          Unblock-File -Path $exe.FullName
+          try {
+              Unblock-File -Path $exe.FullName -ErrorAction Stop
+              Write-Host "EXE unblocked successfully."
+          } catch {
+              Write-Host "EXE is already unblocked or cannot be unblocked."
+          }
 
           $fullVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "Full EXE version (for tag): $fullVersion"
