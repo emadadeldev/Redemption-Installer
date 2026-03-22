@@ -24,52 +24,53 @@ jobs:
       - name: Build Project
         run: msbuild Installer.sln /p:Configuration=Release
 
-      - name: Get EXE Version
+      # 5️⃣ استخراج نسخة EXE ومساره الكامل + rename + unblock + zip
+      - name: Get EXE Version, Unblock, and ZIP
         id: get_version
         shell: pwsh
         run: |
+          # البحث عن مجلد Release
           $releaseFolder = Get-ChildItem -Path . -Recurse -Directory | Where-Object { $_.Name -ieq "Release" } | Select-Object -First 1
-          if (-not $releaseFolder) { 
-            Write-Error "Release folder not found"; 
-            exit 1 
-          }
-      
+          if (-not $releaseFolder) { Write-Error "Release folder not found"; exit 1 }
+
+          # البحث عن EXE
           $exe = Get-ChildItem -Path $releaseFolder.FullName -Filter *.exe | Select-Object -First 1
-          if (-not $exe) { 
-            Write-Error "No EXE found in $($releaseFolder.FullName)"; 
-            exit 1 
-          }
+          if (-not $exe) { Write-Error "No EXE found in $($releaseFolder.FullName)"; exit 1 }
 
-          # 🔓 فقط Unblock للملف
-          Write-Host "Unblocking EXE..."
-          try {
-              Unblock-File -Path $exe.FullName -ErrorAction Stop
-              Write-Host "EXE unblocked successfully."
-          } catch {
-              Write-Host "EXE is already unblocked or cannot be unblocked."
-          }
-
+          # الحصول على النسخة الكاملة
           $fullVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName).ProductVersion
           Write-Host "Full EXE version (for tag): $fullVersion"
-      
+
+          # نسخة مبسطة (Major.Minor)
           $versionParts = $fullVersion.Split('.')
           $shortVersion = "$($versionParts[0]).$($versionParts[1])"
           Write-Host "Short version for file: $shortVersion"
-      
+
+          # إعادة التسمية
           $newExeName = "RTEA v$shortVersion.exe"
           $newExePath = Join-Path -Path $exe.DirectoryName -ChildPath $newExeName
           Rename-Item -Path $exe.FullName -NewName $newExeName
-      
+
+          # Unblock بعد إعادة التسمية
+          Write-Host "Unblocking renamed EXE..."
+          Unblock-File -Path $newExePath
+
+          # إنشاء ZIP عادي
+          $zipPath = Join-Path -Path $releaseFolder.FullName -ChildPath "RTEA v$shortVersion.zip"
+          Write-Host "Creating ZIP archive..."
+          Compress-Archive -Path $newExePath -DestinationPath $zipPath -Force
+
+          # تمرير القيم للـ workflow
           "tag_version=$fullVersion" >> $env:GITHUB_OUTPUT
           "file_version=$shortVersion" >> $env:GITHUB_OUTPUT
-          "release_exe_path=$newExePath" >> $env:GITHUB_OUTPUT
+          "release_zip_path=$zipPath" >> $env:GITHUB_OUTPUT
 
-      # 6️⃣ إنشاء أو تحديث الـ release
+      # 6️⃣ إنشاء أو تحديث الـ release ورفع ZIP
       - name: Create or Update Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.get_version.outputs.tag_version }}
           name: Release ${{ steps.get_version.outputs.tag_version }}
-          files: ${{ steps.get_version.outputs.release_exe_path }}
+          files: ${{ steps.get_version.outputs.release_zip_path }}
           token: ${{ secrets.PAT_TOKEN }}
           overwrite_files: true
