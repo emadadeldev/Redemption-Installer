@@ -76,22 +76,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
                     if (versionNode != null)
                         currentVersion = versionNode.InnerText.Trim();
-
-                    XmlNode metadataNode = xmlDoc.SelectSingleNode("//EasyInstall/Metadata");
-                    if (metadataNode != null)
-                    {
-                        XmlNode fontNode = metadataNode.SelectSingleNode("Font");
-                        if (fontNode != null && int.TryParse(fontNode.InnerText.Trim(), out int fontVal))
-                            Font = fontVal;
-
-                        XmlNode subColorNode = metadataNode.SelectSingleNode("SubColor");
-                        if (subColorNode != null && bool.TryParse(subColorNode.InnerText.Trim(), out bool subColorVal))
-                            SubColor = subColorVal;
-
-                        XmlNode subBGNode = metadataNode.SelectSingleNode("SubBG");
-                        if (subBGNode != null && bool.TryParse(subBGNode.InnerText.Trim(), out bool subBGVal))
-                            SubBG = subBGVal;
-                    }
                 }
                 catch
                 {
@@ -138,6 +122,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 isDownloading = true;
                 downloadFailed = false;
                 downloadCompleted = false;
+
+                MainWindow.MainAppWindow._back.IsEnabled = false;
+                MainWindow.MainAppWindow._delete.IsEnabled = false;
 
                 prog.Value = 0;
                 prog.Visibility = Visibility.Visible;
