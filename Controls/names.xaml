@@ -29,7 +29,7 @@
             </StackPanel>
 
             <StackPanel x:Name="Section3" Opacity="0" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text="جرافيك المثبت" Style="{StaticResource title}"/>
+                <TextBlock Text="جرافيك المثبت وشعار" Style="{StaticResource title}"/>
                 <TextBlock Text="angelablue21" FontSize="30" Style="{StaticResource names}"/>
             </StackPanel>
 
@@ -127,8 +127,7 @@
                            FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="جرافيك المثبت"
-             FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource title}" Text="جرافيك المثبت وشعار" FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="angelablue21" TextAlignment="Center"/>
 
                 <TextBlock Text="تصميم المثبت برمجة" Style="{StaticResource title}"/>
