@@ -1,12 +1,9 @@
 ﻿using System;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Navigation;
 using System.Xml;
 
 namespace EmadAdel.RedemptionTeam.Installer.Helpers
@@ -23,8 +20,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
             MainWindow.MainAppWindow._okBtn.Visibility = Visibility.Visible;
             MainWindow.MainAppWindow._tipText.Text = message;
+            MainWindow.MainAppWindow._tipText.FontSize = 20;
+
         }
-        
+
     }
 
     public static class NetworkHelper
@@ -135,42 +134,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 Console.WriteLine("فشل حفظ الاختيارات في install.xml: " + ex.Message);
             }
         }
-
-        public static string ExtractOptionsToTemp()
-        {
-            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA/installer/options/");
-            Directory.CreateDirectory(tempDir);
-
-            var assembly = Assembly.GetExecutingAssembly();
-
-            foreach (var resourceName in assembly.GetManifestResourceNames())
-            {
-                if (!resourceName.StartsWith("EmadAdel.RedemptionTeam.fonts"))
-                    continue;
-
-                string relativePath = resourceName.Substring("EmadAdel.RedemptionTeam.".Length); // "fonts.arial.file.gfx"
-
-                string[] parts = relativePath.Split('.');
-                if (parts.Length < 2)
-                    continue;
-
-                string fileName = parts[parts.Length - 2] + "." + parts[parts.Length - 1];
-
-                string folderPath = string.Join(Path.DirectorySeparatorChar.ToString(), parts, 0, parts.Length - 2);
-                string dir = Path.Combine(tempDir, folderPath);
-
-                Directory.CreateDirectory(dir);
-
-                string outPath = Path.Combine(dir, fileName);
-
-                using (var stream = assembly.GetManifestResourceStream(resourceName))
-                using (var file = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                    stream.CopyTo(file);
-            }
-
-            return tempDir;
-        }
-
+     
         public static void CheckGamePath()
         {
             string exePath = Path.Combine(GameFolder, "RDR2.exe");

@@ -14,13 +14,9 @@ namespace EmadAdel.RedemptionTeam.Installer
             //Check for updates
             bool updated = await updater.CheckAndRunUpdaterAsync();
 
-            if (!updated)
+            if (updated)
             {
-                OptionsHelper.ExtractOptionsToTemp();
-            }
-            else
-            {
-                Urls.UpdaterNotify("تحديث مطلوب\nيتوفر تحديث جديد للمثبت");
+                Urls.UpdaterNotify("تحديث جاهز 🎉\nتم إطلاق نسخة جديدة من المثبت، احصل عليها الآن!");
             }
         }
     }

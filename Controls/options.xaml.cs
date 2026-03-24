@@ -15,15 +15,15 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         public bool ApplyOptions_Click()
         {
-            string tempDir = Path.Combine(Path.GetTempPath(), "RTEA");
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
 
             var fontMap = new Dictionary<int, string>
             {
-                { 0, Path.Combine(tempDir, "installer/options/fonts/", "arial") },
-                { 1, Path.Combine(tempDir, "installer/options/fonts/", "opensans") },
+                { 0, Path.Combine(baseDir, "lml/RTEA/Subtitles/fonts/arial") },
+                { 1, Path.Combine(baseDir, "lml/RTEA/Subtitles/fonts/opensans") },
             };
 
-            string destDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RTEA/subtitles/");
+            string destDir = Path.Combine(baseDir, "lml/RTEA/Subtitles/");
             Directory.CreateDirectory(destDir);
 
             if (fontMap.ContainsKey(_subtitlesfont.SelectedIndex))
@@ -31,12 +31,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 OptionsHelper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
             }
 
-            //OptionsHelper.RenameSubtitle(_subBox.SelectedIndex);
             OptionsHelper.RenameColors(_subtitlesColor.SelectedIndex);
-
             string localXmlPath = Path.Combine(destDir, "install.xml");
             OptionsHelper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex);
-
             return true;
         }
     }

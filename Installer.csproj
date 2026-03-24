@@ -267,8 +267,6 @@
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <Resource Include="assets\icomoon.ttf" />
-    <EmbeddedResource Include="fonts\arial\font_lib_efigs.gfx" />
-    <EmbeddedResource Include="fonts\opensans\font_lib_efigs.gfx" />
     <Resource Include="assets\cairo.TTF" />
     <Resource Include="assets\frutiger.ttf" />
     <None Include="packages.config" />
