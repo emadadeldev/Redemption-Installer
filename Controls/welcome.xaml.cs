@@ -1,7 +1,5 @@
 ﻿using System;
-using System.IO;
 using System.Windows.Controls;
-using System.Xml;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls

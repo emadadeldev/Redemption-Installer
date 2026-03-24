@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
 
@@ -11,10 +9,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         private bool _creditsPlayed = false;     
         private bool _creditsSkipped = false;    
         private Storyboard _currentStoryboard = null;
-
-        MainWindow main = Application.Current.Windows
-               .OfType<MainWindow>()
-               .FirstOrDefault();
 
         public names()
         {
@@ -27,7 +21,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             _creditsPlayed = true;
             _creditsSkipped = false;
-            main._next.Content = "تخطي";
+            MainWindow.MainAppWindow._next.Content = "تخطي";
 
             scrollnames.Visibility = System.Windows.Visibility.Collapsed;
 
@@ -125,8 +119,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         private void ShowScrollNames()
         {
             scrollnames.Visibility = System.Windows.Visibility.Visible;
-            main._next.Content = "التالي";
-
+            MainWindow.MainAppWindow._next.Content = "التالي";
         }
     }
 }

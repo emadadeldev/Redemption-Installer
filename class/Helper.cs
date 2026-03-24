@@ -21,7 +21,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             MainWindow.MainAppWindow._okBtn.Visibility = Visibility.Visible;
             MainWindow.MainAppWindow._tipText.Text = message;
             MainWindow.MainAppWindow._tipText.FontSize = 20;
-
         }
 
     }
