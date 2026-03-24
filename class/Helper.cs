@@ -206,11 +206,27 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             var file2 = Path.Combine(basePath, "replace", "update", "x64", "data", "ui", "widgets", "hud", "feeds", "subtitle", "subtitle_template.ymt");
             var file3 = Path.Combine(basePath, "replace", "update_4", "x64", "data", "ui", "stylescatalog.ymt");
 
+            var extraFiles = new string[]
+            {
+                Path.Combine(basePath, "dinput8.dll"),
+                Path.Combine(basePath, "ModManager.Core.dll"),
+                Path.Combine(basePath, "ModManager.NativeInterop.dll"),
+                Path.Combine(basePath, "NLog.dll"),
+                Path.Combine(basePath, "ScriptHookRDR2.dll"),
+                Path.Combine(basePath, "vfs.asi"),
+                Path.Combine(basePath, "lml.ini")
+            };
+
             var folderRTEA = Path.Combine(basePath, "RTEA");
 
             if (File.Exists(file1)) File.Delete(file1);
             if (File.Exists(file2)) File.Delete(file2);
             if (File.Exists(file3)) File.Delete(file3);
+
+            foreach (var f in extraFiles)
+            {
+                if (File.Exists(f)) File.Delete(f);
+            }
 
             if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
         }
