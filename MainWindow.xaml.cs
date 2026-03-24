@@ -122,9 +122,9 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                         if (_download.DownloadFailed)
                         {
+                            _next.IsEnabled = true;
+                            _next.Content = "تنزيل";
                             _download.StartDownload();
-                            _next.Content = "...";
-                            _next.IsEnabled = false;
                             return false;
                         }
 

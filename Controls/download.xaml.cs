@@ -21,11 +21,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         public bool IsDownloading => isDownloading;
         public bool DownloadCompleted => downloadCompleted;
         public bool DownloadFailed => downloadFailed;
-
         public Action OnDownloading { get; set; }
         public Action OnDownloadCompleted { get; set; }
-
-
         public bool SubBG { get; private set; } = false;
         public bool SubColor { get; private set; } = false;
         public int Font { get; private set; } = 0;
