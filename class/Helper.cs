@@ -201,6 +201,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public static void DeleteRTEAFolder()
         {
             var basePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml");
+            var basePath2 = Path.Combine(AppDomain.CurrentDomain.BaseDirectory);
 
             var file1 = Path.Combine(basePath, "replace", "update", "x64", "patch", "textures", "ui", "ui_startup_textures", "landing_page.ytd");
             var file2 = Path.Combine(basePath, "replace", "update", "x64", "data", "ui", "widgets", "hud", "feeds", "subtitle", "subtitle_template.ymt");
@@ -208,13 +209,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             var extraFiles = new string[]
             {
-                Path.Combine(basePath, "dinput8.dll"),
-                Path.Combine(basePath, "ModManager.Core.dll"),
-                Path.Combine(basePath, "ModManager.NativeInterop.dll"),
-                Path.Combine(basePath, "NLog.dll"),
-                Path.Combine(basePath, "ScriptHookRDR2.dll"),
-                Path.Combine(basePath, "vfs.asi"),
-                Path.Combine(basePath, "lml.ini")
+                Path.Combine(basePath2, "dinput8.dll"),
+                Path.Combine(basePath2, "ModManager.Core.dll"),
+                Path.Combine(basePath2, "ModManager.NativeInterop.dll"),
+                Path.Combine(basePath2, "NLog.dll"),
+                Path.Combine(basePath2, "ScriptHookRDR2.dll"),
+                Path.Combine(basePath2, "vfs.asi"),
+                Path.Combine(basePath2, "lml.ini")
             };
 
             var folderRTEA = Path.Combine(basePath, "RTEA");
