@@ -36,12 +36,6 @@ namespace EmadAdel.RedemptionTeam.Installer
         public static MainWindow MainAppWindow { get; private set; }
         public int currentPage = 0;
 
-        private string[] quotes =
-        {
-            "~x~(داتش)~x~, ذهب الى ~y~\"تاهيتي\"~y~",
-            "(داتش), ذهب الى \"تاهيتي\""
-        };
-
         public MainWindow()
         {
             InitializeComponent();
@@ -51,7 +45,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
-            _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
+           // _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
 
             InitPages();
             ShowPage(currentPage);
@@ -160,7 +154,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnShow = () =>
                     {
-                        SetColoredText(quotes[0]);
+                        //SetColoredText(quotes[0]);
                     },
 
                     OnBack = () =>
@@ -285,13 +279,8 @@ namespace EmadAdel.RedemptionTeam.Installer
                     break;
             }
         }
-        private void _BGSubtitles_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            int idx = _options._subtitlesColor.SelectedIndex;
-            if (idx < 0 || idx >= quotes.Length) return;
-            SetColoredText(quotes[idx]);
-        }
-        private void SetColoredText(string input)
+
+        public void SetColoredText(string input)
         {
             _options._fontPreview.Inlines.Clear();
             string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";

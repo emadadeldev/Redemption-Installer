@@ -3,8 +3,13 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
 using System.Xml;
+using EmadAdel.RedemptionTeam.Installer.Controls;
 
 namespace EmadAdel.RedemptionTeam.Installer.Helpers
 {
@@ -14,6 +19,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public const string LmlUpdate = "https://rtea.emadadel4-a0a.workers.dev/?lml-update";
         public const string _InstallerVersion = "https://rtea.emadadel4-a0a.workers.dev/?installer-version";
         public const string _DownloadLink = "https://emadadeldev.github.io/rtea/";
+        private static readonly string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
 
         public static void UpdaterNotify(string message)
         {
@@ -92,7 +98,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static void SaveUserSettingsToXml(string xmlPath, int fontIndex, int subColorIndex)
+        public static void SaveUserSettingsToXml(string xmlPath, int fontIndex, int subColorIndex, int contentIndex)
         {
             if (!File.Exists(xmlPath))
                 return;
@@ -105,6 +111,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 XmlNode metadataNode = xmlDoc.SelectSingleNode("/EasyInstall/Metadata");
                 if (metadataNode != null)
                 {
+                    //خط الحوارات
                     XmlNode fontNode = metadataNode.SelectSingleNode("Font");
                     if (fontNode != null)
                         fontNode.InnerText = fontIndex.ToString();
@@ -115,6 +122,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                         metadataNode.AppendChild(newFont);
                     }
 
+                    //لون الحوارات
                     XmlNode subColorNode = metadataNode.SelectSingleNode("SubColor");
                     if (subColorNode != null)
                         subColorNode.InnerText = subColorIndex.ToString();
@@ -124,7 +132,18 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                         newSubColor.InnerText = subColorIndex.ToString();
                         metadataNode.AppendChild(newSubColor);
                     }
-                    
+
+                    //محتوى التعريب
+                    XmlNode contentNode = metadataNode.SelectSingleNode("Content");
+                    if (contentNode != null)
+                        contentNode.InnerText = contentIndex.ToString();
+                    else
+                    {
+                        XmlElement newContent = xmlDoc.CreateElement("Content");
+                        newContent.InnerText = contentIndex.ToString();
+                        metadataNode.AppendChild(newContent);
+                    }
+
                     xmlDoc.Save(xmlPath);
                 }
             }
@@ -133,7 +152,78 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 Console.WriteLine("فشل حفظ الاختيارات في install.xml: " + ex.Message);
             }
         }
-     
+
+        public static void LoadUserSettingsFromXml(options opt)
+        {
+            try
+            {
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                string xmlPath = Path.Combine(baseDir, "lml/RTEA/Subtitles/install.xml");
+
+                if (!File.Exists(xmlPath))
+                    return;
+
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(xmlPath);
+
+                XmlNode metadataNode = xmlDoc.SelectSingleNode("/EasyInstall/Metadata");
+                if (metadataNode == null)
+                    return;
+
+                if (metadataNode["Font"] != null)
+                    opt._subtitlesfont.SelectedIndex = int.Parse(metadataNode["Font"].InnerText);
+
+                if (metadataNode["SubColor"] != null)
+                    opt._subtitlesColor.SelectedIndex = int.Parse(metadataNode["SubColor"].InnerText);
+
+                if (metadataNode["Content"] != null)
+                    opt._gameContent.SelectedIndex = int.Parse(metadataNode["Content"].InnerText);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("فشل تحميل الإعدادات: " + ex.Message);
+            }
+        }
+
+        public static void SetColoredText(TextBlock target , int _options)
+        {
+            if (target == null)
+                return;
+
+            target.Inlines.Clear();
+
+            // النصوص الثابتة
+            string[] quotes =
+            {
+                "~x~(داتش)~x~, ذهب الى ~y~\"تاهيتي\"~y~",
+                "(داتش), ذهب الى \"تاهيتي\""
+            };
+
+            int index = _options;
+            if (index < 0 || index >= quotes.Length)
+                index = 0;
+
+            string input = quotes[index];
+
+            string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
+            var parts = Regex.Split(input, pattern);
+
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (i % 2 == 0)
+                {
+                    target.Inlines.Add(new Run(parts[i]));
+                }
+                else
+                {
+                    string text = parts[i].Substring(3, parts[i].Length - 6);
+                    Brush color = parts[i].StartsWith("~x~") ? Brushes.DeepSkyBlue : Brushes.Gold;
+                    target.Inlines.Add(new Run(text) { Foreground = color });
+                }
+            }
+        }
+
+
         public static void CheckGamePath()
         {
             string exePath = Path.Combine(GameFolder, "RDR2.exe");
