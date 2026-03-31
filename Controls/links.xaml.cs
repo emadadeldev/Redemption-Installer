@@ -1,11 +1,11 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Diagnostics;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
-    /// <summary>
-    /// Interaction logic for links.xaml
-    /// </summary>
     public partial class links : UserControl
     {
         public links()
@@ -13,15 +13,26 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             InitializeComponent();
         }
 
-        private void Border_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (sender is Border border && border.Tag is string url)
             {
-                Process.Start(new ProcessStartInfo
+                if (Uri.TryCreate(url, UriKind.Absolute, out Uri uri) &&
+                    (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
                 {
-                    FileName = url,
-                    UseShellExecute = true
-                });
+                    try
+                    {
+                        Process.Start(new ProcessStartInfo
+                        {
+                            FileName = uri.ToString(),
+                            UseShellExecute = true
+                        });
+                    }
+                    catch (Exception)
+                    {
+                        Debug.WriteLine("لا يمكن فتح الرابط.", "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
             }
         }
     }

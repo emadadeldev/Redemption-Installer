@@ -262,7 +262,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
     public static class TempFolderHelper
     {
-        private static readonly string tempFolder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RTEA");
+        private static readonly string tempFolder = System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "RTEA",
+            "temp"
+        );
 
         public static string Path => tempFolder;
 

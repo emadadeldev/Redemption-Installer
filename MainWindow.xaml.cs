@@ -91,13 +91,14 @@ namespace EmadAdel.RedemptionTeam.Installer
                 new PageInfo
                 {
                     Control = _download,
-                    NextEnabled = true,
+                    NextEnabled = false,
                     BackEnabled = false,
                     DeleteVisible = false,
                     BackContent = "رجوع",
                     OnShow = async () =>
                     {
                         await _download.CheckNewVer();
+                        _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
                     },
                     OnNext = () =>
                     {
@@ -106,7 +107,6 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                         if (_download.DownloadFailed)
                         {
-                            _next.IsEnabled = true;
                             _next.Content = "تنزيل";
                             _download.StartDownload();
                             return false;

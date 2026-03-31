@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Net.Http;
-using System.Reflection;
 using System.Threading.Tasks;
-using System.Diagnostics;
 using System.Windows;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
@@ -14,15 +12,11 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             try
             {
-                Assembly current = Assembly.GetEntryAssembly();
-                if (current == null) return false;
-
-                var fvi = FileVersionInfo.GetVersionInfo(current.Location);
-                string currentVersion = fvi.FileVersion;
-
+                string currentVersion = Helpers.OptionsHelper.GetProgramVersion();
                 using (HttpClient client = new HttpClient())
                 {
-                    client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd($"RTEA/{currentVersion}");
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd($"({Environment.OSVersion.Platform})");
 
                     HttpResponseMessage response = await client.GetAsync(Urls._InstallerVersion);
                     if (!response.IsSuccessStatusCode) return false;
@@ -32,7 +26,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                     if (!currentVersion.Equals(latestVersion, StringComparison.OrdinalIgnoreCase))
                     {
-                        return true; 
+                        return true;
                     }
                 }
             }
@@ -46,7 +40,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 );
             }
 
-            return false; 
+            return false;
         }
     }
 }
