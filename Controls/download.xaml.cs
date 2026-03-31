@@ -5,7 +5,6 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Xml;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
@@ -57,8 +56,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             catch
             {
                 _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً.";
-                if (MainWindow.MainAppWindow != null)
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
                 downloadFailed = true;
                 return;
             }
@@ -83,20 +81,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             if (currentVersion == remoteVersion)
             {
                 _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب: v{currentVersion}";
-
-                if (MainWindow.MainAppWindow != null)
-                {
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
-                }
+                MainWindow.MainAppWindow._next.IsEnabled = true;
             }
             else
             {
                 _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}.";
-                if (MainWindow.MainAppWindow != null)
-                {
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
-                }
+                 MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
             }
         }
 
@@ -133,7 +124,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 try
                 {
-                    await Task.Run(() => ExtractZipWithOverride(zipFilePath));
+                    await Task.Run(() => ExtractZip(zipFilePath));
                 }
                 catch
                 {
@@ -148,35 +139,26 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 _loadingText.Text = "تم التثبيت بنجاح.";
                 MainWindow.MainAppWindow._next.Content = "التالي";
-
+                MainWindow.MainAppWindow.GoToPage(4);
 
                 downloadCompleted = true;
                 downloadFailed = false;
-
-                if (MainWindow.MainAppWindow != null)
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow._next.IsEnabled = true;
             }
             catch
             {
                 downloadFailed = true;
                 downloadCompleted = false;
-
-                if (MainWindow.MainAppWindow != null)
-                {
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
-                }
-
+                MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
                 _loadingText.Text = "فشل التحميل.";
             }
             finally
             {
                 isDownloading = false;
                 OnDownloadCompleted?.Invoke();
-                MainWindow.MainAppWindow.GoToPage(4);
             }
         }
-
         private async Task DownloadFileAsync(string url, string destination)
         {
             using (HttpClient client = new HttpClient())
@@ -224,66 +206,60 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
             }
         }
-
-        private void ExtractZipWithOverride(string zipPath)
+        private async Task ExtractZip(string zipPath)
         {
-            string tempFolder = Path.Combine(Path.GetTempPath(), "RTEA");
+            string tempFolder = TempFolderHelper.Path;
             string destDir = AppDomain.CurrentDomain.BaseDirectory;
 
             TempFolderHelper.CreateClean();
 
-            using (ZipArchive archive = ZipFile.OpenRead(zipPath))
+            try
             {
-                foreach (ZipArchiveEntry entry in archive.Entries)
+                await Task.Run(() =>
                 {
-                    string fullPath = Path.Combine(tempFolder, entry.FullName);
+                    ZipFile.ExtractToDirectory(zipPath, tempFolder);
+                });
 
-                    if (string.IsNullOrEmpty(entry.Name))
-                    {
-                        Directory.CreateDirectory(fullPath);
-                        continue;
-                    }
-
-                    Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
-
-                    if (File.Exists(fullPath))
-                        File.SetAttributes(fullPath, FileAttributes.Normal);
-
-                    entry.ExtractToFile(fullPath, true);
-                }
-
-                foreach (string file in Directory.GetFiles(tempFolder))
+                foreach (string file in Directory.GetFiles(tempFolder, "*", SearchOption.AllDirectories))
                 {
-                    string destFile = Path.Combine(destDir, Path.GetFileName(file));
-                    File.Copy(file, destFile, true);
-                }
+                    string relativePath = file.Substring(tempFolder.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                    string fullDestPath = Path.GetFullPath(Path.Combine(destDir, relativePath));
 
-                string lmlFolder = Path.Combine(tempFolder, "lml");
+                    if (!fullDestPath.StartsWith(destDir, StringComparison.OrdinalIgnoreCase))
+                        throw new Exception($"Invalid file path detected: {relativePath}");
 
-                if (Directory.Exists(lmlFolder))
-                {
-                    string destLml = Path.Combine(destDir, "lml");
-                    OptionsHelper.CopyFolder(lmlFolder, destLml);
+                    string dir = Path.GetDirectoryName(fullDestPath);
+                    if (!Directory.Exists(dir))
+                        Directory.CreateDirectory(dir);
+
+                    if (File.Exists(fullDestPath))
+                        File.SetAttributes(fullDestPath, FileAttributes.Normal);
+
+                    File.Copy(file, fullDestPath, true);
                 }
             }
-
-            //if (SubBG)
-              //  OptionsHelper.RenameSubtitle(0);
-            //else
-              //  OptionsHelper.RenameSubtitle(1);
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error extracting zip: {ex.Message}");
+                throw;
+            }
+            finally
+            {
+                try
+                {
+                    TempFolderHelper.Delete();
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"Failed to delete temp folder: {ex.Message}");
+                }
+            }
         }
-
-        public void StopDownload()
-        {
-            isDownloading = false;
-        }
-
         public void GoToValue(double value)
         {
             if (value >= 0 && value <= 100)
                 prog.Value = value;
         }
-
         public bool Retry()
         {
             if (isDownloading) return false;
@@ -295,11 +271,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
 
             return true;
-        }
-
-        private void prog_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            // StartDownload();
         }
     }
 }

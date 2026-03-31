@@ -91,28 +91,18 @@ namespace EmadAdel.RedemptionTeam.Installer
                 new PageInfo
                 {
                     Control = _download,
-                    NextEnabled = false,
+                    NextEnabled = true,
                     BackEnabled = false,
                     DeleteVisible = false,
                     BackContent = "رجوع",
                     OnShow = async () =>
                     {
                         await _download.CheckNewVer();
-
-                        if (_download.DownloadCompleted)
-                        {
-                            _next.Content = "التالي";
-                        }
-
-                        _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
-                        //_next.Content = _download.DownloadCompleted ? "التالي" : "إصلاح الملفات";
                     },
                     OnNext = () =>
                     {
                         if (_download.DownloadCompleted)
-                        {
                             return true;
-                        }
 
                         if (_download.DownloadFailed)
                         {
