@@ -41,23 +41,43 @@
                 string remoteVersion = null;
                 string currentVersion = null;
 
-                try
+            try
+            {
+                using (HttpClient client = new HttpClient())
                 {
-                    using (HttpClient client = new HttpClient())
-                    {
-                        client.DefaultRequestHeaders.Add("User-Agent", "rtea.Installer.exe");
-                        remoteVersion = (await client.GetStringAsync(Urls.RTEAVersion)).Trim();
-                    }
-                }
-                catch
-                {
-                    _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nاو تأكد أتصالك بالانترنت";
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
-                    downloadFailed = true;
-                    return;
-                }
+                    client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
 
-                if (File.Exists(localXmlPath))
+                    HttpResponseMessage response = await client.GetAsync(Urls.RTEAVersion);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        _loadingText.Text = "فشل الاتصال.";
+                        MainWindow.MainAppWindow._next.Content = "تنزيل";
+                        downloadFailed = true;
+                        return;
+                    }
+
+                    remoteVersion = (await response.Content.ReadAsStringAsync()).Trim();
+                }
+            }
+            catch (HttpRequestException httpEx)
+            {
+                _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
+                downloadFailed = true;
+                Console.WriteLine("HTTP Error: " + httpEx.Message);
+                return;
+            }
+            catch (Exception ex)
+            {
+                _loadingText.Text = "حدث خطأ غير متوقع";
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
+                downloadFailed = true;
+                Console.WriteLine("General Error: " + ex.Message);
+                return;
+            }
+
+            if (File.Exists(localXmlPath))
                 {
                     try
                     {
@@ -86,7 +106,7 @@
                     MainWindow.MainAppWindow._next.Content = "تنزيل";
                 }
             }
-        public async void StartDownload()
+            public async void StartDownload()
         {
             if (!NetworkHelper.IsInternetAvailable())
             {
@@ -141,13 +161,13 @@
                 OnDownloadCompleted?.Invoke(success);
             }
         }
-        private async Task<bool> DownloadFileAsync(string url, string destination)
+            private async Task<bool> DownloadFileAsync(string url, string destination)
             {
                 try
                 {
                     using (HttpClient client = new HttpClient())
                     {
-                        client.DefaultRequestHeaders.UserAgent.ParseAdd("rtea.Installer.exe");
+                        client.DefaultRequestHeaders.UserAgent.ParseAdd("RTEA");
 
                         using (HttpResponseMessage response = await client.GetAsync(
                             url,
