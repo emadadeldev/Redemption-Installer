@@ -25,6 +25,7 @@
             TextAlignment="Center"
             VerticalAlignment="Top"
             FontSize="25"
+            Text="..."
             TextWrapping="Wrap"
             Style="{StaticResource desc}"
             Foreground="White"/>
