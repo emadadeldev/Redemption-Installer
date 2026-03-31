@@ -57,7 +57,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             CheckHleper.CheckLML();
 
             // Play music
-            PlayMusic.Play("music.aac", loop: true, volume: 1);
+            PlayMusic.Play("music.aac", loop: true, volume: 0.8);
         }
 
         public void InitPages()
