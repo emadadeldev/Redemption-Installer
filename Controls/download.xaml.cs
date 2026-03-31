@@ -23,99 +23,97 @@
             public Action OnDownloading { get; set; }
             public Action<bool> OnDownloadCompleted { get; set; }
 
-            public download()
-            {
-                InitializeComponent();
-                InitializeProgressBar();
-            }
-
-            private void InitializeProgressBar()
-            {
-                prog.Minimum = 0;
-                prog.Maximum = 100;
-                prog.Value = 0;
-            }
-            public async Task CheckNewVer()
-            {
-                string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RTEA/Subtitles/install.xml");
-                string remoteVersion = null;
-                string currentVersion = null;
-
-            try
-            {
-                using (HttpClient client = new HttpClient())
-                {
-                    client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
-
-                    HttpResponseMessage response = await client.GetAsync(Urls.RTEAVersion);
-
-                    if (!response.IsSuccessStatusCode)
-                    {
-                        _loadingText.Text = "فشل الاتصال.";
-                        MainWindow.MainAppWindow._next.Content = "تنزيل";
-                        downloadFailed = true;
-                        return;
-                    }
-
-                    remoteVersion = (await response.Content.ReadAsStringAsync()).Trim();
-                }
-            }
-            catch (HttpRequestException httpEx)
-            {
-                _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
-                MainWindow.MainAppWindow._next.Content = "تنزيل";
-                downloadFailed = true;
-                Console.WriteLine("HTTP Error: " + httpEx.Message);
-                return;
-            }
-            catch (Exception ex)
-            {
-                _loadingText.Text = "حدث خطأ غير متوقع";
-                MainWindow.MainAppWindow._next.Content = "تنزيل";
-                downloadFailed = true;
-                Console.WriteLine("General Error: " + ex.Message);
-                return;
-            }
-
-            if (File.Exists(localXmlPath))
-                {
-                    try
-                    {
-                        XmlDocument xmlDoc = new XmlDocument();
-                        xmlDoc.Load(localXmlPath);
-
-                        XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
-                        if (versionNode != null)
-                            currentVersion = versionNode.InnerText.Trim();
-                    }
-                    catch
-                    {
-                        currentVersion = null;
-                    }
-                }
-
-                if (currentVersion == remoteVersion)
-                {
-                    _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب: v{currentVersion}";
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
-                }
-                else
-                {
-                    _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}.";
-                     MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
-                }
-            }
-            public async void StartDownload()
+        public download()
         {
-            if (!NetworkHelper.IsInternetAvailable())
+            InitializeComponent();
+            InitializeProgressBar();
+        }
+
+        private void InitializeProgressBar()
+        {
+            prog.Minimum = 0;
+            prog.Maximum = 100;
+            prog.Value = 0;
+        }
+        public async Task CheckNewVer()
+        {
+            string localXmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/RTEA/Subtitles/install.xml");
+            string remoteVersion = null;
+            string currentVersion = null;
+
+        try
+        {
+            using (HttpClient client = new HttpClient())
             {
-                _loadingText.Text = "لأ يوجد اتصال بالسيرفر حالياً\nاو تأكد أتصالك بالانترنت";
-                downloadFailed = true;
-                return;
+                client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
+
+                HttpResponseMessage response = await client.GetAsync(Urls.RTEAVersion);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    _loadingText.Text = "فشل الاتصال.";
+                    MainWindow.MainAppWindow._next.Content = "تنزيل";
+                    MainWindow.MainAppWindow._next.IsEnabled = false;
+                    downloadFailed = true;
+                    return;
+                }
+
+                remoteVersion = (await response.Content.ReadAsStringAsync()).Trim();
+            }
+        }
+        catch (HttpRequestException httpEx)
+        {
+            _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
+            MainWindow.MainAppWindow._next.Content = "تنزيل";
+            MainWindow.MainAppWindow._next.IsEnabled = false;
+
+            downloadFailed = true;
+            Console.WriteLine("HTTP Error: " + httpEx.Message);
+            return;
+        }
+        catch (Exception ex)
+        {
+            _loadingText.Text = "حدث خطأ غير متوقع";
+            MainWindow.MainAppWindow._next.Content = "تنزيل";
+            downloadFailed = true;
+            Console.WriteLine("General Error: " + ex.Message);
+            return;
+        }
+
+        if (File.Exists(localXmlPath))
+            {
+                try
+                {
+                    XmlDocument xmlDoc = new XmlDocument();
+                    xmlDoc.Load(localXmlPath);
+
+                    XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
+                    if (versionNode != null)
+                        currentVersion = versionNode.InnerText.Trim();
+                }
+                catch
+                {
+                    currentVersion = null;
+                }
             }
 
+            if (currentVersion == remoteVersion)
+            {
+                _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب: v{currentVersion}";
+                MainWindow.MainAppWindow._next.IsEnabled = true;
+            }
+            else
+            {
+                _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}.";
+                MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
+            }
+        }
+        public async void StartDownload()
+        {
             if (isDownloading) return;
+
+            bool success = false;
 
             zipFilePath = Path.Combine(Path.GetTempPath(), "RTEAlmlUpdate.zip");
             isDownloading = true;
@@ -126,29 +124,31 @@
             MainWindow.MainAppWindow._back.IsEnabled = false;
             MainWindow.MainAppWindow._delete.IsEnabled = false;
 
-            bool success = false;
 
             try
             {
                 bool downloadResult = await DownloadFileAsync(Urls.LmlUpdate, zipFilePath);
                 if (!downloadResult)
                 {
-                    _loadingText.Text = "فشل التحميل.";
+                    _loadingText.Text = "حدث خطأ أثناء التحميل.";
                     MainWindow.MainAppWindow._next.IsEnabled = true;
                     MainWindow.MainAppWindow._next.Content = "تنزيل";
                     return;
                 }
 
                 _loadingText.Text = "جاري التثبيت...";
+
                 await Task.Run(() => ExtractZip(zipFilePath));
+
+                success = true;
+
+                MainWindow.MainAppWindow._next.Content = "التالي";
+                MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow.GoToPage(4);
 
                 if (File.Exists(zipFilePath))
                     File.Delete(zipFilePath);
 
-                success = true;
-                MainWindow.MainAppWindow._next.IsEnabled = true;
-                MainWindow.MainAppWindow._next.Content = "التالي";
-                MainWindow.MainAppWindow.GoToPage(4);
             }
             catch (Exception ex)
             {
@@ -161,62 +161,57 @@
                 OnDownloadCompleted?.Invoke(success);
             }
         }
-            private async Task<bool> DownloadFileAsync(string url, string destination)
+        private async Task<bool> DownloadFileAsync(string url, string destination)
+        {
+            try
             {
-                try
+                using (HttpClient client = new HttpClient())
                 {
-                    using (HttpClient client = new HttpClient())
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd("RTEA");
+
+                    using (HttpResponseMessage response = await client.GetAsync(
+                        url,
+                        HttpCompletionOption.ResponseHeadersRead))
                     {
-                        client.DefaultRequestHeaders.UserAgent.ParseAdd("RTEA");
+                        // بدل EnsureSuccessStatusCode() هنعمل check
+                        if (!response.IsSuccessStatusCode)
+                            return false;
 
-                        using (HttpResponseMessage response = await client.GetAsync(
-                            url,
-                            HttpCompletionOption.ResponseHeadersRead))
+                        long totalBytes = response.Content.Headers.ContentLength ?? -1;
+                        long totalRead = 0;
+                        byte[] buffer = new byte[81920];
+
+                        using (Stream contentStream = await response.Content.ReadAsStreamAsync())
+                        using (FileStream fileStream = new FileStream(destination, FileMode.Create, FileAccess.Write, FileShare.None))
                         {
-                            response.EnsureSuccessStatusCode();
-
-                            long totalBytes = response.Content.Headers.ContentLength ?? -1;
-                            long totalRead = 0;
-                            byte[] buffer = new byte[81920];
-
-                            using (Stream contentStream = await response.Content.ReadAsStreamAsync())
-                            using (FileStream fileStream = new FileStream(
-                                destination,
-                                FileMode.Create,
-                                FileAccess.Write,
-                                FileShare.None))
+                            int bytesRead;
+                            while ((bytesRead = await contentStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
                             {
-                                int bytesRead;
-                                while ((bytesRead = await contentStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
+                                await fileStream.WriteAsync(buffer, 0, bytesRead);
+                                totalRead += bytesRead;
+
+                                if (totalBytes > 0)
                                 {
-                                    await fileStream.WriteAsync(buffer, 0, bytesRead);
-                                    totalRead += bytesRead;
+                                    double progress = ((double)totalRead / totalBytes) * 100;
+                                    int display = (int)Math.Round(progress);
 
-                                    if (totalBytes > 0)
-                                    {
-                                        double progress = ((double)totalRead / totalBytes) * 100;
-                                        int display = (int)Math.Round(progress);
-
-                                        Dispatcher.Invoke(() =>
-                                        {
-                                            prog.Value = display;
-                                        });
-                                    }
+                                    Dispatcher.Invoke(() => { prog.Value = display; });
                                 }
                             }
-
-                            return true; 
                         }
+
+                        return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"Download failed: {ex.Message}");
-                    _loadingText.Text = "فشل التحميل.";
-                    return false; 
-                }
             }
-            private async Task ExtractZip(string zipPath)
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Download failed: {ex.Message}");
+                isDownloading = false;
+                return false;
+            }
+        }
+        private async Task ExtractZip(string zipPath)
             {
                 string tempFolder = TempFolderHelper.Path;
                 string destDir = AppDomain.CurrentDomain.BaseDirectory;
