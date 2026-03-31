@@ -19,7 +19,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public const string LmlUpdate = "https://rtea.emadadel4-a0a.workers.dev/?lml-update";
         public const string _InstallerVersion = "https://rtea.emadadel4-a0a.workers.dev/?installer-version";
         public const string _DownloadLink = "https://emadadeldev.github.io/rtea/";
-        private static readonly string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
 
         public static void UpdaterNotify(string message)
         {
@@ -69,6 +68,28 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 CopyFolder(folder, destSubFolder);
             }
         }
+
+
+        public static void CopyFile(string selectedFilePath, string destDir)
+        {
+            if (!File.Exists(selectedFilePath))
+            {
+                Console.WriteLine("الملف المحدد غير موجود: " + selectedFilePath);
+                return;
+            }
+
+            if (!Directory.Exists(destDir))
+                Directory.CreateDirectory(destDir);
+
+            string destFile = Path.Combine(destDir, "install.xml");
+
+            if (File.Exists(destFile))
+                File.Delete(destFile);
+
+            File.Copy(selectedFilePath, destFile);
+            Console.WriteLine($"تم نسخ الملف إلى: {destFile}");
+        }
+
 
         public static void RenameColors(int subBoxIndex)
         {

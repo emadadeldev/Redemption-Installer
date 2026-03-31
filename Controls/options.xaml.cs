@@ -21,33 +21,31 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         public bool ApplyOptions_Click()
         {
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string destDir = Path.Combine(baseDir, "lml/RTEA/Subtitles/");
+            Directory.CreateDirectory(destDir);
+
 
             var fontMap = new Dictionary<int, string>
             {
-                { 0, Path.Combine(baseDir, "lml/RTEA/Subtitles/fonts/opensans") },
-                { 1, Path.Combine(baseDir, "lml/RTEA/Subtitles/fonts/arial") }
+                { 0, Path.Combine(baseDir, "lml/RTEA/Subtitles/options/fonts/opensans") },
+                { 1, Path.Combine(baseDir, "lml/RTEA/Subtitles/options/fonts/arial") }
             };
 
+            //محتوى التعريب
             var GameContentMap = new Dictionary<int, string>
             {
-                { 0, Path.Combine(baseDir, "lml/RTEA/Subtitles/full_") },
-                { 1, Path.Combine(baseDir, "lml/RTEA/Subtitles/custom_") }
+                { 0, Path.Combine(baseDir, "lml/RTEA/Subtitles/options/_full") },
+                { 1, Path.Combine(baseDir, "lml/RTEA/Subtitles/options/_custom") }
             };
-
-            string destDir = Path.Combine(baseDir, "lml/RTEA/Subtitles/");
-            Directory.CreateDirectory(destDir);
 
             if (fontMap.ContainsKey(_subtitlesfont.SelectedIndex))
             {
                 OptionsHelper.CopyFolder(fontMap[_subtitlesfont.SelectedIndex], destDir);
             }
 
-            if (fontMap.ContainsKey(_gameContent.SelectedIndex))
-            {
-                OptionsHelper.CopyFolder(GameContentMap[_gameContent.SelectedIndex], destDir);
-            }
-
+            OptionsHelper.CopyFile(GameContentMap[_gameContent.SelectedIndex], destDir);
             OptionsHelper.RenameColors(_subtitlesColor.SelectedIndex);
+
             string localXmlPath = Path.Combine(destDir, "install.xml");
             OptionsHelper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex, _gameContent.SelectedIndex);
             return true;
