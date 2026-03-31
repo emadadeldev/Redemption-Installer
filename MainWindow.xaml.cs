@@ -136,6 +136,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     OnBack = () =>
                     {
                         MainWindow.MainAppWindow.GoToPage(4);
+                        _next.Content = "تطبيق";
                         return false;
                     }
                 },

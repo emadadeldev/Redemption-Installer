@@ -87,7 +87,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 if (MainWindow.MainAppWindow != null)
                 {
                     MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";
                 }
             }
             else
