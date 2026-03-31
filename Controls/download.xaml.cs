@@ -1,5 +1,6 @@
 ﻿    using System;
-    using System.IO;
+using System.Diagnostics;
+using System.IO;
     using System.IO.Compression;
     using System.Net.Http;
     using System.Threading.Tasks;
@@ -65,18 +66,18 @@
         {
             _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
             MainWindow.MainAppWindow._next.Content = "تنزيل";
-            MainWindow.MainAppWindow._next.IsEnabled = false;
-
+            MainWindow.MainAppWindow._next.IsEnabled = true;
             downloadFailed = true;
-            Console.WriteLine("HTTP Error: " + httpEx.Message);
+            Debug.WriteLine("HTTP Error: " + httpEx.Message);
             return;
         }
         catch (Exception ex)
         {
             _loadingText.Text = "حدث خطأ غير متوقع";
             MainWindow.MainAppWindow._next.Content = "تنزيل";
+            MainWindow.MainAppWindow._next.IsEnabled = true;
             downloadFailed = true;
-            Console.WriteLine("General Error: " + ex.Message);
+            Debug.WriteLine("General Error: " + ex.Message);
             return;
         }
 
@@ -115,7 +116,7 @@
 
             bool success = false;
 
-            zipFilePath = Path.Combine(Path.GetTempPath(), "RTEAlmlUpdate.zip");
+            zipFilePath = Path.Combine(Path.GetTempPath(), "update.zip");
             isDownloading = true;
             _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
             prog.Value = 0;
@@ -123,7 +124,6 @@
             OnDownloading?.Invoke();
             MainWindow.MainAppWindow._back.IsEnabled = false;
             MainWindow.MainAppWindow._delete.IsEnabled = false;
-
 
             try
             {
