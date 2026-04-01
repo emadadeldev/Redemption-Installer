@@ -261,10 +261,10 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             switch (_options._subtitlesfont.SelectedIndex)
             {
-                case 0:
+                case 1:
                     _options._fontPreview.FontFamily = new FontFamily("arial");
                     break;
-                case 1:
+                case 0:
                     var uri = new Uri("pack://application:,,,/assets/frutiger LT Arabic 67 Bold Cn bold.ttf", UriKind.Absolute);
                     _options._fontPreview.FontFamily = new FontFamily(uri, "./#frutiger LT Arabic 67 Bold Cn bold");
                     break;
