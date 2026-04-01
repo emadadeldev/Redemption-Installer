@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -116,6 +117,50 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             catch (Exception ex)
             {
                 Console.WriteLine("Error renaming file: " + ex.Message);
+            }
+        }
+
+        public static void RenameYldb(int subIndex)
+        {
+            string folderPath = "lml/RTEA/subtitles/texts/";
+
+            string fileGlobal = Path.Combine(folderPath, "global.yldb");
+            string fileSubs = Path.Combine(folderPath, "subs.yldb");
+            string fileNo = Path.Combine(folderPath, "_no.yldb");
+
+            try
+            {
+                if (subIndex == 1)
+                {
+                    // تفعيل subs
+                    if (File.Exists(fileGlobal))
+                    {
+                        if (File.Exists(fileNo))
+                            File.Delete(fileNo);
+
+                        File.Move(fileGlobal, fileNo); // global -> _no
+                    }
+
+                    if (File.Exists(fileSubs))
+                    {
+                        File.Move(fileSubs, fileGlobal); // subs -> global
+                    }
+                }
+                else
+                {
+                    // استرجاع النسخة القديمة
+                    if (File.Exists(fileNo))
+                    {
+                        if (File.Exists(fileGlobal))
+                            File.Delete(fileGlobal);
+
+                        File.Move(fileNo, fileGlobal); // _no -> global
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("Error toggling yldb: " + ex.Message);
             }
         }
 

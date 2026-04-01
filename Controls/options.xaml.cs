@@ -45,6 +45,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             OptionsHelper.CopyFile(GameContentMap[_gameContent.SelectedIndex], destDir);
             OptionsHelper.RenameColors(_subtitlesColor.SelectedIndex);
+            OptionsHelper.RenameYldb(_gameContent.SelectedIndex);
 
             string localXmlPath = Path.Combine(destDir, "install.xml");
             OptionsHelper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex, _gameContent.SelectedIndex);
