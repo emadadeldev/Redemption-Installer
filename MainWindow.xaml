@@ -25,7 +25,7 @@
     <Grid>
 
         <Border BorderThickness="1.5"
-                CornerRadius="0"
+                CornerRadius="8"
                 BorderBrush="Red">
             <Border.Background>
                 <ImageBrush ImageSource="Assets/wall.png" Stretch="Fill"/>
@@ -43,19 +43,19 @@
                 </Grid.RowDefinitions>
 
                 <Grid Grid.Column="1" Margin="20 50 20 0" Grid.Row="0">
-                    <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Visible"/>
+                    <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:names x:Name="_names" Visibility="Collapsed"/>
                     <local:legal x:Name="_legal" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:download x:Name="_download" Visibility="Collapsed"/>
-                    <local:options x:Name="_options" Visibility="Collapsed"/>
+                    <local:options x:Name="_options" Visibility="Visible"/>
                     <local:thankyou x:Name="_thankyou" Margin="20 0 20 0" Visibility="Collapsed"/>
                 </Grid>
 
-                <StackPanel Margin="0 0 30 20"
+                <StackPanel Margin="0 0 30 15"
                             Orientation="Horizontal"
                             Grid.Row="1"
                             Grid.Column="1"
-                            VerticalAlignment="Center"
+                            VerticalAlignment="Bottom"
                             HorizontalAlignment="Right">
 
                     <Button Content="حذف التعريب" Visibility="Collapsed" x:Name="_delete" Click="_delete_Click" Height="50" Width="120"/>
@@ -81,9 +81,9 @@
                    MouseLeftButtonDown="CloseBtn"
                    Cursor="Hand"
                    Foreground="Red"
-                   FontSize="30"
+                   FontSize="25"
                    Panel.ZIndex="10"
-                   Padding="25,0,25,0"
+                   Padding="20,0,20,0"
                    HorizontalAlignment="Right"
                    VerticalAlignment="Top"/>
 

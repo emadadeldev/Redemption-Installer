@@ -1,28 +1,28 @@
-﻿    using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
-    using System.IO.Compression;
-    using System.Net.Http;
-    using System.Threading.Tasks;
-    using System.Windows;
-    using System.Windows.Controls;
-    using System.Xml;
-    using EmadAdel.RedemptionTeam.Installer.Helpers;
+using System.IO.Compression;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Xml;
+using EmadAdel.RedemptionTeam.Installer.Helpers;
 
-    namespace EmadAdel.RedemptionTeam.Installer.Controls
+namespace EmadAdel.RedemptionTeam.Installer.Controls
+{
+    public partial class download : UserControl
     {
-        public partial class download : UserControl
-        {
-            private string zipFilePath;
-            private bool isDownloading = false;
-            private bool downloadCompleted = false;
-            private bool downloadFailed = false;
+        private string zipFilePath;
+        private bool isDownloading = false;
+        private bool downloadCompleted = false;
+        private bool downloadFailed = false;
 
-            public bool IsDownloading => isDownloading;
-            public bool DownloadCompleted => downloadCompleted;
-            public bool DownloadFailed => downloadFailed;
-            public Action OnDownloading { get; set; }
-            public Action<bool> OnDownloadCompleted { get; set; }
+        public bool IsDownloading => isDownloading;
+        public bool DownloadCompleted => downloadCompleted;
+        public bool DownloadFailed => downloadFailed;
+        public Action OnDownloading { get; set; }
+        public Action<bool> OnDownloadCompleted { get; set; }
 
         public download()
         {
@@ -42,46 +42,43 @@ using System.IO;
             string remoteVersion = null;
             string currentVersion = null;
 
-        try
-        {
-            using (HttpClient client = new HttpClient())
+            try
             {
-                client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
-
-                HttpResponseMessage response = await client.GetAsync(Urls.RTEAVersion);
-
-                if (!response.IsSuccessStatusCode)
+                using (HttpClient client = new HttpClient())
                 {
-                    _loadingText.Text = "فشل الاتصال.";
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
-                    MainWindow.MainAppWindow._next.IsEnabled = false;
-                    downloadFailed = true;
-                    return;
+                    client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
+
+                    HttpResponseMessage response = await client.GetAsync(Urls.RTEAVersion);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        _loadingText.Text = "فشل الاتصال.";
+                        downloadFailed = true;
+                        return;
+                    }
+
+                    remoteVersion = (await response.Content.ReadAsStringAsync()).Trim();
                 }
-
-                remoteVersion = (await response.Content.ReadAsStringAsync()).Trim();
             }
-        }
-        catch (HttpRequestException httpEx)
-        {
-            _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
-            MainWindow.MainAppWindow._next.Content = "تنزيل";
-            MainWindow.MainAppWindow._next.IsEnabled = true;
-            downloadFailed = true;
-            Debug.WriteLine("HTTP Error: " + httpEx.Message);
-            return;
-        }
-        catch (Exception ex)
-        {
-            _loadingText.Text = "حدث خطأ غير متوقع";
-            MainWindow.MainAppWindow._next.Content = "تنزيل";
-            MainWindow.MainAppWindow._next.IsEnabled = true;
-            downloadFailed = true;
-            Debug.WriteLine("General Error: " + ex.Message);
-            return;
-        }
+            catch (HttpRequestException httpEx)
+            {
+                _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
+                MainWindow.MainAppWindow._next.IsEnabled = false;
+                //MainWindow.MainAppWindow.pages[4].NextEnabled = false;
 
-        if (File.Exists(localXmlPath))
+                downloadFailed = true;
+                Debug.WriteLine("HTTP Error: " + httpEx.Message);
+                return;
+            }
+            catch (Exception ex)
+            {
+                _loadingText.Text = "حدث خطأ غير متوقع";
+                downloadFailed = true;
+                Debug.WriteLine("General Error: " + ex.Message);
+                return;
+            }
+
+            if (File.Exists(localXmlPath))
             {
                 try
                 {
@@ -212,53 +209,53 @@ using System.IO;
             }
         }
         private async Task ExtractZip(string zipPath)
+        {
+            string tempFolder = TempFolderHelper.Path;
+            string destDir = AppDomain.CurrentDomain.BaseDirectory;
+
+            TempFolderHelper.CreateClean();
+
+            try
             {
-                string tempFolder = TempFolderHelper.Path;
-                string destDir = AppDomain.CurrentDomain.BaseDirectory;
+                await Task.Run(() =>
+                {
+                    ZipFile.ExtractToDirectory(zipPath, tempFolder);
+                });
 
-                TempFolderHelper.CreateClean();
+                foreach (string file in Directory.GetFiles(tempFolder, "*", SearchOption.AllDirectories))
+                {
+                    string relativePath = file.Substring(tempFolder.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                    string fullDestPath = Path.GetFullPath(Path.Combine(destDir, relativePath));
 
+                    if (!fullDestPath.StartsWith(destDir, StringComparison.OrdinalIgnoreCase))
+                        throw new Exception($"Invalid file path detected: {relativePath}");
+
+                    string dir = Path.GetDirectoryName(fullDestPath);
+                    if (!Directory.Exists(dir))
+                        Directory.CreateDirectory(dir);
+
+                    if (File.Exists(fullDestPath))
+                        File.SetAttributes(fullDestPath, FileAttributes.Normal);
+
+                    File.Copy(file, fullDestPath, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error extracting zip: {ex.Message}");
+                throw;
+            }
+            finally
+            {
                 try
                 {
-                    await Task.Run(() =>
-                    {
-                        ZipFile.ExtractToDirectory(zipPath, tempFolder);
-                    });
-
-                    foreach (string file in Directory.GetFiles(tempFolder, "*", SearchOption.AllDirectories))
-                    {
-                        string relativePath = file.Substring(tempFolder.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-                        string fullDestPath = Path.GetFullPath(Path.Combine(destDir, relativePath));
-
-                        if (!fullDestPath.StartsWith(destDir, StringComparison.OrdinalIgnoreCase))
-                            throw new Exception($"Invalid file path detected: {relativePath}");
-
-                        string dir = Path.GetDirectoryName(fullDestPath);
-                        if (!Directory.Exists(dir))
-                            Directory.CreateDirectory(dir);
-
-                        if (File.Exists(fullDestPath))
-                            File.SetAttributes(fullDestPath, FileAttributes.Normal);
-
-                        File.Copy(file, fullDestPath, true);
-                    }
+                    TempFolderHelper.Delete();
                 }
                 catch (Exception ex)
                 {
-                    Console.Error.WriteLine($"Error extracting zip: {ex.Message}");
-                    throw;
-                }
-                finally
-                {
-                    try
-                    {
-                        TempFolderHelper.Delete();
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.Error.WriteLine($"Failed to delete temp folder: {ex.Message}");
-                    }
+                    Console.Error.WriteLine($"Failed to delete temp folder: {ex.Message}");
                 }
             }
         }
     }
+}

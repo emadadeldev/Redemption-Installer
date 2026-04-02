@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
@@ -31,9 +30,9 @@ namespace EmadAdel.RedemptionTeam.Installer
 
     public partial class MainWindow : Window
     {
+        public static MainWindow MainAppWindow { get; private set; }
         public List<PageInfo> pages;
         private Stack<int> pageHistory = new Stack<int>();
-        public static MainWindow MainAppWindow { get; private set; }
         public int currentPage = 0;
 
         public MainWindow()
@@ -45,7 +44,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
             _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
-           // _options._subtitlesColor.SelectionChanged += _BGSubtitles_SelectionChanged;
 
             InitPages();
             ShowPage(currentPage);
@@ -57,7 +55,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             CheckHleper.CheckLML();
 
             // Play music
-            PlayMusic.Play("music.aac", loop: true, volume: 0.8);
+            //PlayMusic.Play("music.aac", loop: true);
         }
 
         public void InitPages()
@@ -105,13 +103,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                         if (_download.DownloadCompleted)
                             return true;
 
-                        if (_download.DownloadFailed)
-                        {
-                            _next.Content = "تنزيل";
-                            _download.StartDownload();
-                            return false;
-                        }
-
                         if (!_download.IsDownloading)
                         {
                             _download.StartDownload();
@@ -125,7 +116,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                     OnBack = () =>
                     {
-                        MainWindow.MainAppWindow.GoToPage(4);
+                        GoToPage(4);
                         _next.Content = "تطبيق";
                         return false;
                     }
@@ -262,18 +253,17 @@ namespace EmadAdel.RedemptionTeam.Installer
             switch (_options._subtitlesfont.SelectedIndex)
             {
                 case 1:
-                    _options._fontPreview.FontFamily = new FontFamily("arial");
+                   // _options._fontPreview.FontFamily = new FontFamily("arial");
                     break;
                 case 0:
                     var uri = new Uri("pack://application:,,,/assets/frutiger LT Arabic 67 Bold Cn bold.ttf", UriKind.Absolute);
-                    _options._fontPreview.FontFamily = new FontFamily(uri, "./#frutiger LT Arabic 67 Bold Cn bold");
+                    //_options._fontPreview.FontFamily = new FontFamily(uri, "./#frutiger LT Arabic 67 Bold Cn bold");
                     break;
             }
         }
-
         public void SetColoredText(string input)
         {
-            _options._fontPreview.Inlines.Clear();
+            //_options._fontPreview.Inlines.Clear();
             string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
             var parts = Regex.Split(input, pattern);
 
@@ -281,20 +271,20 @@ namespace EmadAdel.RedemptionTeam.Installer
             {
                 if (i % 2 == 0)
                 {
-                    _options._fontPreview.Inlines.Add(new Run(parts[i]));
+                    //_options._fontPreview.Inlines.Add(new Run(parts[i]));
                 }
                 else
                 {
                     string text = parts[i].Substring(3, parts[i].Length - 6);
                     Brush color = parts[i].StartsWith("~x~") ? Brushes.DeepSkyBlue : Brushes.Gold;
-                    _options._fontPreview.Inlines.Add(new Run(text) { Foreground = color });
+                    //_options._fontPreview.Inlines.Add(new Run(text) { Foreground = color });
                 }
             }
         }
         private void CloseBtn(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show(
-                "هل أنت متأكد من الخروج؟",
+                "هل أنت متأكد تريد الخروج؟",
                 "تأكيد",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question) == MessageBoxResult.Yes)
@@ -316,7 +306,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
             catch (Exception ex)
             {
-                MessageBox.Show("فشل فتح صفحة التحميل:\n" + ex.Message, "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+                Debug.WriteLine("فشل فتح صفحة التحميل:\n" + ex.Message);
             }
         }
     }

@@ -4,16 +4,13 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:EmadAdel.RedemptionTeam.Installer.Controls"
+             FontSize="16"
              mc:Ignorable="d" Loaded="UserControl_Loaded">
     <Grid>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <StackPanel Grid.Row="0" Orientation="Vertical">
-
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Height="auto">
+            
+        <StackPanel Orientation="Vertical">
 
             <!-- Font Option -->
             <Border Style="{StaticResource CardStyle}">
@@ -37,10 +34,9 @@
 
                         <TextBlock Grid.Column="1"
                               Text="التعريب"
-                              FontSize="18"
                               Foreground="White"
                               VerticalAlignment="Center"
-                              Margin="0,0,5,0"/>
+                              Margin="0"/>
                     </Grid>
 
                     <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
@@ -73,10 +69,46 @@
 
                         <TextBlock Grid.Column="1"
                                    Text="خط الحوارات"
-                                   FontSize="18"
                                    Foreground="White"
                                    VerticalAlignment="Center"
-                                   Margin="0,0,5,0"/>
+                                   Margin="0"/>
+                    </Grid>
+
+                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                               TextAlignment="Right"
+                               Foreground="#AAAAAA"
+                               FontSize="12"/>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Font Size -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox Grid.Column="0"
+                                  x:Name="_subfontsize"
+                                  Width="120"
+                                  SelectedIndex="0"
+                                  HorizontalAlignment="Left"
+                                  Foreground="White">
+                            <ComboBoxItem Content="71"/>
+                            <ComboBoxItem Content="90"/>
+                            <ComboBoxItem Content="100"/>
+
+                        </ComboBox>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="حجم الخط"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="0"/>
                     </Grid>
 
                     <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
@@ -110,10 +142,9 @@
 
                         <TextBlock Grid.Column="1"
                                    Text="حوارات ملونة"
-                                   FontSize="18"
                                    Foreground="White"
                                    VerticalAlignment="Center"
-                                   Margin="0,0,5,0"/>
+                                   Margin="0"/>
                     </Grid>
 
                     <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
@@ -161,23 +192,8 @@
             </Border>-->
 
         </StackPanel>
-
-        <!-- Preview Text -->
-        <Border Grid.Row="1" x:Name="_bgSubtitlesPreview" Height="auto" Margin="0 35 0 35" Background="Black" CornerRadius="5">
-            <TextBlock 
-                       FontSize="20" 
-                       x:Name="_fontPreview"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center"
-                       Foreground="White"
-                       FontFamily="pack://application:,,,/Assets/#frutiger LT Arabic 67 Bold Cn bold" 
-                       FlowDirection="RightToLeft"
-                       TextWrapping="Wrap"
-                       TextAlignment="Center"
-                       Padding="5">
-                نحن لصوص في عالم لا يريدنا بعد الآن.
-            </TextBlock>
-        </Border>
-
+            
+        </ScrollViewer>
+       
     </Grid>
 </UserControl>

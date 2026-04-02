@@ -6,9 +6,9 @@ using System;
 public static class PlayMusic
 {
     private static MediaPlayer player;
-    private static bool isMuted = false;
+    private static readonly bool isMuted = false;
 
-    public static void Play(string resourceName, bool loop = true, double volume = 0.4)
+    public static void Play(string resourceName, bool loop = true)
     {
         if (player == null)
             player = new MediaPlayer();
@@ -32,9 +32,6 @@ public static class PlayMusic
 
         player.Open(new Uri(tempPath, UriKind.Absolute));
 
-        // إذا كان الصوت مكتوم، خلي الصوت 0، وإلا خلي الـvolume
-        player.Volume = isMuted ? 0 : Clamp(volume);
-
         if (loop)
         {
             player.MediaEnded -= Loop;
@@ -51,19 +48,4 @@ public static class PlayMusic
     }
 
     private static double Clamp(double v) => Math.Max(0, Math.Min(1, v));
-
-    // دوال الميوت
-    public static void Mute()
-    {
-        isMuted = true;
-        if (player != null)
-            player.Volume = 0;
-    }
-
-    public static void Unmute(double volume = 0.4)
-    {
-        isMuted = false;
-        if (player != null)
-            player.Volume = Clamp(volume);
-    }
 }

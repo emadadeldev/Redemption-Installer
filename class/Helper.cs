@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -27,18 +26,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             MainWindow.MainAppWindow._okBtn.Visibility = Visibility.Visible;
             MainWindow.MainAppWindow._tipText.Text = message;
             MainWindow.MainAppWindow._tipText.FontSize = 20;
-        }
-
-    }
-
-    public static class NetworkHelper
-    {
-        [DllImport("wininet.dll")]
-        private static extern bool InternetGetConnectedState(out int flags, int reserved);
-
-        public static bool IsInternetAvailable()
-        {
-            return InternetGetConnectedState(out int flags, 0);
         }
     }
 
@@ -69,7 +56,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 CopyFolder(folder, destSubFolder);
             }
         }
-
 
         public static void CopyFile(string selectedFilePath, string destDir)
         {
@@ -164,7 +150,51 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static void SaveUserSettingsToXml(string xmlPath, int fontIndex, int subColorIndex, int contentIndex)
+        public static void UpdateSubtitleFontSize(object selectedItem)
+        {
+            if (selectedItem == null) return;
+
+            // ناخد النص من Content بدل ToString()
+            string selectedFontSize = (selectedItem as ComboBoxItem)?.Content.ToString();
+            if (string.IsNullOrEmpty(selectedFontSize)) return;
+
+            string xmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/replace/update_4/x64/data/ui/stylescatalog.ymt");
+
+            if (!File.Exists(xmlPath))
+                return;
+
+            XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.Load(xmlPath);
+
+            XmlNode hudSubtitleNode = xmlDoc.SelectSingleNode("//Item[ID='HUD_SUBTITLE_TEXT']/StyleVariants");
+
+            if (hudSubtitleNode != null)
+            {
+                XmlNodeList textStyleNodes = hudSubtitleNode.SelectNodes(".//Item[@type='UITextStyleProperty']/FontSize");
+
+                foreach (XmlNode fontSizeNode in textStyleNodes)
+                {
+                    XmlAttribute valueAttr = fontSizeNode.Attributes["value"];
+                    if (valueAttr != null)
+                        valueAttr.Value = selectedFontSize;
+                    else
+                    {
+                        XmlAttribute newAttr = xmlDoc.CreateAttribute("value");
+                        newAttr.Value = selectedFontSize;
+                        fontSizeNode.Attributes.Append(newAttr);
+                    }
+                }
+
+                xmlDoc.Save(xmlPath);
+                Console.WriteLine($"تم تحديث حجم الخط لـ HUD_SUBTITLE_TEXT إلى {selectedFontSize}");
+            }
+            else
+            {
+                Console.WriteLine("لم يتم العثور على HUD_SUBTITLE_TEXT في الملف.");
+            }
+        }
+
+        public static void SaveUserSettingsToXml(string xmlPath, int fontIndex, int subColorIndex, int contentIndex, int FontSizeIndex)
         {
             if (!File.Exists(xmlPath))
                 return;
@@ -210,6 +240,17 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                         metadataNode.AppendChild(newContent);
                     }
 
+                    //حجم خط الحوارات
+                    XmlNode FontSizeNode = metadataNode.SelectSingleNode("FontSize");
+                    if (FontSizeNode != null)
+                        FontSizeNode.InnerText = FontSizeIndex.ToString();
+                    else
+                    {
+                        XmlElement newContent = xmlDoc.CreateElement("FontSize");
+                        newContent.InnerText = FontSizeIndex.ToString();
+                        metadataNode.AppendChild(newContent);
+                    }
+
                     xmlDoc.Save(xmlPath);
                 }
             }
@@ -244,6 +285,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
                 if (metadataNode["Content"] != null)
                     opt._gameContent.SelectedIndex = int.Parse(metadataNode["Content"].InnerText);
+
+                if (metadataNode["FontSize"] != null)
+                    opt._subfontsize.SelectedIndex = int.Parse(metadataNode["FontSize"].InnerText);
+
             }
             catch (Exception ex)
             {
@@ -301,8 +346,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 return;
             }
         }
-        public static string GetProgramVersion() =>
-    Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
+        public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
     }
 
     public static class TempFolderHelper
@@ -363,7 +407,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             var basePath2 = Path.Combine(AppDomain.CurrentDomain.BaseDirectory);
 
             var file1 = Path.Combine(basePath, "replace", "update", "x64", "patch", "textures", "ui", "ui_startup_textures", "landing_page.ytd");
-            //var file2 = Path.Combine(basePath, "replace", "update", "x64", "data", "ui", "widgets", "hud", "feeds", "subtitle", "subtitle_template.ymt");
             var file3 = Path.Combine(basePath, "replace", "update_4", "x64", "data", "ui", "stylescatalog.ymt");
 
             var extraFiles = new string[]
@@ -380,7 +423,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             var folderRTEA = Path.Combine(basePath, "RTEA");
 
             if (File.Exists(file1)) File.Delete(file1);
-            //if (File.Exists(file2)) File.Delete(file2);
             if (File.Exists(file3)) File.Delete(file3);
 
             foreach (var f in extraFiles)
