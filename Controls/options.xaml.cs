@@ -15,7 +15,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         private void UserControl_Loaded(object sender, System.Windows.RoutedEventArgs e)
         {
             Helpers.OptionsHelper.LoadUserSettingsFromXml(this);
-            //Helpers.OptionsHelper.SetColoredText(_fontPreview, _subtitlesColor.SelectedIndex);
         }
 
         public bool ApplyOptions_Click()
@@ -46,16 +45,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             OptionsHelper.CopyFile(GameContentMap[_gameContent.SelectedIndex], destDir);
             OptionsHelper.RenameColors(_subtitlesColor.SelectedIndex);
             OptionsHelper.RenameYldb(_gameContent.SelectedIndex);
-            OptionsHelper.UpdateSubtitleFontSize(_subfontsize.SelectedItem);
+            OptionsHelper.UpdateSubtitleFontSize(_subfontsize.SelectedIndex);
 
             string localXmlPath = Path.Combine(destDir, "install.xml");
             OptionsHelper.SaveUserSettingsToXml(localXmlPath, _subtitlesfont.SelectedIndex, _subtitlesColor.SelectedIndex, _gameContent.SelectedIndex, _subfontsize.SelectedIndex);
             return true;
-        }
-
-        private void _BGSubtitles_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            //Helpers.OptionsHelper.SetColoredText(_fontPreview, _subtitlesColor.SelectedIndex);
         }
     }
 }
