@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -43,7 +40,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
-            _options._subtitlesfont.SelectionChanged += _subtitlesfont_SelectionChanged;
 
             InitPages();
             ShowPage(currentPage);
@@ -53,9 +49,6 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             // NOT FIRST TIME TO START
             CheckHleper.CheckLML();
-
-            // Play music
-            //PlayMusic.Play("music.aac", loop: true);
         }
 
         public void InitPages()
@@ -160,8 +153,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                 },
             };
         }
-
-        // الانتقال لأي صفحة وتسجيل التاريخ
         public void GoToPage(int pageIndex)
         {
             if (currentPage != pageIndex)
@@ -170,8 +161,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
             ShowPage(pageIndex);
         }
-
-        // عرض الصفحة الحالية وتحديث زر Back ديناميكي
         public void ShowPage(int pageIndex)
         {
             currentPage = pageIndex;
@@ -202,7 +191,6 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             p.OnShow?.Invoke();
         }
-
         private void _next_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
@@ -212,7 +200,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (currentPage < pages.Count - 1)
                 GoToPage(currentPage + 1);
         }
-
         private void _back_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
@@ -225,13 +212,11 @@ namespace EmadAdel.RedemptionTeam.Installer
                 ShowPage(previousPage);
             }
         }
-
         private void _repair_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
             page.OnRepair?.Invoke();
         }
-
         private void _delete_Click(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show(
@@ -244,43 +229,9 @@ namespace EmadAdel.RedemptionTeam.Installer
                 Close();
             }
         }
-
         private void LegalCheck() => _next.IsEnabled = _legal._agree.IsChecked == true;
         private void _agree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
         private void _disagree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
-        private void _subtitlesfont_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            switch (_options._subtitlesfont.SelectedIndex)
-            {
-                case 1:
-                   // _options._fontPreview.FontFamily = new FontFamily("arial");
-                    break;
-                case 0:
-                    var uri = new Uri("pack://application:,,,/assets/frutiger LT Arabic 67 Bold Cn bold.ttf", UriKind.Absolute);
-                    //_options._fontPreview.FontFamily = new FontFamily(uri, "./#frutiger LT Arabic 67 Bold Cn bold");
-                    break;
-            }
-        }
-        public void SetColoredText(string input)
-        {
-            //_options._fontPreview.Inlines.Clear();
-            string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
-            var parts = Regex.Split(input, pattern);
-
-            for (int i = 0; i < parts.Length; i++)
-            {
-                if (i % 2 == 0)
-                {
-                    //_options._fontPreview.Inlines.Add(new Run(parts[i]));
-                }
-                else
-                {
-                    string text = parts[i].Substring(3, parts[i].Length - 6);
-                    Brush color = parts[i].StartsWith("~x~") ? Brushes.DeepSkyBlue : Brushes.Gold;
-                    //_options._fontPreview.Inlines.Add(new Run(text) { Foreground = color });
-                }
-            }
-        }
         private void CloseBtn(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show(
@@ -289,11 +240,9 @@ namespace EmadAdel.RedemptionTeam.Installer
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                TempFolderHelper.Delete();
                 Close();
             }
         }
-
         private void GoToDownloadPage(object sender, RoutedEventArgs e)
         {
             try

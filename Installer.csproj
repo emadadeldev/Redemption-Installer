@@ -56,11 +56,10 @@
     <CodeAnalysisIgnoreGeneratedCode>false</CodeAnalysisIgnoreGeneratedCode>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>CEAF996F2160015D2BC6B03B3BEC4E3BFC855D2C</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>9AD9791D54E5951683EEBE3714E8056839FACCD7</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>
-    </ManifestKeyFile>
+    <ManifestKeyFile>Installer_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>false</GenerateManifests>
@@ -70,7 +69,7 @@
   </PropertyGroup>
   <PropertyGroup />
   <PropertyGroup>
-    <SignManifests>false</SignManifests>
+    <SignManifests>true</SignManifests>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>assets\icon.ico</ApplicationIcon>
@@ -80,7 +79,16 @@
   <PropertyGroup>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>rtea.pfx</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CSCore, Version=1.2.1.2, Culture=neutral, PublicKeyToken=5a08f2b6f4415dea, processorArchitecture=MSIL">
+      <HintPath>packages\CSCore.1.2.1.2\lib\net35-client\CSCore.dll</HintPath>
+    </Reference>
     <Reference Include="SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77, processorArchitecture=MSIL">
       <HintPath>packages\SharpVectors.Wpf.1.8.5\lib\net48\SharpVectors.Converters.Wpf.dll</HintPath>
       <EmbedInteropTypes>False</EmbedInteropTypes>
@@ -168,7 +176,6 @@
       <DependentUpon>thankyou.xaml</DependentUpon>
     </Compile>
     <Compile Include="class\Helper.cs" />
-    <Compile Include="PlayMusic.cs" />
     <Compile Include="class\Update.cs" />
     <Page Include="Controls\download.xaml">
       <SubType>Designer</SubType>
@@ -252,6 +259,8 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <None Include="Installer_TemporaryKey.pfx" />
+    <None Include="rtea.pfx" />
     <Resource Include="assets\icomoon.ttf" />
     <Resource Include="assets\cairo.TTF" />
     <Resource Include="assets\frutiger.ttf" />
@@ -289,9 +298,5 @@
   <ItemGroup>
     <Resource Include="icon.ico" />
   </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="assets\music.aac" />
-  </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
