@@ -12,11 +12,11 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             try
             {
-                string currentVersion = Helpers.OptionsHelper.GetProgramVersion();
+                string currentVersion = OptionsHelper.GetProgramVersion();
 
                 using (HttpClient client = new HttpClient())
                 {
-                    client.DefaultRequestHeaders.UserAgent.ParseAdd("RTEA");
+                    client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
 
                     HttpResponseMessage response = await client.GetAsync(Urls._InstallerVersion);
 

@@ -48,7 +48,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 {
                     client.DefaultRequestHeaders.Add("User-Agent", "RTEA");
 
-                    HttpResponseMessage response = await client.GetAsync(Urls.RTEAVersion);
+                    HttpResponseMessage response = await client.GetAsync(Urls._lmlVer);
 
                     if (!response.IsSuccessStatusCode)
                     {
@@ -111,7 +111,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             bool success = false;
 
-            zipFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "update.zip");
+            zipFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "update.rtea");
 
             isDownloading = true;
             _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
@@ -123,7 +123,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                bool downloadResult = await DownloadFileAsync(Urls.LmlUpdate, zipFilePath);
+                bool downloadResult = await DownloadFileAsync(Urls._LmlUpdate, zipFilePath);
                 if (!downloadResult)
                 {
                     _loadingText.Text = "حدث خطأ أثناء التحميل.";
