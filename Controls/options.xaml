@@ -98,9 +98,9 @@
                                   SelectedIndex="0"
                                   HorizontalAlignment="Left"
                                   Foreground="White">
-                            <ComboBoxItem Content="71"/>
-                            <ComboBoxItem Content="90"/>
-                            <ComboBoxItem Content="100"/>
+                            <ComboBoxItem Content="عادي"/>
+                            <ComboBoxItem Content="وسط"/>
+                            <ComboBoxItem Content="كبير"/>
 
                         </ComboBox>
 
@@ -132,7 +132,6 @@
                         <ComboBox Grid.Column="0"
                                   x:Name="_subtitlesColor"
                                   Width="120"
-                                  SelectionChanged="_BGSubtitles_SelectionChanged"
                                   SelectedIndex="0"
                                   HorizontalAlignment="Left"
                                   Foreground="White">
