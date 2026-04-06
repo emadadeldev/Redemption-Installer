@@ -150,13 +150,24 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static void UpdateSubtitleFontSize(object selectedItem)
+        public static void UpdateSubtitleFontSize(int selectedIndex)
         {
-            if (selectedItem == null) return;
+            int selectedFontSize;
 
-            // ناخد النص من Content بدل ToString()
-            string selectedFontSize = (selectedItem as ComboBoxItem)?.Content.ToString();
-            if (string.IsNullOrEmpty(selectedFontSize)) return;
+            switch (selectedIndex)
+            {
+                case 0:
+                    selectedFontSize = 71;
+                    break;
+                case 1:
+                    selectedFontSize = 90;
+                    break;
+                case 2:
+                    selectedFontSize = 100;
+                    break;
+                default:
+                    return;
+            }
 
             string xmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/replace/update_4/x64/data/ui/stylescatalog.ymt");
 
@@ -176,11 +187,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 {
                     XmlAttribute valueAttr = fontSizeNode.Attributes["value"];
                     if (valueAttr != null)
-                        valueAttr.Value = selectedFontSize;
+                        valueAttr.Value = selectedFontSize.ToString();
                     else
                     {
                         XmlAttribute newAttr = xmlDoc.CreateAttribute("value");
-                        newAttr.Value = selectedFontSize;
+                        newAttr.Value = selectedFontSize.ToString();
                         fontSizeNode.Attributes.Append(newAttr);
                     }
                 }
@@ -347,30 +358,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
         public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
-    }
-
-    public static class TempFolderHelper
-    {
-        private static readonly string tempFolder = System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "RTEA",
-            "temp"
-        );
-
-        public static string Path => tempFolder;
-
-        public static void CreateClean()
-        {
-            if (Directory.Exists(tempFolder))
-                Directory.Delete(tempFolder, true);
-            Directory.CreateDirectory(tempFolder);
-        }
-
-        public static void Delete()
-        {
-            if (Directory.Exists(tempFolder))
-                Directory.Delete(tempFolder, true);
-        }
     }
 
     public static class CheckHleper
