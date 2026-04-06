@@ -64,8 +64,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 _loadingText.Text = "لا يوجد اتصال بالسيرفر حالياً\nتحقق من اتصالك بالإنترنت";
                 MainWindow.MainAppWindow._next.IsEnabled = false;
-                //MainWindow.MainAppWindow.pages[4].NextEnabled = false;
-
                 downloadFailed = true;
                 Debug.WriteLine("HTTP Error: " + httpEx.Message);
                 return;
@@ -113,7 +111,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             bool success = false;
 
-            zipFilePath = Path.Combine(Path.GetTempPath(), "update.zip");
+            zipFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "update.zip");
+
             isDownloading = true;
             _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
             prog.Value = 0;
@@ -149,7 +148,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Error during download or extraction: {ex.Message}");
+                Debug.WriteLine($"Error during download or extraction: {ex.Message}");
                 _loadingText.Text = "حدث خطأ أثناء التثبيت.";
             }
             finally
@@ -170,7 +169,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                         url,
                         HttpCompletionOption.ResponseHeadersRead))
                     {
-                        // بدل EnsureSuccessStatusCode() هنعمل check
                         if (!response.IsSuccessStatusCode)
                             return false;
 
@@ -203,58 +201,57 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Download failed: {ex.Message}");
+                Debug.WriteLine($"Download failed: {ex.Message}");
                 isDownloading = false;
                 return false;
             }
         }
+
         private async Task ExtractZip(string zipPath)
         {
-            string tempFolder = TempFolderHelper.Path;
             string destDir = AppDomain.CurrentDomain.BaseDirectory;
-
-            TempFolderHelper.CreateClean();
+            destDir = Path.GetFullPath(destDir);
 
             try
             {
                 await Task.Run(() =>
                 {
-                    ZipFile.ExtractToDirectory(zipPath, tempFolder);
+                    using (ZipArchive archive = ZipFile.OpenRead(zipPath))
+                    {
+                        foreach (var entry in archive.Entries)
+                        {
+                            if (string.IsNullOrEmpty(entry.Name))
+                                continue;
+
+                            string fullDestPath = Path.GetFullPath(
+                                Path.Combine(destDir, entry.FullName)
+                            );
+
+                            if (!fullDestPath.StartsWith(destDir, StringComparison.OrdinalIgnoreCase))
+                                throw new Exception($"Invalid file path detected: {entry.FullName}");
+
+                            string dir = Path.GetDirectoryName(fullDestPath);
+
+                            if (!Directory.Exists(dir))
+                                Directory.CreateDirectory(dir);
+
+                            if (File.Exists(fullDestPath))
+                                File.SetAttributes(fullDestPath, FileAttributes.Normal);
+
+                            entry.ExtractToFile(fullDestPath, true);
+                        }
+                    }
                 });
 
-                foreach (string file in Directory.GetFiles(tempFolder, "*", SearchOption.AllDirectories))
-                {
-                    string relativePath = file.Substring(tempFolder.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-                    string fullDestPath = Path.GetFullPath(Path.Combine(destDir, relativePath));
-
-                    if (!fullDestPath.StartsWith(destDir, StringComparison.OrdinalIgnoreCase))
-                        throw new Exception($"Invalid file path detected: {relativePath}");
-
-                    string dir = Path.GetDirectoryName(fullDestPath);
-                    if (!Directory.Exists(dir))
-                        Directory.CreateDirectory(dir);
-
-                    if (File.Exists(fullDestPath))
-                        File.SetAttributes(fullDestPath, FileAttributes.Normal);
-
-                    File.Copy(file, fullDestPath, true);
-                }
+                if (File.Exists(zipPath))
+                    File.Delete(zipPath);
             }
             catch (Exception ex)
             {
+                if (File.Exists(zipPath))
+                    File.Delete(zipPath);
                 Console.Error.WriteLine($"Error extracting zip: {ex.Message}");
                 throw;
-            }
-            finally
-            {
-                try
-                {
-                    TempFolderHelper.Delete();
-                }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"Failed to delete temp folder: {ex.Message}");
-                }
             }
         }
     }
