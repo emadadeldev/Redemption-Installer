@@ -83,7 +83,8 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>rtea.pfx</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77, processorArchitecture=MSIL">
@@ -166,6 +167,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Controls\changelog.xaml.cs">
+      <DependentUpon>changelog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Controls\links.xaml.cs">
       <DependentUpon>links.xaml</DependentUpon>
     </Compile>
@@ -174,6 +178,10 @@
     </Compile>
     <Compile Include="class\Helper.cs" />
     <Compile Include="class\Update.cs" />
+    <Page Include="Controls\changelog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Controls\download.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -257,7 +265,6 @@
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <None Include="Installer_TemporaryKey.pfx" />
-    <None Include="rtea.pfx" />
     <Resource Include="assets\icomoon.ttf" />
     <Resource Include="assets\cairo.TTF" />
     <Resource Include="assets\frutiger.ttf" />

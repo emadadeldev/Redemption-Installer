@@ -32,8 +32,8 @@
             <Setter Property="Text" Value="هذا نص تجريبي"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
-            <Setter Property="FontSize" Value="22"/>
-            <Setter Property="Margin" Value="0 0 0 10"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="Padding" Value="8"/>
             <Setter Property="FlowDirection" Value="RightToLeft"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="Orange"/>
@@ -57,8 +57,8 @@
         <Style x:Key="names" TargetType="TextBlock"
        BasedOn="{StaticResource FadeTextBlock}">
             <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="FontSize" Value="22"/>
             <Setter Property="Foreground" Value="WhiteSmoke"/>
             <Setter Property="TextAlignment" Value="Center"/>
         </Style>

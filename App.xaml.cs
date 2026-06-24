@@ -16,7 +16,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             if (updated)
             {
-                Urls.UpdaterNotify("تحديث جاهز 🎉\nتم إطلاق نسخة جديدة من المثبت، احصل عليها الآن!");
+                Urls.UpdaterNotify("تم إطلاق نسخة جديدة من المثبت!");
             }
         }
     }

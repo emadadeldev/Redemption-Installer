@@ -123,25 +123,22 @@
                 <TextBlock Style="{StaticResource names}" Text="Haidara" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="idre2d" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="برمجة و تعديل محرك اللعبة"
-                           FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource title}" Text="برمجة و تعديل محرك اللعبة" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="جرافيك المثبت والشعار" FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource title}" Text="جرافيك المثبت والشعار" Margin="0 35 0 0" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="angelablue21" TextAlignment="Center"/>
 
-                <TextBlock Text="تصميم المثبت برمجة" Style="{StaticResource title}"/>
+                <TextBlock Text="تصميم المثبت برمجة" Style="{StaticResource title}" Margin="0 35 0 0" />
                 <TextBlock Style="{StaticResource names}" Text="عماد عادل" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="تجربة التعريب"
-                           FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource title}" Text="تجربة التعريب" TextAlignment="Center" Margin="0 35 0 0"/>
                 <TextBlock Style="{StaticResource names}" Text="AZMORAY" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="NAIF" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="HuSYnXD" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Juhayman11" TextAlignment="Center"/>
 
-                <TextBlock Style="{StaticResource title}" Text="شكر خاص للأعضاء السابقين"
-                FontSize="19" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Style="{StaticResource title}" Text="شكر خاص للأعضاء السابقين" TextAlignment="Center" Margin="0 35 0 0" />
                 <TextBlock Style="{StaticResource names}" Text="Just_mary" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="Rimor" TextAlignment="Center"/>
                 <TextBlock Style="{StaticResource names}" Text="JinxXCX" TextAlignment="Center"/>

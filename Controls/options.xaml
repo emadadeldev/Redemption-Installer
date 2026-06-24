@@ -39,7 +39,7 @@
                               Margin="0"/>
                     </Grid>
 
-                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                        <TextBlock Text="لعب القصة فقط او المحتوى الكامل ⓘ"
                           TextAlignment="Right"
                           Foreground="#AAAAAA"
                           FontSize="12"/>
@@ -74,7 +74,7 @@
                                    Margin="0"/>
                     </Grid>
 
-                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                        <TextBlock Text="عند استخدام خط 'أريال' يُفضّل تعديل حجم الخط  ⓘ"
                                TextAlignment="Right"
                                Foreground="#AAAAAA"
                                FontSize="12"/>
@@ -111,7 +111,7 @@
                                    Margin="0"/>
                     </Grid>
 
-                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                        <TextBlock Text="يُفضَّل تغيير حجم الخط في حال كانت الشاشة كبيرة ⓘ"
                                TextAlignment="Right"
                                Foreground="#AAAAAA"
                                FontSize="12"/>
@@ -146,7 +146,7 @@
                                    Margin="0"/>
                     </Grid>
 
-                    <TextBlock Text="بإمكانك تغييره لاحقاً ⓘ"
+                        <TextBlock Text="أسماء الشخصيات تظهر باللون الأزرق، والمدن باللون الأصفر ⓘ"
                                TextAlignment="Right"
                                Foreground="#AAAAAA"
                                FontSize="12"/>

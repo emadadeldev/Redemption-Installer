@@ -19,6 +19,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public const string _InstallerVersion = "https://raw.githubusercontent.com/emadadeldev/rtea/main/installer-ver.txt";
         public const string _LmlUpdate = "https://rtea.emadadel4-a0a.workers.dev/?lml-update";
         public const string _DownloadLink = "https://emadadeldev.github.io/rtea/";
+        public const string _changelog = "https://raw.githubusercontent.com/emadadeldev/rtea/refs/heads/main/CHANGELOG.txt";
+
 
         public static void UpdaterNotify(string message)
         {
@@ -153,17 +155,22 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public static void UpdateSubtitleFontSize(int selectedIndex)
         {
             int selectedFontSize;
+            int WidthtSize;
+
 
             switch (selectedIndex)
             {
                 case 0:
                     selectedFontSize = 71;
+                    WidthtSize = 822;
                     break;
                 case 1:
-                    selectedFontSize = 90;
+                    selectedFontSize = 75;
+                    WidthtSize = 855;
                     break;
                 case 2:
-                    selectedFontSize = 100;
+                    selectedFontSize = 80;
+                    WidthtSize = 900;
                     break;
                 default:
                     return;
@@ -193,6 +200,22 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                         XmlAttribute newAttr = xmlDoc.CreateAttribute("value");
                         newAttr.Value = selectedFontSize.ToString();
                         fontSizeNode.Attributes.Append(newAttr);
+                    }
+                }
+
+                XmlNodeList maxWidthNodes = hudSubtitleNode.SelectNodes(".//maxWidth");
+
+                foreach (XmlNode maxWidthNode in maxWidthNodes)
+                {
+                    XmlAttribute valueAttr = maxWidthNode.Attributes["value"];
+
+                    if (valueAttr != null)
+                        valueAttr.Value = WidthtSize.ToString();
+                    else
+                    {
+                        XmlAttribute newAttr = xmlDoc.CreateAttribute("value");
+                        newAttr.Value = WidthtSize.ToString();
+                        maxWidthNode.Attributes.Append(newAttr);
                     }
                 }
 
@@ -362,6 +385,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
     public static class CheckHleper
     {
+        //Check lml folder
         public static void CheckLML()
         {
             string filePath = System.IO.Path.Combine(
@@ -381,6 +405,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 MainWindow.MainAppWindow._back.Content = "خيارات";
                 MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";
                 MainWindow.MainAppWindow._back.IsEnabled = true;
+                MainWindow.MainAppWindow._download._changelogBtn.Visibility = Visibility.Visible;
             }
             else
             {
@@ -388,6 +413,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
+        //Delete Mod files
         public static void DeleteRTEAFolder()
         {
             var basePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml");

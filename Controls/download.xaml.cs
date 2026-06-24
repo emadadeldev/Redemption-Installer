@@ -95,12 +95,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (currentVersion == remoteVersion)
             {
-                _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب: v{currentVersion}";
+                _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب v{currentVersion}";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
             }
             else
             {
-                _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}.";
+                _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow._next.Content = "تنزيل";
             }
@@ -126,7 +126,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 bool downloadResult = await DownloadFileAsync(Urls._LmlUpdate, zipFilePath);
                 if (!downloadResult)
                 {
-                    _loadingText.Text = "حدث خطأ أثناء التحميل.";
+                    _loadingText.Text = "حدث خطأ أثناء التنزيل.";
                     MainWindow.MainAppWindow._next.IsEnabled = true;
                     MainWindow.MainAppWindow._next.Content = "تنزيل";
                     return;
@@ -253,6 +253,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 Console.Error.WriteLine($"Error extracting zip: {ex.Message}");
                 throw;
             }
+        }
+
+        private void _more_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.MainAppWindow.GoToPage(6);
         }
     }
 }

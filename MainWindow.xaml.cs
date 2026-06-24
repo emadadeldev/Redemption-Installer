@@ -20,6 +20,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         public Action OnDownloading { get; set; }
         public Func<bool> OnRepair { get; set; }
         public bool BackVisible { get; set; } = true;
+        public bool NextVisible { get; set; } = true;
         public bool DeleteVisible { get; set; } = false;
         public bool RepairVisible { get; set; } = false;
 
@@ -151,6 +152,30 @@ namespace EmadAdel.RedemptionTeam.Installer
                         return true;
                     }
                 },
+                new PageInfo
+                {
+                    Control = _changlog,
+                    NextVisible = false,
+                    BackEnabled = true,
+                    BackVisible = true,
+                    NextContent = "تطبيق",
+                    BackContent = "رجوع",
+                    OnNext = () =>
+                    {
+                        //_changlog.re();
+                        return true;
+                    },
+                    OnShow = () =>
+                    {
+                        //SetColoredText(quotes[0]);
+                    },
+
+                    OnBack = () =>
+                    {
+                        CheckHleper.CheckLML();
+                        return false;
+                    }
+                },
             };
         }
         public void GoToPage(int pageIndex)
@@ -186,6 +211,8 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
 
             _back.Visibility = p.BackVisible ? Visibility.Visible : Visibility.Collapsed;
+            _next.Visibility = p.NextVisible ? Visibility.Visible : Visibility.Collapsed;
+
             _delete.Visibility = p.DeleteVisible ? Visibility.Visible : Visibility.Collapsed;
             _repair.Visibility = p.RepairVisible ? Visibility.Visible : Visibility.Collapsed;
 

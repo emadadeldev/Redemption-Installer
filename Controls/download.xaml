@@ -10,6 +10,16 @@
 
         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
 
+            <Button 
+                x:Name="_changelogBtn"
+                Content="📝 سجل التحديثات"
+                Margin="5"
+                Height="50"
+                Width="auto"
+                Click="_more_Click"
+                Visibility="Collapsed"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
 
             <ProgressBar x:Name="prog"
             Grid.Row="0"
@@ -22,6 +32,7 @@
 
             <TextBlock x:Name="_loadingText"
             Grid.Row="1"
+            HorizontalAlignment="Center"
             TextAlignment="Center"
             VerticalAlignment="Top"
             FontSize="25"
@@ -29,6 +40,8 @@
             TextWrapping="Wrap"
             Style="{StaticResource desc}"
             Foreground="White"/>
+
+
 
         </StackPanel>
 
