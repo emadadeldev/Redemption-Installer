@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Controls;
+using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
@@ -15,6 +16,25 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         private void UserControl_Loaded(object sender, System.Windows.RoutedEventArgs e)
         {
             Helpers.OptionsHelper.LoadUserSettingsFromXml(this);
+        }
+
+        private void _subtitlesfont_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!IsLoaded || _fontPreview == null)
+                return;
+
+            _fontPreview.Text = "الصمت قد يقول أكثر من الكلمات";
+
+            switch (_subtitlesfont.SelectedIndex)
+            {
+                case 0:
+                    var uri = new Uri("pack://application:,,,/assets/Frutiger LT Arabic 45 Light.ttf", UriKind.Absolute);
+                    _fontPreview.FontFamily = new FontFamily(uri, "./#Frutiger LT Arabic 45 Light");
+                    break;
+                case 1:
+                    _fontPreview.FontFamily = new FontFamily("Arial");
+                    break;
+            }
         }
 
         public bool ApplyOptions_Click()

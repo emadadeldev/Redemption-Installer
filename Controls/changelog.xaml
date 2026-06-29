@@ -7,7 +7,7 @@
              mc:Ignorable="d"
              FlowDirection="RightToLeft">
 
-    <Grid>
+    <Grid Margin="0 0 0 25">
 
         <Border BorderBrush="#404040"
                 BorderThickness="1"

@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -270,6 +272,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 Close();
             }
         }
+
         private void GoToDownloadPage(object sender, RoutedEventArgs e)
         {
             try

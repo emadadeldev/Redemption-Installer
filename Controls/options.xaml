@@ -41,8 +41,8 @@
 
                         <TextBlock Text="لعب القصة فقط او المحتوى الكامل ⓘ"
                           TextAlignment="Right"
-                          Foreground="#AAAAAA"
-                          FontSize="12"/>
+                          Foreground="Gainsboro"
+                          FontSize="14"/>
 
                 </StackPanel>
             </Border>
@@ -57,7 +57,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <ComboBox Grid.Column="0"
+                            <ComboBox SelectionChanged="_subtitlesfont_SelectionChanged" Grid.Column="0"
                                   x:Name="_subtitlesfont"
                                   SelectedIndex="0"
                                   Width="120"
@@ -74,10 +74,11 @@
                                    Margin="0"/>
                     </Grid>
 
-                        <TextBlock Text="عند استخدام خط 'أريال' يُفضّل تعديل حجم الخط  ⓘ"
+                        <TextBlock Name="_fontPreview" Text="تغيير خط الحوارات داخل اللعبة ⓘ"
                                TextAlignment="Right"
-                               Foreground="#AAAAAA"
-                               FontSize="12"/>
+                               FontFamily="pack://application:,,,/Assets/frutiger.ttf#Frutiger LT Arabic 45 Light"
+                               Foreground="Gainsboro"
+                               FontSize="14"/>
 
                 </StackPanel>
             </Border>
@@ -111,10 +112,10 @@
                                    Margin="0"/>
                     </Grid>
 
-                        <TextBlock Text="يُفضَّل تغيير حجم الخط في حال كانت الشاشة كبيرة ⓘ"
+                        <TextBlock Text="تغيير حجم الخط ليتناسب مع دقة الشاشة ⓘ"
                                TextAlignment="Right"
-                               Foreground="#AAAAAA"
-                               FontSize="12"/>
+                               Foreground="Gainsboro"
+                               FontSize="14"/>
 
                 </StackPanel>
             </Border>
@@ -146,12 +147,16 @@
                                    Margin="0"/>
                     </Grid>
 
-                        <TextBlock Text="أسماء الشخصيات تظهر باللون الأزرق، والمدن باللون الأصفر ⓘ"
-                               TextAlignment="Right"
-                               Foreground="#AAAAAA"
-                               FontSize="12"/>
-
-                </StackPanel>
+                        <TextBlock TextAlignment="Right"
+                           FontSize="14"
+                           Foreground="Gainsboro">
+                            أسماء الشخصيات تظهر باللون 
+                            <Run Text="الأزرق" Foreground="DodgerBlue"/>
+                            ، والمدن باللون 
+                            <Run Text="الأصفر" Foreground="Yellow"/>
+                            ⓘ
+                            </TextBlock>
+                    </StackPanel>
             </Border>
 
         </StackPanel>
