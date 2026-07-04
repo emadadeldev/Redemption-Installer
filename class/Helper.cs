@@ -445,31 +445,5 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
         }
-
-        //Delete Settings folder
-        //This will reset graphics settings
-        public static void DeleteSettingsFolder()
-        {
-            try
-            {
-                var documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-
-                var settingsFolder = Path.Combine(
-                    documentsPath,
-                    "Rockstar Games",
-                    "Red Dead Redemption 2",
-                    "Settings"
-                );
-
-                if (Directory.Exists(settingsFolder))
-                {
-                    Directory.Delete(settingsFolder, true);
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Failed to delete Settings folder: {ex.Message}");
-            }
-        }
     }
 }
