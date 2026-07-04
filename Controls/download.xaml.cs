@@ -141,7 +141,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 MainWindow.MainAppWindow._next.Content = "التالي";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow.GoToPage(4);
-                CheckHleper.DeleteSettingsFolder();
+                //CheckHleper.DeleteSettingsFolder();
 
                 if (File.Exists(zipFilePath))
                     File.Delete(zipFilePath);
