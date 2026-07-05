@@ -3,11 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Documents;
-using System.Windows.Media;
 using System.Xml;
 using EmadAdel.RedemptionTeam.Installer.Controls;
 
@@ -155,22 +151,17 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public static void UpdateSubtitleFontSize(int selectedIndex)
         {
             int selectedFontSize;
-            int WidthtSize;
-
 
             switch (selectedIndex)
             {
                 case 0:
                     selectedFontSize = 71;
-                    WidthtSize = 822;
                     break;
                 case 1:
                     selectedFontSize = 75;
-                    WidthtSize = 855;
                     break;
                 case 2:
                     selectedFontSize = 80;
-                    WidthtSize = 900;
                     break;
                 default:
                     return;
@@ -203,28 +194,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                     }
                 }
 
-                XmlNodeList maxWidthNodes = hudSubtitleNode.SelectNodes(".//maxWidth");
-
-                foreach (XmlNode maxWidthNode in maxWidthNodes)
-                {
-                    XmlAttribute valueAttr = maxWidthNode.Attributes["value"];
-
-                    if (valueAttr != null)
-                        valueAttr.Value = WidthtSize.ToString();
-                    else
-                    {
-                        XmlAttribute newAttr = xmlDoc.CreateAttribute("value");
-                        newAttr.Value = WidthtSize.ToString();
-                        maxWidthNode.Attributes.Append(newAttr);
-                    }
-                }
-
                 xmlDoc.Save(xmlPath);
-                Console.WriteLine($"تم تحديث حجم الخط لـ HUD_SUBTITLE_TEXT إلى {selectedFontSize}");
-            }
-            else
-            {
-                Console.WriteLine("لم يتم العثور على HUD_SUBTITLE_TEXT في الملف.");
             }
         }
 
@@ -330,45 +300,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static void SetColoredText(TextBlock target , int _options)
-        {
-            if (target == null)
-                return;
-
-            target.Inlines.Clear();
-
-            // النصوص الثابتة
-            string[] quotes =
-            {
-                "~x~(داتش)~x~, ذهب الى ~y~\"تاهيتي\"~y~",
-                "(داتش), ذهب الى \"تاهيتي\""
-            };
-
-            int index = _options;
-            if (index < 0 || index >= quotes.Length)
-                index = 0;
-
-            string input = quotes[index];
-
-            string pattern = @"(~x~.*?~x~)|(~y~.*?~y~)";
-            var parts = Regex.Split(input, pattern);
-
-            for (int i = 0; i < parts.Length; i++)
-            {
-                if (i % 2 == 0)
-                {
-                    target.Inlines.Add(new Run(parts[i]));
-                }
-                else
-                {
-                    string text = parts[i].Substring(3, parts[i].Length - 6);
-                    Brush color = parts[i].StartsWith("~x~") ? Brushes.DeepSkyBlue : Brushes.Gold;
-                    target.Inlines.Add(new Run(text) { Foreground = color });
-                }
-            }
-        }
-
-
         public static void CheckGamePath()
         {
             string exePath = Path.Combine(GameFolder, "RDR2.exe");
@@ -380,6 +311,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 return;
             }
         }
+
         public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
     }
 
@@ -430,7 +362,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 Path.Combine(basePath2, "NLog.dll"),
                 Path.Combine(basePath2, "ScriptHookRDR2.dll"),
                 Path.Combine(basePath2, "vfs.asi"),
-                Path.Combine(basePath2, "lml.ini")
+                Path.Combine(basePath2, "lml.ini"),
+                Path.Combine(basePath2, "asiloader.log")
             };
 
             var folderRTEA = Path.Combine(basePath, "RTEA");
