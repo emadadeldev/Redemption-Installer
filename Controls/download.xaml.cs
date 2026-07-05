@@ -115,6 +115,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             isDownloading = true;
             _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
+            _loadingText.FontSize = 15;
+
             prog.Value = 0;
             prog.Visibility = Visibility.Visible;
             OnDownloading?.Invoke();
@@ -141,7 +143,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 MainWindow.MainAppWindow._next.Content = "التالي";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow.GoToPage(4);
-                //CheckHleper.DeleteSettingsFolder();
 
                 if (File.Exists(zipFilePath))
                     File.Delete(zipFilePath);
