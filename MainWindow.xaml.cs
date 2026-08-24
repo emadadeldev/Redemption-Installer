@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -84,6 +82,23 @@ namespace EmadAdel.RedemptionTeam.Installer
                 },
                 new PageInfo
                 {
+                    Control = _gamever,
+                    NextVisible = true,
+                    BackEnabled = false,
+                    NextEnabled = true,
+                    BackVisible = true,
+                    BackContent = "رجوع",
+                    OnNext = () =>
+                    {
+                        return _gamever.IsVersionCompatible;
+                    },
+                    OnBack = () =>
+                    {
+                        return false;
+                    }
+                },
+                new PageInfo
+                {
                     Control = _download,
                     NextEnabled = false,
                     BackEnabled = false,
@@ -109,7 +124,6 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                         return false;
                     },
-
                     OnBack = () =>
                     {
                         GoToPage(4);
@@ -130,11 +144,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                         _options.ApplyOptions_Click();
                         return true;
                     },
-                    OnShow = () =>
-                    {
-                        //SetColoredText(quotes[0]);
-                    },
-
                     OnBack = () =>
                     {
                         CheckHleper.CheckLML();
@@ -167,17 +176,12 @@ namespace EmadAdel.RedemptionTeam.Installer
                         //_changlog.re();
                         return true;
                     },
-                    OnShow = () =>
-                    {
-                        //SetColoredText(quotes[0]);
-                    },
-
                     OnBack = () =>
                     {
                         CheckHleper.CheckLML();
                         return false;
                     }
-                },
+                }
             };
         }
         public void GoToPage(int pageIndex)
@@ -279,7 +283,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = Urls._DownloadLink,
+                    //FileName = Urls._DownloadLink,
                     UseShellExecute = true
                 });
             }
