@@ -16,7 +16,7 @@
         Width="960" Icon="/assets/icon.ico">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="20"
+        <WindowChrome CaptionHeight="21"
                       CornerRadius="0"
                       GlassFrameThickness="0"
                       UseAeroCaptionButtons="False"/>
@@ -43,16 +43,14 @@
                 </Grid.RowDefinitions>
 
                 <Grid Grid.Column="1" Margin="20 50 20 0" Grid.Row="0">
-                    <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Visible"/>
+                    <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:names x:Name="_names" Visibility="Collapsed"/>
                     <local:legal x:Name="_legal" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:download x:Name="_download" Visibility="Collapsed"/>
                     <local:options x:Name="_options" Visibility="Collapsed"/>
                     <local:thankyou x:Name="_thankyou" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:changelog x:Name="_changlog" Margin="20 0 20 0" Visibility="Collapsed"/>
-
-
-
+                    <local:game_version x:Name="_gamever" Margin="20 50 20 0" Visibility="Visible"/>
                 </Grid>
 
                 <StackPanel Margin="0 0 30 15"
@@ -82,26 +80,23 @@
         </Grid>
 
         <TextBlock Text="×"
-                   MouseLeftButtonDown="CloseBtn"
-                   Cursor="Hand"
-                   Foreground="Red"
-                   FontSize="25"
-                   Panel.ZIndex="10"
-                   Padding="20,0,20,0"
-                   HorizontalAlignment="Right"
-                   VerticalAlignment="Top"/>
+            MouseLeftButtonDown="CloseBtn"
+            Cursor="Hand"
+            Foreground="Red"
+            FontSize="25"
+            Panel.ZIndex="10"
+            Padding="20,0,20,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"/>
 
 
         <TextBlock Text="ⓘ"
-                   Cursor="Hand"
-                   Foreground="DarkGray"
-                   FontSize="25"
-                   Panel.ZIndex="10"
-                   Padding="20,0,20,0"
-                   ToolTip="تم برمجة جميع الأدوات و تعديل المحرك بواسطة المطور عماد عادل."
-                   HorizontalAlignment="Left"
-                   VerticalAlignment="Top"/>
-
-
+            Foreground="DarkGray"
+            FontSize="25"
+            Panel.ZIndex="10"
+            Padding="20,0,20,0"
+            ToolTip="تم برمجة جميع الأدوات و تعديل المحرك بواسطة المطور عماد عادل."
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"/>
     </Grid>
 </Window>
