@@ -7,7 +7,7 @@ using System.Windows;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("RDR2 Arabic Localization Installer")]
+[assembly: AssemblyTitle("RDR2 Arabic Localization Installer - Emad Adel")]
 [assembly: AssemblyDescription("مثبت تعريب ريد ديد 2")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Emad Adel")]
