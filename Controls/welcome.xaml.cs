@@ -21,7 +21,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             else
             {
-                InstallerVersion = "مجهول";
+                InstallerVersion = "error";
             }
 
             this.DataContext = this;
