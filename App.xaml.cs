@@ -7,11 +7,13 @@ namespace EmadAdel.RedemptionTeam.Installer
     {
         private Update updater = new Update();
 
+
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            //Check for updates
+
+            // Check for updates
             bool updated = await updater.CheckAndRunUpdaterAsync();
 
             if (updated)
