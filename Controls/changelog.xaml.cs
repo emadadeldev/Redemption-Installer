@@ -34,14 +34,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         {
             try
             {
-                string content = await client.GetStringAsync(Urls._changelog);
+                string content = await client.GetStringAsync(Urls.GetChangelog());
                 ChangelogText.TextAlignment = TextAlignment.Left;
                 ChangelogText.HorizontalAlignment = HorizontalAlignment.Left;
                 ChangelogText.Foreground = Brushes.White;
                 ChangelogText.FontSize = 14;
                 ChangelogText.TextWrapping = TextWrapping.Wrap;
                 ChangelogText.Text = content;
-               
+
             }
             catch (Exception ex)
             {
