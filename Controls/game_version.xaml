@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="EmadAdel.RedemptionTeam.Installer.Controls.game_version"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:EmadAdel.RedemptionTeam.Installer.Controls"
+             mc:Ignorable="d" 
+             >
+    <Grid>
+        <StackPanel VerticalAlignment="Top">
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox Grid.Column="0"
+                 x:Name="_gameversions"
+                 SelectedIndex="0"
+                 Width="auto"
+                 Foreground="White" Grid.ColumnSpan="1">
+                            <ComboBoxItem Content="1491"/>
+                            <ComboBoxItem Content="1311"/>
+                            <ComboBoxItem Content="أكتشاف تلقائي"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Column="1"
+                            Text="نسخة اللعبة"
+                            FontSize="18"
+                            Foreground="White"
+                            VerticalAlignment="Center"
+                            Margin="0"/>
+                    </Grid>
+
+                    <TextBlock Text="أختار نسخة لعبتك للتوافق مع التعريب ⓘ"
+                      TextAlignment="Right"
+                      Foreground="Gainsboro"
+                      FontSize="14"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+        <TextBlock Text="⏳ جاري أكتشاف نسخة اللعبة..."
+                   Foreground="White" 
+                   HorizontalAlignment="Center"
+                   FontSize="18"
+                   Name="checkinfo"
+                   FlowDirection="RightToLeft"
+                   VerticalAlignment="Center"/>
+
+    </Grid>
+</UserControl>
