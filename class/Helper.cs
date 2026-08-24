@@ -11,12 +11,35 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 {
     public static class Urls
     {
-        public const string _lmlVer = "https://raw.githubusercontent.com/emadadeldev/rtea/main/lml-ver.txt";
-        public const string _InstallerVersion = "https://raw.githubusercontent.com/emadadeldev/rtea/main/installer-ver.txt";
-        public const string _LmlUpdate = "https://rtea.emadadel4-a0a.workers.dev/?lml-update";
-        public const string _DownloadLink = "https://emadadeldev.github.io/rtea/";
-        public const string _changelog = "https://raw.githubusercontent.com/emadadeldev/rtea/refs/heads/main/CHANGELOG.txt";
+        public static string GetInstallerVersion()
+        {
+            return Update.GetApi("_InstallerVersion");
+        }
 
+        public static string GetDownloadLink()
+        {
+            return Update.GetApi("_DownloadLink");
+        }
+
+        public static string GetChangelog()
+        {
+            return Update.GetApi("_changlog");
+        }
+
+        public static string GetLMLVersion()
+        {
+            return Update.GetApi("_lmlVer");
+        }
+
+        public static string GetLMLUpdate(string gamever)
+        {
+            return Update.GetGameApi(gamever, "_LmlUpdate");
+        }
+
+        public static string GetExtraFiles(string gamever)
+        {
+            return Update.GetGameApi(gamever, "extrafiles");
+        }
 
         public static void UpdaterNotify(string message)
         {
@@ -59,7 +82,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         {
             if (!File.Exists(selectedFilePath))
             {
-                Console.WriteLine("الملف المحدد غير موجود: " + selectedFilePath);
+                //Console.WriteLine("الملف المحدد غير موجود: " + selectedFilePath);
                 return;
             }
 
@@ -72,7 +95,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 File.Delete(destFile);
 
             File.Copy(selectedFilePath, destFile);
-            Console.WriteLine($"تم نسخ الملف إلى: {destFile}");
+            //Console.WriteLine($"تم نسخ الملف إلى: {destFile}");
         }
 
 
@@ -158,10 +181,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                     selectedFontSize = 71;
                     break;
                 case 1:
-                    selectedFontSize = 75;
+                    selectedFontSize = 84;
                     break;
                 case 2:
-                    selectedFontSize = 80;
+                    selectedFontSize = 92;
                     break;
                 default:
                     return;
@@ -312,11 +335,39 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "Unknown";
+        public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "1998";
     }
 
     public static class CheckHleper
     {
+
+        // Get RDR2.exe version
+        public static string GetRDR2Version()
+        {
+            string exePath = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "RDR2.exe"
+            );
+
+            if (!File.Exists(exePath))
+                return null;
+
+            FileVersionInfo versionInfo =
+                FileVersionInfo.GetVersionInfo(exePath);
+
+            string version = versionInfo.FileVersion;
+
+            if (string.IsNullOrWhiteSpace(version))
+                return null;
+
+            string[] parts = version.Split('.');
+
+            if (parts.Length >= 3)
+                return parts[2];
+
+            return version;
+        }
+
         //Check lml folder
         public static void CheckLML()
         {
@@ -333,7 +384,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 // Show thoes buttons only
 
 
-                MainWindow.MainAppWindow.GoToPage(3);
+                MainWindow.MainAppWindow.GoToPage(4);
                 MainWindow.MainAppWindow._back.Content = "خيارات";
                 MainWindow.MainAppWindow._next.Content = "إصلاح الملفات";
                 MainWindow.MainAppWindow._back.IsEnabled = true;
