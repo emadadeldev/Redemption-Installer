@@ -50,7 +50,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                await Update.FetchApiAsync();
                 remoteVersion = Urls.GetLMLVersion();
             }
             catch (Exception)
@@ -118,22 +117,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                string gameVersion = CheckHleper.GetRDR2Version();
-
-                if (string.IsNullOrWhiteSpace(gameVersion))
-                {
-                    _loadingText.Text = "تعذر اكتشاف نسخة اللعبة.";
-                    return;
-                }
-
-                // ========================
-                // 1 - LML Update
-                // ========================
-
-                _loadingText.Text = "جاري تنزيل تحديث التعريب...";
-
                 string lmlUpdateUrl =
-                    Update.GetGameApi(gameVersion, "_LmlUpdate");
+                    Api.GetGameApi(CheckHleper.GetRDR2Version(), "_LmlUpdate");
 
                 string lmlUpdatePath = Path.Combine(
                     AppDomain.CurrentDomain.BaseDirectory,
@@ -151,8 +136,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 if (!lmlResult)
                 {
-                    _loadingText.Text =
-                        "حدث خطأ أثناء تنزيل تحديث التعريب.";
+                    _loadingText.Text = "حدث خطأ أثناء تنزيل التعريب.";
 
                     MainWindow.MainAppWindow._next.IsEnabled = true;
                     MainWindow.MainAppWindow._next.Content = "تنزيل";
@@ -173,19 +157,15 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 try
                 {
-                    extraFilesUrl =
-                        Update.GetGameApi(gameVersion, "extrafiles");
+                    extraFilesUrl = Api.GetGameApi(CheckHleper.GetRDR2Version(), "extrafiles");
                 }
                 catch (KeyNotFoundException)
                 {
-                    // لا توجد ملفات إضافية لهذه النسخة
+
                 }
 
                 if (!string.IsNullOrWhiteSpace(extraFilesUrl))
                 {
-                    _loadingText.Text =
-                        "جاري تنزيل الملفات الإضافية...";
-
                     string extraFilesPath = Path.Combine(
                         AppDomain.CurrentDomain.BaseDirectory,
                         "extra.rtea"
@@ -209,17 +189,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                         return;
                     }
 
-                    _loadingText.Text =
-                        "جاري تثبيت الملفات الإضافية...";
-
                     await ExtractZip(extraFilesPath);
                 }
                 else
                 {
-                    // مفيش Extra Files، يبقى الـ LML هو التنزيل الوحيد
                     prog.Value = 100;
                 }
-
 
                 // ========================
                 // Done
@@ -229,8 +204,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 success = true;
 
-                _loadingText.Text =
-                    "تم تثبيت أحدث نسخة من التعريب.";
+                _loadingText.Text = "تم التثبيت .";
 
                 MainWindow.MainAppWindow._next.Content = "التالي";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
