@@ -5,20 +5,22 @@ namespace EmadAdel.RedemptionTeam.Installer
 {
     public partial class App : Application
     {
-        private Update updater = new Update();
-
-
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
+            await Dispatcher.InvokeAsync(() => { });
 
-            // Check for updates
-            bool updated = await updater.CheckAndRunUpdaterAsync();
+            bool isConnected = await CheckHleper.CheckForConnection();
 
-            if (updated)
+            if (isConnected)
             {
-                Urls.UpdaterNotify("تم إطلاق نسخة جديدة من المثبت!");
+                bool hasUpdate = await CheckHleper.CheckForUpdate();
+
+                if (hasUpdate)
+                {
+                    Urls.UpdaterNotify("تحديث جاهز 🎉\nتم إطلاق نسخة جديدة من المثبت، !");
+                }
             }
         }
     }
