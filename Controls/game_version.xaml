@@ -4,53 +4,67 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:EmadAdel.RedemptionTeam.Installer.Controls"
-             mc:Ignorable="d" 
-             >
+             mc:Ignorable="d">
+
     <Grid>
-        <StackPanel VerticalAlignment="Top">
-            <Border Style="{StaticResource CardStyle}">
-                <StackPanel>
+        <!-- تعريف الصفوف -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+        <Border Grid.Row="0"
+                Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                        <ComboBox Grid.Column="0"
-                 x:Name="_gameversions"
-                 SelectedIndex="0"
-                 Width="auto"
-                 Foreground="White" Grid.ColumnSpan="1">
-                            <ComboBoxItem Content="1491"/>
-                            <ComboBoxItem Content="1311"/>
-                            <ComboBoxItem Content="أكتشاف تلقائي"/>
-                        </ComboBox>
+                    <ComboBox Grid.Column="0"
+                              x:Name="_gameversions"
+                              SelectedIndex="0"
+                              Width="Auto"
+                              Foreground="White">
+                        <ComboBoxItem Content="1491"/>
+                        <ComboBoxItem Content="1311"/>
+                        <ComboBoxItem Content="اكتشاف تلقائي"/>
+                    </ComboBox>
 
-                        <TextBlock Grid.Column="1"
-                            Text="نسخة اللعبة"
-                            FontSize="18"
-                            Foreground="White"
-                            VerticalAlignment="Center"
-                            Margin="0"/>
-                    </Grid>
+                    <TextBlock Grid.Column="1"
+                               Text="نسخة اللعبة"
+                               FontSize="18"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0"/>
+                </Grid>
 
-                    <TextBlock Text="أختار نسخة لعبتك للتوافق مع التعريب ⓘ"
-                      TextAlignment="Right"
-                      Foreground="Gainsboro"
-                      FontSize="14"/>
-                </StackPanel>
-            </Border>
+                <TextBlock Text=".اختر نسخة لعبتك لتتوافق مع التعريب ⓘ"
+                           TextAlignment="Right"
+                           Foreground="Gainsboro"
+                           FontSize="14"/>
+            </StackPanel>
+        </Border>
 
-        </StackPanel>
+        <Button Grid.Row="1"
+                x:Name="_howtologBtn"
+                Click="_howtologBtn_Click"
+                Content="📝 شرح حذف أي تعريب سابق"
+                Margin="0 25 0 0"
+                Height="50"
+                Width="Auto"
+                Visibility="Visible"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
 
-        <TextBlock Text="⏳ جاري أكتشاف نسخة اللعبة..."
+        <TextBlock Grid.Row="2"
                    Foreground="White" 
                    HorizontalAlignment="Center"
                    FontSize="18"
                    Name="checkinfo"
                    FlowDirection="RightToLeft"
                    VerticalAlignment="Center"/>
-
     </Grid>
 </UserControl>
