@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Net.Http;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -20,28 +19,28 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         private async void Changelog_Loaded(object sender, System.Windows.RoutedEventArgs e)
         {
-            ChangelogText.Text = "⏳ جاري جلب سجل التحديث...";
+            if (!Api.IsDataLoaded)
+            {
+                await Api.FetchApiAsync();
+            }
+
+            ChangelogText.Text = "⏳";
             ChangelogText.Foreground = Brushes.Gray;
             ChangelogText.FontSize = 14;
             ChangelogText.TextWrapping = TextWrapping.Wrap;
             ChangelogText.TextAlignment = TextAlignment.Center;
             ChangelogText.HorizontalAlignment = HorizontalAlignment.Center;
             ChangelogText.VerticalAlignment = VerticalAlignment.Center;
-            await LoadChangelog();
-        }
+            ChangelogText.TextAlignment = TextAlignment.Left;
+            ChangelogText.HorizontalAlignment = HorizontalAlignment.Left;
+            ChangelogText.Foreground = Brushes.White;
+            ChangelogText.FontSize = 19;
+            ChangelogText.TextWrapping = TextWrapping.Wrap;
 
-        private async Task LoadChangelog()
-        {
             try
             {
                 string content = await client.GetStringAsync(Urls.GetChangelog());
-                ChangelogText.TextAlignment = TextAlignment.Left;
-                ChangelogText.HorizontalAlignment = HorizontalAlignment.Left;
-                ChangelogText.Foreground = Brushes.White;
-                ChangelogText.FontSize = 14;
-                ChangelogText.TextWrapping = TextWrapping.Wrap;
                 ChangelogText.Text = content;
-
             }
             catch (Exception ex)
             {
