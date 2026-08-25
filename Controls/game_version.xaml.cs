@@ -14,9 +14,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             CheckSelectedVersion();
         }
 
-        private void GameVersions_SelectionChanged(
-            object sender,
-            SelectionChangedEventArgs e)
+        private void GameVersions_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             CheckSelectedVersion();
         }
@@ -25,13 +23,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         {
             if (_gameversions.SelectedIndex == 0)
             {
-                checkinfo.Text = $"تم اختيار نسخة {(_gameversions.SelectedItem as ComboBoxItem)?.Content}";
                 IsVersionCompatible = true;
             }
 
             else if (_gameversions.SelectedIndex == 1)
             {
-                checkinfo.Text = $"تم اختيار نسخة {(_gameversions.SelectedItem as ComboBoxItem)?.Content}";
                 IsVersionCompatible = true;
             }
 
@@ -43,7 +39,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         private void DetectGameVersion()
         {
-            checkinfo.Text = "⏳ جاري أكتشاف نسخة اللعبة...";
+            MainWindow.MainAppWindow._next.Content = "⏳ جارِ اكتشاف...";
 
             string gameVer = CheckHleper.GetRDR2Version();
 
@@ -61,16 +57,23 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 gameVer = parts[2];
             }
 
-            if (Update.IsGameVersionSupported(gameVer))
+            if (Api.IsGameVersionSupported(gameVer))
             {
-                checkinfo.Text = "✓ تم اكتشاف نسخة متوافقة: " + gameVer;
+                MainWindow.MainAppWindow._next.Content = "التالي";
                 IsVersionCompatible = true;
             }
             else
             {
                 checkinfo.Text = "❌ نسخة غير متوافقة: " + gameVer;
+                MainWindow.MainAppWindow._next.IsEnabled = false;
                 IsVersionCompatible = false;
             }
+        }
+
+        private void _howtologBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            MainWindow.MainAppWindow.GoToPage(8);
+
         }
     }
 }
