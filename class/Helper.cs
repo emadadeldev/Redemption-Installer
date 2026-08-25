@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Xml;
 using EmadAdel.RedemptionTeam.Installer.Controls;
@@ -13,32 +14,37 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
     {
         public static string GetInstallerVersion()
         {
-            return Update.GetApi("_InstallerVersion");
+            return Api.GetApi("_InstallerVersion");
         }
 
         public static string GetDownloadLink()
         {
-            return Update.GetApi("_DownloadLink");
+            return Api.GetApi("_DownloadLink");
         }
 
         public static string GetChangelog()
         {
-            return Update.GetApi("_changlog");
+            return Api.GetApi("_changlog");
+        }
+
+        public static string GetHowTolog()
+        {
+            return Api.GetApi("_howtolog");
         }
 
         public static string GetLMLVersion()
         {
-            return Update.GetApi("_lmlVer");
+            return Api.GetApi("_lmlVer");
         }
 
         public static string GetLMLUpdate(string gamever)
         {
-            return Update.GetGameApi(gamever, "_LmlUpdate");
+            return Api.GetGameApi(gamever, "_LmlUpdate");
         }
 
         public static string GetExtraFiles(string gamever)
         {
-            return Update.GetGameApi(gamever, "extrafiles");
+            return Api.GetGameApi(gamever, "extrafiles");
         }
 
         public static void UpdaterNotify(string message)
@@ -52,11 +58,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
     public static class OptionsHelper
     {
-        private static string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
-
-        static MainWindow main = Application.Current.Windows
-               .OfType<MainWindow>()
-               .FirstOrDefault();
 
         public static void CopyFolder(string sourceDir, string destDir)
         {
@@ -323,6 +324,19 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
+
+        public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "1998";
+    }
+
+    public static class CheckHleper
+    {
+        static MainWindow main = Application.Current.Windows
+       .OfType<MainWindow>()
+       .FirstOrDefault();
+
+        private static string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
+
+
         public static void CheckGamePath()
         {
             string exePath = Path.Combine(GameFolder, "RDR2.exe");
@@ -335,11 +349,72 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static string GetProgramVersion() => Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "1998";
-    }
+        public static async Task<bool> CheckForConnection()
+        {
+            try
+            {
+                if (Api.IsDataLoaded)
+                {
+                    return true;
+                }
 
-    public static class CheckHleper
-    {
+                await Api.FetchApiAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"CheckForConnection Error: {ex.Message}");
+                return false;
+            }
+        }
+
+        public static async Task<bool> CheckForUpdate()
+        {
+            try
+            {
+                bool isConnected = await CheckForConnection();
+
+                if (!isConnected)
+                {
+                    return false;
+                }
+
+                string currentVersion = OptionsHelper.GetProgramVersion();
+                string latestVersion = Api.GetApi("_InstallerVersion");
+
+                if (string.IsNullOrWhiteSpace(latestVersion) ||
+                    latestVersion.Equals("1998", StringComparison.OrdinalIgnoreCase))
+                {
+                    return false;
+                }
+
+                bool hasUpdate = !currentVersion.Equals(
+                    latestVersion,
+                    StringComparison.OrdinalIgnoreCase);
+
+                if (hasUpdate)
+                {
+                    Debug.WriteLine($"Update available: Current={currentVersion}, Latest={latestVersion}");
+                }
+
+                return hasUpdate;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"CheckForUpdate Error: {ex.Message}");
+
+                MessageBox.Show(
+                    "حدث خطأ أثناء التحقق من التحديث\n" +
+                    "الخطأ: " + ex.Message +
+                    "\n\nقم بإرسال هذه الرسالة للمطور لمعرفة سبب المشكلة",
+                    "خطأ في التحقق من التحديث",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+
+                return false;
+            }
+        }
 
         // Get RDR2.exe version
         public static string GetRDR2Version()
