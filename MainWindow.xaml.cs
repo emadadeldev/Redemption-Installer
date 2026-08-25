@@ -41,15 +41,49 @@ namespace EmadAdel.RedemptionTeam.Installer
             // Events
             _legal._agree.Checked += _agree_Checked;
             _legal._agree.Unchecked += _disagree_Checked;
+            Api.OnFetchStarted += Api_OnFetchStarted;
+            Api.OnFetchCompleted += Api_OnFetchCompleted;
+            Api.OnFetchFailed += Api_OnFetchFailed;
 
             InitPages();
             ShowPage(currentPage);
 
             //Check Game
-            OptionsHelper.CheckGamePath();
+            CheckHleper.CheckGamePath();
 
             // NOT FIRST TIME TO START
             CheckHleper.CheckLML();
+        }
+
+        // ========================
+        // API Event Handlers
+        // ========================
+        private void Api_OnFetchStarted()
+        {
+            Dispatcher.Invoke(() =>
+            {
+                _Overlay.Visibility = Visibility.Visible;
+            });
+        }
+
+        private void Api_OnFetchCompleted()
+        {
+            Dispatcher.Invoke(() =>
+            {
+                _Overlay.Visibility = Visibility.Collapsed;
+
+            });
+        }
+
+        private void Api_OnFetchFailed(string errorMessage)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                _tipText.Text = "فشل الاتصال بالخادم." +
+                                "\nقد يكون الخادم غير متاح في منطقتك. يُنصح باستخدام VPN.";
+
+                _tipText.FontSize = 21;
+            });
         }
 
         public void InitPages()
@@ -174,6 +208,24 @@ namespace EmadAdel.RedemptionTeam.Installer
                     OnNext = () =>
                     {
                         //_changlog.re();
+                        return true;
+                    },
+                    OnBack = () =>
+                    {
+                        CheckHleper.CheckLML();
+                        return false;
+                    }
+                },
+                new PageInfo
+                {
+                    Control = _howto,
+                    NextVisible = false,
+                    BackEnabled = true,
+                    BackVisible = true,
+                    NextContent = "تطبيق",
+                    BackContent = "رجوع",
+                    OnNext = () =>
+                    {
                         return true;
                     },
                     OnBack = () =>

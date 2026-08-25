@@ -170,11 +170,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="class\Api.cs" />
     <Compile Include="Controls\changelog.xaml.cs">
       <DependentUpon>changelog.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\game_version.xaml.cs">
       <DependentUpon>game_version.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\how_to.xaml.cs">
+      <DependentUpon>how_to.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\links.xaml.cs">
       <DependentUpon>links.xaml</DependentUpon>
@@ -183,7 +187,6 @@
       <DependentUpon>thankyou.xaml</DependentUpon>
     </Compile>
     <Compile Include="class\Helper.cs" />
-    <Compile Include="class\Update.cs" />
     <Page Include="Controls\changelog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -193,6 +196,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Controls\game_version.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\how_to.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

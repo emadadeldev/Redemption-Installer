@@ -50,7 +50,8 @@
                     <local:options x:Name="_options" Visibility="Collapsed"/>
                     <local:thankyou x:Name="_thankyou" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:changelog x:Name="_changlog" Margin="20 0 20 0" Visibility="Collapsed"/>
-                    <local:game_version x:Name="_gamever" Margin="20 50 20 0" Visibility="Visible"/>
+                    <local:game_version x:Name="_gamever" Margin="20 50 20 0" Visibility="Collapsed"/>
+                    <local:how_to x:Name="_howto" Margin="0 0 0 0" Visibility="Collapsed"/>
                 </Grid>
 
                 <StackPanel Margin="0 0 30 15"
@@ -72,9 +73,9 @@
             </Grid>
         </Border>
 
-        <Grid x:Name="_Overlay" Background="Black" Visibility="Collapsed" Opacity="0.97" Panel.ZIndex="1">
+        <Grid x:Name="_Overlay" Background="Black" Visibility="Visible" Opacity="0.97" Panel.ZIndex="1">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock x:Name="_tipText" Text="انتظر لحظة..." Margin="17" Foreground="White" FontSize="40" Width="555" TextWrapping="Wrap" TextAlignment="Center" FlowDirection="RightToLeft" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock x:Name="_tipText" Text="جارِ الاتصال بالخادم..." Margin="17" Foreground="White" FontSize="40" Width="555" TextWrapping="Wrap" TextAlignment="Center" FlowDirection="RightToLeft" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <Button Content="انتقال الى صفحة التحميل" x:Name="_okBtn"  Visibility="Collapsed" Click="GoToDownloadPage" Height="50" Width="auto" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
             </StackPanel>
         </Grid>
