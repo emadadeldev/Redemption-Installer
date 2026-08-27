@@ -409,7 +409,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             {
                 // Show thoes buttons only on go topage
                 MainWindow.MainAppWindow.pages[3].DeleteVisible = true;
-                MainWindow.MainAppWindow.pages[4].BackEnabled = true;
+                MainWindow.MainAppWindow.pages[5].BackEnabled = true;
                 // Show thoes buttons only
 
 
