@@ -11,17 +11,8 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             await Dispatcher.InvokeAsync(() => { });
 
-            bool isConnected = await CheckHleper.CheckForConnection();
-
-            if (isConnected)
-            {
-                bool hasUpdate = await CheckHleper.CheckForUpdate();
-
-                if (hasUpdate)
-                {
-                    Urls.UpdaterNotify("تحديث جاهز 🎉\nتم إطلاق نسخة جديدة من المثبت، !");
-                }
-            }
+            //Check Game
+            CheckHleper.CheckGamePath();
         }
     }
 }
