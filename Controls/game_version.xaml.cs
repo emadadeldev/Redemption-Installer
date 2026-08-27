@@ -3,10 +3,10 @@ using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
-    public partial class game_version : UserControl
+    public partial class Game_version : UserControl
     {
         public bool IsVersionCompatible { get; private set; }
-        public game_version()
+        public Game_version()
         {
             InitializeComponent();
 
@@ -39,7 +39,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         private void DetectGameVersion()
         {
-            MainWindow.MainAppWindow._next.Content = "⏳ جارِ اكتشاف...";
+            MainWindow.MainAppWindow._next.Content = "جارِ اكتشاف...";
 
             string gameVer = CheckHleper.GetRDR2Version();
 
@@ -70,10 +70,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
         }
 
-        private void _howtologBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        private void HowtologBtn_Click(object sender, System.Windows.RoutedEventArgs e)
         {
             MainWindow.MainAppWindow.GoToPage(8);
+        }
 
+        private void RockstartBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            MainWindow.MainAppWindow.GoToPage(9);
         }
     }
 }

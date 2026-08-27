@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="EmadAdel.RedemptionTeam.Installer.Controls.download"
+﻿<UserControl x:Class="EmadAdel.RedemptionTeam.Installer.Controls.Download"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -16,7 +16,7 @@
                 Margin="5"
                 Height="50"
                 Width="auto"
-                Click="_more_Click"
+                Click="More_Click"
                 Visibility="Collapsed"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"/>

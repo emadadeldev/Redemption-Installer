@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="EmadAdel.RedemptionTeam.Installer.Controls.progressbar"
+﻿<UserControl x:Class="EmadAdel.RedemptionTeam.Installer.Controls.Progressbar"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -14,6 +14,7 @@
         </Grid.RowDefinitions>
 
         <ProgressBar x:Name="prog"
+            Storyboard.TargetName="Loading"
             Grid.Row="0"
             Height="auto" 
             Width="auto"

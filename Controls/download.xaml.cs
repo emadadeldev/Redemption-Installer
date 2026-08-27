@@ -12,9 +12,8 @@ using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
-    public partial class download : UserControl
+    public partial class Download : UserControl
     {
-        private string zipFilePath;
         private bool isDownloading = false;
         private bool downloadCompleted = false;
         private bool downloadFailed = false;
@@ -25,7 +24,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         public Action OnDownloading { get; set; }
         public Action<bool> OnDownloadCompleted { get; set; }
 
-        public download()
+        public Download()
         {
             InitializeComponent();
             InitializeProgressBar();
@@ -38,7 +37,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             prog.Value = 0;
         }
 
-        public async Task CheckNewVer()
+        public void CheckNewVer()
         {
             string localXmlPath = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
@@ -50,11 +49,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                remoteVersion = Urls.GetLMLVersion();
+                remoteVersion = UrlsHelper.GetLMLVersion();
             }
             catch (Exception)
             {
-                _loadingText.Text = "تعذر التحقق من توفر تحديث جديد للتعريب.";
                 downloadFailed = true;
                 return;
             }
@@ -393,7 +391,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
         }
 
-        private void _more_Click(object sender, RoutedEventArgs e)
+        private void More_Click(object sender, RoutedEventArgs e)
         {
             MainWindow.MainAppWindow.GoToPage(7);
         }

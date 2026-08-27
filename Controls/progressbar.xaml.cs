@@ -5,9 +5,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
     /// <summary>
     /// Interaction logic for progressbar.xaml
     /// </summary>
-    public partial class progressbar : UserControl
+    public partial class Progressbar : UserControl
     {
-        public progressbar()
+        public Progressbar()
         {
             InitializeComponent();
         }
