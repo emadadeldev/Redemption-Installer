@@ -140,9 +140,9 @@ namespace EmadAdel.RedemptionTeam.Installer
                     BackEnabled = false,
                     DeleteVisible = false,
                     BackContent = "رجوع",
-                    OnShow = async () =>
+                    OnShow = () =>
                     {
-                        _download.CheckNewVer();
+                        _ = _download.CheckNewVer();
                         _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
                     },
                     OnNext = () =>
@@ -162,7 +162,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnBack = () =>
                     {
-                        GoToPage(4);
+                        GoToPage(5);
                         _next.Content = "تطبيق";
                         return false;
                     }
