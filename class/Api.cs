@@ -1,16 +1,21 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
+using System.Web.Script.Serialization;
 
 namespace EmadAdel.RedemptionTeam.Installer
 {
     public static class Api
     {
+        private const string apiUrl =
+            "https://raw.githubusercontent.com/emadadeldev/rtea/refs/heads/main/api.json";
+
         // ========================
         // Events
         // ========================
+
         public static event Action OnFetchStarted;
         public static event Action OnFetchCompleted;
         public static event Action<string> OnFetchFailed;
@@ -18,107 +23,158 @@ namespace EmadAdel.RedemptionTeam.Installer
         // ========================
         // Public Properties
         // ========================
+
         public static Dictionary<string, string> ApiData { get; private set; }
-        public static List<JObject> GameData { get; private set; }
-        public static bool IsDataLoaded { get; private set; } = false;
+
+        public static List<Dictionary<string, object>> GameData { get; private set; }
+
+        public static bool IsDataLoaded { get; private set; }
+
         public static DateTime LastFetchTime { get; private set; }
 
         // ========================
-        // Fetch API Data (Once)
+        // Fetch API Data
         // ========================
+
         public static async Task FetchApiAsync(bool forceRefresh = false)
         {
-            // If data is already loaded and no force refresh, return
             if (IsDataLoaded && !forceRefresh)
-            {
                 return;
-            }
 
             try
             {
-                // Trigger event: fetching started
                 OnFetchStarted?.Invoke();
-
-                const string apiUrl =
-                    "https://raw.githubusercontent.com/emadadeldev/rtea/refs/heads/main/api.json";
 
                 using (HttpClient client = new HttpClient())
                 {
                     client.DefaultRequestHeaders.UserAgent.ParseAdd(
                         "RTEA Installer"
                     );
+
                     client.Timeout = TimeSpan.FromSeconds(30);
 
-                    string json = await client.GetStringAsync(apiUrl);
-                    JObject root = JObject.Parse(json);
+                    string json =
+                        await client.GetStringAsync(apiUrl);
+
+                    JavaScriptSerializer serializer =
+                        new JavaScriptSerializer();
+
+                    serializer.MaxJsonLength = int.MaxValue;
+
+                    Dictionary<string, object> root =
+                        serializer.Deserialize<Dictionary<string, object>>(json);
 
                     // ========================
                     // General API Data
                     // ========================
 
-                    ApiData = new Dictionary<string, string>();
+                    ApiData = new Dictionary<string, string>
+                    {
+                        ["_InstallerVersion"] =
+                            GetJsonValue(root, "_InstallerVersion"),
 
-                    ApiData["_InstallerVersion"] =
-                        root["_InstallerVersion"]?.ToString() ?? "";
+                        ["_DownloadLink"] =
+                            GetJsonValue(root, "_DownloadLink"),
 
-                    ApiData["_DownloadLink"] =
-                        root["_DownloadLink"]?.ToString() ?? "";
+                        ["_changlog"] =
+                            GetJsonValue(root, "_changlog"),
 
-                    ApiData["_changlog"] =
-                        root["_changlog"]?.ToString() ?? "";
+                        ["_howtolog"] =
+                            GetJsonValue(root, "_howtolog"),
 
-                    ApiData["_howtolog"] =
-                        root["_howtolog"]?.ToString() ?? "";
+                        ["_rockstarnote"] =
+                            GetJsonValue(root, "_rockstarnote"),
 
-                    ApiData["_lmlVer"] =
-                        root["_lmlVer"]?.ToString() ?? "";
+                        ["_lmlVer"] =
+                            GetJsonValue(root, "_lmlVer")
+                    };
 
                     // ========================
                     // Game Data
                     // ========================
 
-                    JArray games = root["game"] as JArray;
+                    object gamesObject;
 
-                    if (games == null)
+                    if (!root.TryGetValue(
+                        "game",
+                        out gamesObject
+                    ))
                     {
                         throw new Exception(
                             "game section not found in api.json."
                         );
                     }
 
-                    GameData = new List<JObject>();
+                    ArrayList games =
+                        gamesObject as ArrayList;
 
-                    foreach (JObject game in games)
+                    if (games == null)
                     {
-                        GameData.Add(game);
+                        throw new Exception(
+                            "game section is invalid."
+                        );
                     }
 
-                    // Mark as loaded
+                    GameData =
+                        new List<Dictionary<string, object>>();
+
+                    foreach (object gameObject in games)
+                    {
+                        Dictionary<string, object> game =
+                            gameObject
+                            as Dictionary<string, object>;
+
+                        if (game != null)
+                        {
+                            GameData.Add(game);
+                        }
+                    }
+
+                    // ========================
+                    // Mark as Loaded
+                    // ========================
+
                     IsDataLoaded = true;
                     LastFetchTime = DateTime.Now;
 
-                    // Trigger event: fetching completed successfully
                     OnFetchCompleted?.Invoke();
                 }
             }
             catch (Exception ex)
             {
-                // Trigger event: fetching failed
-                OnFetchFailed?.Invoke(ex.Message);
+                IsDataLoaded = false;
 
-                // If data was previously loaded, keep it
-                if (!IsDataLoaded)
-                {
-                    throw new Exception($"Failed to load API data: {ex.Message}", ex);
-                }
-                // Otherwise, just log and continue with old data
-                System.Diagnostics.Debug.WriteLine($"API refresh failed: {ex.Message}");
+                OnFetchFailed?.Invoke(ex.Message);
             }
+        }
+
+        // ========================
+        // Helper
+        // ========================
+
+        private static string GetJsonValue(
+            Dictionary<string, object> data,
+            string key
+        )
+        {
+            if (data == null)
+                return "";
+
+            object value;
+
+            if (data.TryGetValue(key, out value) &&
+                value != null)
+            {
+                return value.ToString();
+            }
+
+            return "";
         }
 
         // ========================
         // Ensure Data is Loaded
         // ========================
+
         private static void EnsureDataLoaded()
         {
             if (!IsDataLoaded || ApiData == null)
@@ -132,22 +188,29 @@ namespace EmadAdel.RedemptionTeam.Installer
         // ========================
         // Get General API Value
         // ========================
+
         public static string GetApi(string key)
         {
             EnsureDataLoaded();
 
-            if (ApiData.TryGetValue(key, out string value))
+            string value;
+
+            if (ApiData.TryGetValue(key, out value))
                 return value;
 
             throw new KeyNotFoundException(
-                $"'{key}' was not found in api.json."
+                "'" + key + "' was not found in api.json."
             );
         }
 
         // ========================
         // Get General API Value with Default
         // ========================
-        public static string GetApi(string key, string defaultValue)
+
+        public static string GetApi(
+            string key,
+            string defaultValue
+        )
         {
             try
             {
@@ -162,56 +225,95 @@ namespace EmadAdel.RedemptionTeam.Installer
         // ========================
         // Get Game API Value
         // ========================
+
         public static string GetGameApi(
             string gameVersion,
-            string key)
+            string key
+        )
         {
             EnsureDataLoaded();
 
-            foreach (JObject game in GameData)
+            if (GameData == null)
+            {
+                throw new InvalidOperationException(
+                    "Game data has not been loaded."
+                );
+            }
+
+            foreach (Dictionary<string, object> game in GameData)
             {
                 string version =
-                    game["version"]?.ToString();
+                    GetJsonValue(game, "version");
 
                 if (version == gameVersion)
                 {
-                    JObject data =
-                        game["data"] as JObject;
+                    object dataObject;
+
+                    if (!game.TryGetValue(
+                        "data",
+                        out dataObject
+                    ))
+                    {
+                        throw new KeyNotFoundException(
+                            "Data not found for game version '" +
+                            gameVersion + "'."
+                        );
+                    }
+
+                    Dictionary<string, object> data =
+                        dataObject
+                        as Dictionary<string, object>;
 
                     if (data == null)
                     {
                         throw new KeyNotFoundException(
-                            $"Data not found for game version '{gameVersion}'."
+                            "Invalid data for game version '" +
+                            gameVersion + "'."
                         );
                     }
 
-                    JToken value = data[key];
+                    object value;
 
-                    if (value != null)
+                    if (data.TryGetValue(
+                        key,
+                        out value
+                    ) &&
+                    value != null)
+                    {
                         return value.ToString();
+                    }
 
                     throw new KeyNotFoundException(
-                        $"'{key}' was not found for game version '{gameVersion}'."
+                        "'" + key +
+                        "' was not found for game version '" +
+                        gameVersion + "'."
                     );
                 }
             }
 
             throw new KeyNotFoundException(
-                $"Game version '{gameVersion}' was not found in api.json."
+                "Game version '" +
+                gameVersion +
+                "' was not found in api.json."
             );
         }
 
         // ========================
         // Get Game API Value with Default
         // ========================
+
         public static string GetGameApi(
             string gameVersion,
             string key,
-            string defaultValue)
+            string defaultValue
+        )
         {
             try
             {
-                return GetGameApi(gameVersion, key);
+                return GetGameApi(
+                    gameVersion,
+                    key
+                );
             }
             catch
             {
@@ -222,16 +324,18 @@ namespace EmadAdel.RedemptionTeam.Installer
         // ========================
         // Check Game Version
         // ========================
+
         public static bool IsGameVersionSupported(
-            string gameVersion)
+            string gameVersion
+        )
         {
             if (!IsDataLoaded || GameData == null)
                 return false;
 
-            foreach (JObject game in GameData)
+            foreach (Dictionary<string, object> game in GameData)
             {
                 string version =
-                    game["version"]?.ToString();
+                    GetJsonValue(game, "version");
 
                 if (version == gameVersion)
                     return true;
@@ -243,47 +347,62 @@ namespace EmadAdel.RedemptionTeam.Installer
         // ========================
         // Get All Supported Versions
         // ========================
+
         public static List<string> GetSupportedVersions()
         {
             if (!IsDataLoaded || GameData == null)
                 return new List<string>();
 
-            var versions = new List<string>();
-            foreach (JObject game in GameData)
+            List<string> versions =
+                new List<string>();
+
+            foreach (Dictionary<string, object> game in GameData)
             {
-                string version = game["version"]?.ToString();
+                string version =
+                    GetJsonValue(game, "version");
+
                 if (!string.IsNullOrEmpty(version))
                 {
                     versions.Add(version);
                 }
             }
+
             return versions;
         }
 
         // ========================
         // Get Game Data Object
         // ========================
-        public static JObject GetGameData(string gameVersion)
+
+        public static Dictionary<string, object> GetGameData(
+            string gameVersion
+        )
         {
             EnsureDataLoaded();
 
-            foreach (JObject game in GameData)
+            if (GameData != null)
             {
-                string version = game["version"]?.ToString();
-                if (version == gameVersion)
+                foreach (Dictionary<string, object> game in GameData)
                 {
-                    return game;
+                    string version =
+                        GetJsonValue(game, "version");
+
+                    if (version == gameVersion)
+                        return game;
                 }
             }
 
             throw new KeyNotFoundException(
-                $"Game version '{gameVersion}' was not found in api.json."
+                "Game version '" +
+                gameVersion +
+                "' was not found in api.json."
             );
         }
 
         // ========================
         // Get Latest Version Info
         // ========================
+
         public static VersionInfo GetLatestVersionInfo()
         {
             try
@@ -292,10 +411,17 @@ namespace EmadAdel.RedemptionTeam.Installer
 
                 return new VersionInfo
                 {
-                    InstallerVersion = GetApi("_InstallerVersion", ""),
-                    DownloadLink = GetApi("_DownloadLink", ""),
-                    Changelog = GetApi("_changlog", ""),
-                    LmlVersion = GetApi("_lmlVer", "")
+                    InstallerVersion =
+                        GetApi("_InstallerVersion", ""),
+
+                    DownloadLink =
+                        GetApi("_DownloadLink", ""),
+
+                    Changelog =
+                        GetApi("_changlog", ""),
+
+                    LmlVersion =
+                        GetApi("_lmlVer", "")
                 };
             }
             catch
@@ -303,50 +429,30 @@ namespace EmadAdel.RedemptionTeam.Installer
                 return null;
             }
         }
-
-        // ========================
-        // Helper Method: Get Game Info String
-        // ========================
-        public static string GetGameInfoString(string gameVersion)
-        {
-            try
-            {
-                if (!IsGameVersionSupported(gameVersion))
-                    return $"Game version '{gameVersion}' is not supported.";
-
-                JObject game = GetGameData(gameVersion);
-                string title = game["title"]?.ToString() ?? gameVersion;
-                string description = game["description"]?.ToString() ?? "";
-
-                return $"Game: {title}\nDescription: {description}";
-            }
-            catch
-            {
-                return $"Game version '{gameVersion}' not found.";
-            }
-        }
-
-        // ========================
-        // Reset Data (for testing)
-        // ========================
-        public static void ResetData()
-        {
-            ApiData = null;
-            GameData = null;
-            IsDataLoaded = false;
-            LastFetchTime = DateTime.MinValue;
-        }
     }
+
+    // ========================
+    // Version Info
+    // ========================
 
     public class VersionInfo
     {
         public string InstallerVersion { get; set; }
+
         public string DownloadLink { get; set; }
+
         public string Changelog { get; set; }
+
         public string LmlVersion { get; set; }
 
-        public bool IsValid =>
-            !string.IsNullOrEmpty(InstallerVersion) &&
-            !string.IsNullOrEmpty(DownloadLink);
+        public bool IsValid
+        {
+            get
+            {
+                return
+                    !string.IsNullOrEmpty(InstallerVersion) &&
+                    !string.IsNullOrEmpty(DownloadLink);
+            }
+        }
     }
 }
