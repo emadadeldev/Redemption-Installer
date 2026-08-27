@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
@@ -10,7 +9,7 @@ using EmadAdel.RedemptionTeam.Installer.Controls;
 
 namespace EmadAdel.RedemptionTeam.Installer.Helpers
 {
-    public static class Urls
+    public static class UrlsHelper
     {
         public static string GetInstallerVersion()
         {
@@ -32,6 +31,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             return Api.GetApi("_howtolog");
         }
 
+        public static string GetRockstarNote()
+        {
+            return Api.GetApi("_rockstarnote");
+        }
+
         public static string GetLMLVersion()
         {
             return Api.GetApi("_lmlVer");
@@ -45,14 +49,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         public static string GetExtraFiles(string gamever)
         {
             return Api.GetGameApi(gamever, "extrafiles");
-        }
-
-        public static void UpdaterNotify(string message)
-        {
-            MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
-            MainWindow.MainAppWindow._okBtn.Visibility = Visibility.Visible;
-            MainWindow.MainAppWindow._tipText.Text = message;
-            MainWindow.MainAppWindow._tipText.FontSize = 20;
         }
     }
 
@@ -330,12 +326,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
     public static class CheckHleper
     {
-        static MainWindow main = Application.Current.Windows
-       .OfType<MainWindow>()
-       .FirstOrDefault();
-
         private static string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
-
 
         public static void CheckGamePath()
         {
@@ -343,75 +334,38 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
 
             if (!File.Exists(exePath))
             {
-                main._Overlay.Visibility = Visibility.Visible;
-                main._tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
+                MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
+                MainWindow.MainAppWindow._tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
                 return;
             }
         }
 
-        public static async Task<bool> CheckForConnection()
-        {
-            try
-            {
-                if (Api.IsDataLoaded)
-                {
-                    return true;
-                }
-
-                await Api.FetchApiAsync();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"CheckForConnection Error: {ex.Message}");
-                return false;
-            }
-        }
-
+        //Check for installer update
         public static async Task<bool> CheckForUpdate()
         {
             try
             {
-                bool isConnected = await CheckForConnection();
-
-                if (!isConnected)
+                //if data not loaded
+                if (!Api.IsDataLoaded)
                 {
-                    return false;
+                    //Fetch Data
+                    await Api.FetchApiAsync();
                 }
 
                 string currentVersion = OptionsHelper.GetProgramVersion();
                 string latestVersion = Api.GetApi("_InstallerVersion");
 
-                if (string.IsNullOrWhiteSpace(latestVersion) ||
-                    latestVersion.Equals("1998", StringComparison.OrdinalIgnoreCase))
+                if (string.IsNullOrWhiteSpace(latestVersion) || latestVersion.Equals("1998", StringComparison.OrdinalIgnoreCase))
                 {
                     return false;
                 }
 
-                bool hasUpdate = !currentVersion.Equals(
-                    latestVersion,
-                    StringComparison.OrdinalIgnoreCase);
-
-                if (hasUpdate)
-                {
-                    Debug.WriteLine($"Update available: Current={currentVersion}, Latest={latestVersion}");
-                }
+                bool hasUpdate = !currentVersion.Equals(latestVersion, StringComparison.OrdinalIgnoreCase);
 
                 return hasUpdate;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Debug.WriteLine($"CheckForUpdate Error: {ex.Message}");
-
-                MessageBox.Show(
-                    "حدث خطأ أثناء التحقق من التحديث\n" +
-                    "الخطأ: " + ex.Message +
-                    "\n\nقم بإرسال هذه الرسالة للمطور لمعرفة سبب المشكلة",
-                    "خطأ في التحقق من التحديث",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error
-                );
-
                 return false;
             }
         }
@@ -503,6 +457,17 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
 
             if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
+        }
+    }
+
+    public static class UIHelper
+    {
+        public static void UpdaterNotify(string message)
+        {
+            MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
+            MainWindow.MainAppWindow._okBtn.Visibility = Visibility.Visible;
+            MainWindow.MainAppWindow._tipText.Text = message;
+            MainWindow.MainAppWindow._tipText.FontSize = 18;
         }
     }
 }
