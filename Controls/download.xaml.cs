@@ -37,8 +37,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             prog.Value = 0;
         }
 
-        public void CheckNewVer()
+        public async Task CheckNewVer()
         {
+
+            if (!Api.IsDataLoaded)
+            {
+                await Api.FetchApiAsync();
+            }
+
             string localXmlPath = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
                 "lml/RTEA/Subtitles/install.xml"
@@ -49,7 +55,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                remoteVersion = UrlsHelper.GetLMLVersion();
+                remoteVersion = Api.GetApi("_lmlVer");
             }
             catch (Exception)
             {
