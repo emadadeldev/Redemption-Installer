@@ -6,6 +6,38 @@
 
     <Application.Resources>
 
+        <!--Fade loop-->
+        <Storyboard x:Key="Loop1" RepeatBehavior="Forever">
+            <!-- Fade Out -->
+            <DoubleAnimation
+            Storyboard.TargetProperty="Opacity"
+            From="0.1" To="1.0"
+            Duration="0:0:01" />
+            <!-- Fade In -->
+            <DoubleAnimation
+            Storyboard.TargetProperty="Opacity"
+            From="1.0" To="0.0"
+            Duration="0:0:1"
+            BeginTime="0:0:08" />
+        </Storyboard>
+        <!--Fade loop-->
+
+        <!--Loading loop-->
+        <Storyboard x:Key="Loop2" RepeatBehavior="Forever">
+            <!-- Fade Out -->
+            <DoubleAnimation
+            Storyboard.TargetProperty="Opacity"
+            From="0.1" To="1.0"
+            Duration="0:0:01" />
+            <!-- Fade In -->
+            <DoubleAnimation
+            Storyboard.TargetProperty="Opacity"
+            From="1.0" To="0.0"
+            Duration="0:0:1"
+            BeginTime="0:0:03" />
+        </Storyboard>
+        <!--Loading loop-->
+
         <!--TextBlock Fade-In Base-->
         <Style x:Key="FadeTextBlock" TargetType="TextBlock">
             <Setter Property="Opacity" Value="0"/>
@@ -327,24 +359,17 @@
             <Setter Property="Padding" Value="16"/>
             <Setter Property="Margin" Value="5 0 0 5"/>
             <Setter Property="Background" Value="Black"/>
-            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
-            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="DarkRed"/>
+            <Setter Property="BorderThickness" Value="1.3"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
-
-            <!-- Hover Animation -->
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="BorderBrush" Value="Red"/>
-                </Trigger>
-            </Style.Triggers>
         </Style>
 
         <!--icon-->
         <Style x:Key="icon" TargetType="Border">
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Background" Value="Black"/>
-            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
-            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="DarkRed"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
 
             <!-- Hover Animation -->
@@ -397,6 +422,11 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource Loop2}" />
+                </EventTrigger>
+            </Style.Triggers>
         </Style>
         <!--ProgressBar-->
 
