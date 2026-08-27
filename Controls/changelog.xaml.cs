@@ -34,17 +34,16 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             ChangelogText.TextAlignment = TextAlignment.Left;
             ChangelogText.HorizontalAlignment = HorizontalAlignment.Left;
             ChangelogText.Foreground = Brushes.White;
-            ChangelogText.FontSize = 19;
             ChangelogText.TextWrapping = TextWrapping.Wrap;
 
             try
             {
-                string content = await client.GetStringAsync(Urls.GetChangelog());
+                string content = await client.GetStringAsync(UrlsHelper.GetChangelog());
                 ChangelogText.Text = content;
             }
             catch (Exception ex)
             {
-                ChangelogText.Text = "❌ فشل تحميل سجل التحديث\n" + ex.Message;
+                ChangelogText.Text = "❌ " + ex.Message;
                 ChangelogText.Foreground = Brushes.Red;
             }
         }
