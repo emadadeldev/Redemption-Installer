@@ -39,17 +39,14 @@ namespace EmadAdel.RedemptionTeam.Installer
             MainAppWindow = this;
 
             // Events
-            _legal._agree.Checked += _agree_Checked;
-            _legal._agree.Unchecked += _disagree_Checked;
+            _legal._agree.Checked += Agree_Checked;
+            _legal._agree.Unchecked += Disagree_Checked;
             Api.OnFetchStarted += Api_OnFetchStarted;
             Api.OnFetchCompleted += Api_OnFetchCompleted;
             Api.OnFetchFailed += Api_OnFetchFailed;
 
             InitPages();
             ShowPage(currentPage);
-
-            //Check Game
-            CheckHleper.CheckGamePath();
 
             // NOT FIRST TIME TO START
             CheckHleper.CheckLML();
@@ -63,29 +60,34 @@ namespace EmadAdel.RedemptionTeam.Installer
             Dispatcher.Invoke(() =>
             {
                 _Overlay.Visibility = Visibility.Visible;
+
             });
         }
-
         private void Api_OnFetchCompleted()
         {
-            Dispatcher.Invoke(() =>
+            Dispatcher.Invoke(async () =>
             {
-                _Overlay.Visibility = Visibility.Collapsed;
+                bool hasUpdate = await CheckHleper.CheckForUpdate();
 
+                if (hasUpdate)
+                {
+                    UIHelper.UpdaterNotify("تحديث جاهز 🎉\nتم إطلاق نسخة جديدة من المثبت");
+                }
+                else
+                {
+                    MainAppWindow._Overlay.Visibility = Visibility.Collapsed;
+                }
             });
         }
-
         private void Api_OnFetchFailed(string errorMessage)
         {
             Dispatcher.Invoke(() =>
             {
-                _tipText.Text = "فشل الاتصال بالخادم." +
-                                "\nقد يكون الخادم غير متاح في منطقتك. يُنصح باستخدام VPN.";
-
-                _tipText.FontSize = 21;
+                _tipText.Text =
+                    "فشل تحميل بيانات الخادم:\n\n" +
+                    errorMessage;
             });
         }
-
         public void InitPages()
         {
             pages = new List<PageInfo>
@@ -128,7 +130,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     },
                     OnBack = () =>
                     {
-                        return false;
+                        return true;
                     }
                 },
                 new PageInfo
@@ -140,7 +142,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     BackContent = "رجوع",
                     OnShow = async () =>
                     {
-                        await _download.CheckNewVer();
+                        _download.CheckNewVer();
                         _next.IsEnabled = !_download.DownloadCompleted && !_download.IsDownloading;
                     },
                     OnNext = () =>
@@ -231,7 +233,25 @@ namespace EmadAdel.RedemptionTeam.Installer
                     OnBack = () =>
                     {
                         CheckHleper.CheckLML();
-                        return false;
+                        return true;
+                    }
+                },
+                new PageInfo
+                {
+                    Control = _rockstarNote,
+                    NextVisible = false,
+                    BackEnabled = true,
+                    BackVisible = true,
+                    NextContent = "تطبيق",
+                    BackContent = "رجوع",
+                    OnNext = () =>
+                    {
+                        return true;
+                    },
+                    OnBack = () =>
+                    {
+                        CheckHleper.CheckLML();
+                        return true;
                     }
                 }
             };
@@ -276,7 +296,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             p.OnShow?.Invoke();
         }
-        private void _next_Click(object sender, RoutedEventArgs e)
+        private void Next_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
 
@@ -285,7 +305,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (currentPage < pages.Count - 1)
                 GoToPage(currentPage + 1);
         }
-        private void _back_Click(object sender, RoutedEventArgs e)
+        private void Back_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
 
@@ -297,12 +317,12 @@ namespace EmadAdel.RedemptionTeam.Installer
                 ShowPage(previousPage);
             }
         }
-        private void _repair_Click(object sender, RoutedEventArgs e)
+        private void Repair_Click(object sender, RoutedEventArgs e)
         {
             var page = pages[currentPage];
             page.OnRepair?.Invoke();
         }
-        private void _delete_Click(object sender, RoutedEventArgs e)
+        private void Delete_Click(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show(
                             "هل تريد حذف التعريب؟",
@@ -315,8 +335,8 @@ namespace EmadAdel.RedemptionTeam.Installer
             }
         }
         private void LegalCheck() => _next.IsEnabled = _legal._agree.IsChecked == true;
-        private void _agree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
-        private void _disagree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
+        private void Agree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
+        private void Disagree_Checked(object sender, RoutedEventArgs e) => LegalCheck();
         private void CloseBtn(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show(
@@ -328,20 +348,19 @@ namespace EmadAdel.RedemptionTeam.Installer
                 Close();
             }
         }
-
         private void GoToDownloadPage(object sender, RoutedEventArgs e)
         {
             try
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    //FileName = Urls._DownloadLink,
+                    FileName = Api.GetApi("_DownloadLink"),
                     UseShellExecute = true
                 });
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("فشل فتح صفحة التحميل:\n" + ex.Message);
+                Debug.WriteLine(ex.Message);
             }
         }
     }
