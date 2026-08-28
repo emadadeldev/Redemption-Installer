@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Xml;
-using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
@@ -107,7 +106,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             isDownloading = true;
 
-            _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
+            _loadingText.Text =
+                "جاري تنزيل أحدث نسخة من التعريب...";
+
             _loadingText.FontSize = 15;
 
             prog.Value = 0;
@@ -120,62 +121,125 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                string lmlUpdateUrl =
-                    Api.GetGameApi(CheckHleper.GetRDR2Version(), "_LmlUpdate");
+                // =====================================================
+                // النسخة التي اختارها المستخدم
+                // =====================================================
 
-                string lmlUpdatePath = Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "update.rtea"
+                string selectedGameVersion =
+                    Api.SelectedGameVersion;
+
+                if (string.IsNullOrWhiteSpace(selectedGameVersion))
+                {
+                    throw new Exception(
+                        "لم يتم تحديد نسخة اللعبة."
+                    );
+                }
+
+                // =====================================================
+                // Debug
+                // =====================================================
+
+                MessageBox.Show(
+                    $"النسخة التي سيتم التحميل منها:\n\n" +
+                    $"[{selectedGameVersion}]",
+                    "Download Version",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information
                 );
+
+                // =====================================================
+                // 1 - LML Update
+                // =====================================================
+
+                string lmlUpdateUrl =
+                    Api.GetGameApi(
+                        selectedGameVersion,
+                        "_LmlUpdate"
+                    );
+
+                string lmlUpdatePath =
+                    Path.Combine(
+                        AppDomain.CurrentDomain.BaseDirectory,
+                        "update.rtea"
+                    );
 
                 prog.Value = 0;
 
-                bool lmlResult = await DownloadFileAsync(
-                    lmlUpdateUrl,
-                    lmlUpdatePath,
-                    0,
-                    50
-                );
+                bool lmlResult =
+                    await DownloadFileAsync(
+                        lmlUpdateUrl,
+                        lmlUpdatePath,
+                        0,
+                        50
+                    );
 
                 if (!lmlResult)
                 {
-                    _loadingText.Text = "حدث خطأ أثناء تنزيل التعريب.";
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
+                    _loadingText.Text =
+                        "حدث خطأ أثناء تنزيل التعريب.";
+
+                    MainWindow.MainAppWindow._next.IsEnabled =
+                        true;
+
+                    MainWindow.MainAppWindow._next.Content =
+                        "تنزيل";
+
                     return;
                 }
 
                 await ExtractZip(lmlUpdatePath);
 
-                // ========================
+                // =====================================================
                 // 2 - Extra Files
-                // ========================
+                // =====================================================
 
                 string extraFilesUrl = null;
 
                 try
                 {
-                    extraFilesUrl = Api.GetGameApi(CheckHleper.GetRDR2Version(), "extrafiles");
+                    extraFilesUrl =
+                        Api.GetGameApi(
+                            selectedGameVersion,
+                            "extrafiles"
+                        );
                 }
                 catch (KeyNotFoundException)
                 {
-
+                    // النسخة لا تحتوي على extrafiles
+                    extraFilesUrl = null;
                 }
+
+                // =====================================================
+                // إذا كان للنسخة Extra
+                // =====================================================
 
                 if (!string.IsNullOrWhiteSpace(extraFilesUrl))
                 {
-                    string extraFilesPath = Path.Combine(
-                        AppDomain.CurrentDomain.BaseDirectory,
-                        "extra.rtea"
-                    );
+                    string extraFilesPath =
+                        Path.Combine(
+                            AppDomain.CurrentDomain.BaseDirectory,
+                            "extra.rtea"
+                        );
 
-                    bool extraResult = await DownloadFileAsync(extraFilesUrl, extraFilesPath, 50, 100);
+                    bool extraResult =
+                        await DownloadFileAsync(
+                            extraFilesUrl,
+                            extraFilesPath,
+                            50,
+                            100
+                        );
 
                     if (!extraResult)
                     {
-                        _loadingText.Text = "حدث خطأ أثناء تنزيل الملفات الإضافية.";
-                        MainWindow.MainAppWindow._next.IsEnabled = true;
-                        MainWindow.MainAppWindow._next.Content = "تنزيل";
+                        _loadingText.Text =
+                            "حدث خطأ أثناء تنزيل الملفات الإضافية.";
+
+                        MainWindow.MainAppWindow._next.IsEnabled =
+                            true;
+
+                        MainWindow.MainAppWindow._next.Content =
+                            "تنزيل";
+
                         return;
                     }
 
@@ -183,32 +247,44 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
                 else
                 {
+                    // النسخة لا تحتوي على Extra
                     prog.Value = 100;
                 }
 
-                // ========================
+                // =====================================================
                 // Done
-                // ========================
+                // =====================================================
 
                 prog.Value = 100;
 
                 success = true;
 
-                _loadingText.Text = "تم التثبيت .";
+                _loadingText.Text =
+                    $"تم التثبيت بنجاح.\nنسخة التعريب: {selectedGameVersion}";
 
-                MainWindow.MainAppWindow._next.Content = "التالي";
-                MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow._next.Content =
+                    "التالي";
+
+                MainWindow.MainAppWindow._next.IsEnabled =
+                    true;
+
                 MainWindow.MainAppWindow.GoToPage(5);
             }
             catch (Exception ex)
             {
-                _loadingText.Text = $"Error during download or extraction: {ex.Message}";
-                MainWindow.MainAppWindow._next.IsEnabled = true;
-                MainWindow.MainAppWindow._next.Content = "تنزيل";
+                _loadingText.Text =
+                    $"حدث خطأ أثناء التنزيل أو التثبيت:\n{ex.Message}";
+
+                MainWindow.MainAppWindow._next.IsEnabled =
+                    true;
+
+                MainWindow.MainAppWindow._next.Content =
+                    "تنزيل";
             }
             finally
             {
                 isDownloading = false;
+
                 OnDownloadCompleted?.Invoke(success);
             }
         }
