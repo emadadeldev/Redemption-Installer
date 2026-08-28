@@ -84,7 +84,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             Dispatcher.Invoke(() =>
             {
                 _tipText.Text =
-                    "فشل تحميل بيانات الخادم:\n\n" +
+                    "فشل الأتصال بالخادم!\n" +
                     errorMessage;
             });
         }
@@ -138,7 +138,6 @@ namespace EmadAdel.RedemptionTeam.Installer
                     Control = _download,
                     NextEnabled = false,
                     BackEnabled = false,
-                    DeleteVisible = false,
                     BackContent = "رجوع",
                     OnShow = () =>
                     {
