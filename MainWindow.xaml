@@ -56,7 +56,7 @@
 
                 </Grid>
 
-                <StackPanel Margin="0 0 30 15"
+                <StackPanel Margin="0 0 25 5"
                             Orientation="Horizontal"
                             Grid.Row="1"
                             Grid.Column="1"
