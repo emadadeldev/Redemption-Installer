@@ -14,9 +14,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
         public Game_version()
         {
             InitializeComponent();
-
             _gameversions.SelectionChanged += GameVersions_SelectionChanged;
-
             Loaded += Game_version_Loaded;
         }
 
@@ -25,9 +23,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             await DetectGameVersion();
         }
 
-        private async void GameVersions_SelectionChanged(
-            object sender,
-            SelectionChangedEventArgs e)
+        private async void GameVersions_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             await DetectGameVersion();
         }
@@ -38,20 +34,26 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 await Api.FetchApiAsync();
 
+                // =========================
+                // نسخة اللعبة الحقيقية
+                // =========================
+
                 string gameVer = CheckHleper.GetRDR2Version();
 
                 if (string.IsNullOrWhiteSpace(gameVer))
                 {
+                    Api.SelectedGameVersion = null;
                     checkinfo.Text = "❌ تعذر اكتشاف نسخة اللعبة.";
                     checkinfo.Foreground = Brushes.Red;
                     IsVersionCompatible = false;
                     return;
                 }
 
-                string selectedValue =
-                    (_gameversions.SelectedItem as ComboBoxItem)
-                    ?.Tag
-                    ?.ToString();
+                // =========================
+                // اختيار المستخدم
+                // =========================
+
+                string selectedValue = (_gameversions.SelectedItem as ComboBoxItem)?.Tag?.ToString();
 
                 if (string.IsNullOrWhiteSpace(selectedValue))
                 {
@@ -59,21 +61,31 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     return;
                 }
 
+                selectedValue = selectedValue.Trim();
+
+                gameVer = gameVer.Trim();
+
                 // =========================
-                // الكشف التلقائي
+                // AUTO
                 // =========================
-                if (selectedValue == "auto")
+
+                if (string.Equals(selectedValue, "auto", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (Api.IsGameVersionSupported(gameVer))
+                    Api.SelectedGameVersion = gameVer;
+
+                    bool exists = Api.IsGameVersionSupported(gameVer);
+
+                    if (exists)
                     {
                         IsVersionCompatible = true;
-                        checkinfo.Text = $"✅ النسخة متوافقة: {gameVer}";
-                        checkinfo.Foreground = Brushes.White;
+                        //checkinfo.Text = $"✅ النسخة المتوافقة: {gameVer}\n" + $"API: {gameVer}";
+                        checkinfo.Foreground =
+                            Brushes.White;
                     }
                     else
                     {
                         IsVersionCompatible = false;
-                        checkinfo.Text = $"❌ نسخة غير متوافقة: {gameVer}";
+                        checkinfo.Text = $"نسخة اللعبة غير مدعومة {gameVer}";
                         checkinfo.Foreground = Brushes.Yellow;
                     }
 
@@ -81,53 +93,63 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
 
                 // =========================
-                // نسخة محددة يدويًا
+                // اختيار نسخة محددة
                 // =========================
-                if (!string.Equals(
-                    gameVer.Trim(),
-                    selectedValue.Trim(),
-                    StringComparison.OrdinalIgnoreCase))
+
+                bool selectedExists =
+                    Api.IsGameVersionSupported(selectedValue);
+
+                if (!selectedExists)
                 {
+                    // النسخة التي اختارها المستخدم
+                    // غير موجودة في API
+
+                    Api.SelectedGameVersion = null;
+
                     IsVersionCompatible = false;
-                    checkinfo.Text = $"نسخة لعبتك: {gameVer}\n" + "يرجى اختيار (النسخ السابقة) أو (اكتشاف تلقائي)";
+
                     checkinfo.Foreground = Brushes.Yellow;
+
                     return;
                 }
 
                 // =========================
-                // النسخة مطابقة ومدعومة
+                // النسخة موجودة في API
                 // =========================
-                if (Api.IsGameVersionSupported(gameVer))
+
+                Api.SelectedGameVersion = selectedValue;
+
+                IsVersionCompatible = true;
+
+                if (string.Equals(
+                    gameVer,
+                    selectedValue,
+                    StringComparison.OrdinalIgnoreCase))
                 {
-                    IsVersionCompatible = true;
-                    checkinfo.Text = $"✅ النسخة متوافقة: {gameVer}";
-                    checkinfo.Foreground = Brushes.White;
+                    checkinfo.Text = $"✅ النسخة متوافقة: {selectedValue}\n" + $"API: {selectedValue}";
                 }
                 else
                 {
-                    IsVersionCompatible = false;
-                    checkinfo.Text = $"❌ نسخة غير متوافقة: {gameVer}";
-                    checkinfo.Foreground = Brushes.Yellow;
+                    checkinfo.Text = $"نسخة لعبتك الفعلية: {gameVer}\n" + $"سيتم تحميل API الخاصة بـ: {selectedValue}";
                 }
+
+                checkinfo.Foreground = Brushes.White;
             }
             catch (Exception ex)
             {
+                Api.SelectedGameVersion = null;
                 IsVersionCompatible = false;
-                checkinfo.Text = $"❌ حدث خطأ أثناء التحقق من النسخة.\n{ex.Message}";
+                checkinfo.Text = $"❌ حدث خطأ أثناء التحقق من النسخة.\n" + $"{ex.Message}";
                 checkinfo.Foreground = Brushes.Yellow;
             }
         }
 
-        private void HowtologBtn_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void HowtologBtn_Click(object sender, RoutedEventArgs e)
         {
             MainWindow.MainAppWindow.GoToPage(8);
         }
 
-        private void RockstartBtn_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void RockstartBtn_Click(object sender, RoutedEventArgs e)
         {
             MainWindow.MainAppWindow.GoToPage(9);
         }
