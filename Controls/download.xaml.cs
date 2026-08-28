@@ -68,8 +68,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     XmlDocument xmlDoc = new XmlDocument();
                     xmlDoc.Load(localXmlPath);
 
-                    XmlNode versionNode =
-                        xmlDoc.SelectSingleNode("//EasyInstall/Version");
+                    XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
 
                     if (versionNode != null)
                         currentVersion = versionNode.InnerText.Trim();
@@ -82,9 +81,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             if (currentVersion == remoteVersion)
             {
-                _loadingText.Text =
-                    $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب v{currentVersion}";
-
+                _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب v{currentVersion}";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
             }
             else
@@ -106,10 +103,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             isDownloading = true;
 
-            _loadingText.Text =
-                "جاري تنزيل أحدث نسخة من التعريب...";
+            _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
 
-            _loadingText.FontSize = 15;
+            _loadingText.FontSize = 16;
 
             prog.Value = 0;
             prog.Visibility = Visibility.Visible;
@@ -121,31 +117,24 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             try
             {
-                // =====================================================
-                // النسخة التي اختارها المستخدم
-                // =====================================================
-
-                string selectedGameVersion =
-                    Api.SelectedGameVersion;
+                string selectedGameVersion = Api.SelectedGameVersion;
 
                 if (string.IsNullOrWhiteSpace(selectedGameVersion))
                 {
-                    throw new Exception(
-                        "لم يتم تحديد نسخة اللعبة."
-                    );
+                    throw new Exception("لم يتم تحديد نسخة اللعبة.");
                 }
 
                 // =====================================================
                 // Debug
                 // =====================================================
 
-                MessageBox.Show(
-                    $"النسخة التي سيتم التحميل منها:\n\n" +
-                    $"[{selectedGameVersion}]",
-                    "Download Version",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information
-                );
+                //MessageBox.Show(
+                //$"النسخة التي سيتم التحميل منها:\n\n" +
+                //$"[{selectedGameVersion}]",
+                //"Download Version",
+                //MessageBoxButton.OK,
+                //MessageBoxImage.Information
+                //);
 
                 // =====================================================
                 // 1 - LML Update
@@ -175,15 +164,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 if (!lmlResult)
                 {
-                    _loadingText.Text =
-                        "حدث خطأ أثناء تنزيل التعريب.";
-
-                    MainWindow.MainAppWindow._next.IsEnabled =
-                        true;
-
-                    MainWindow.MainAppWindow._next.Content =
-                        "تنزيل";
-
+                    _loadingText.Text = "حدث خطأ أثناء تنزيل التعريب.";
+                    MainWindow.MainAppWindow._next.IsEnabled = true;
+                    MainWindow.MainAppWindow._next.Content = "تنزيل";
                     return;
                 }
 
@@ -231,15 +214,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                     if (!extraResult)
                     {
-                        _loadingText.Text =
-                            "حدث خطأ أثناء تنزيل الملفات الإضافية.";
-
-                        MainWindow.MainAppWindow._next.IsEnabled =
-                            true;
-
-                        MainWindow.MainAppWindow._next.Content =
-                            "تنزيل";
-
+                        _loadingText.Text = "حدث خطأ أثناء تنزيل الملفات الإضافية.";
+                        MainWindow.MainAppWindow._next.IsEnabled = true;
+                        MainWindow.MainAppWindow._next.Content = "تنزيل";
                         return;
                     }
 
@@ -247,7 +224,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
                 else
                 {
-                    // النسخة لا تحتوي على Extra
                     prog.Value = 100;
                 }
 
@@ -259,32 +235,20 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 success = true;
 
-                _loadingText.Text =
-                    $"تم التثبيت بنجاح.\nنسخة التعريب: {selectedGameVersion}";
-
-                MainWindow.MainAppWindow._next.Content =
-                    "التالي";
-
-                MainWindow.MainAppWindow._next.IsEnabled =
-                    true;
-
+                //_loadingText.Text = $"تم التثبيت بنجاح.\nنسخة التعريب: {selectedGameVersion}";
+                MainWindow.MainAppWindow._next.Content = "التالي";
+                MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow.GoToPage(5);
             }
             catch (Exception ex)
             {
-                _loadingText.Text =
-                    $"حدث خطأ أثناء التنزيل أو التثبيت:\n{ex.Message}";
-
-                MainWindow.MainAppWindow._next.IsEnabled =
-                    true;
-
-                MainWindow.MainAppWindow._next.Content =
-                    "تنزيل";
+                _loadingText.Text = $"حدث خطأ أثناء التنزيل أو التثبيت:\n{ex.Message}";
+                MainWindow.MainAppWindow._next.IsEnabled = true;
+                MainWindow.MainAppWindow._next.Content = "تنزيل";
             }
             finally
             {
                 isDownloading = false;
-
                 OnDownloadCompleted?.Invoke(success);
             }
         }
