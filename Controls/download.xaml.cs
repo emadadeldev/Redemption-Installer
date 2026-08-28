@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
@@ -141,17 +140,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 if (!lmlResult)
                 {
                     _loadingText.Text = "حدث خطأ أثناء تنزيل التعريب.";
-
                     MainWindow.MainAppWindow._next.IsEnabled = true;
                     MainWindow.MainAppWindow._next.Content = "تنزيل";
-
                     return;
                 }
 
-                _loadingText.Text = "جاري تثبيت تحديث التعريب...";
-
                 await ExtractZip(lmlUpdatePath);
-
 
                 // ========================
                 // 2 - Extra Files
@@ -175,21 +169,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                         "extra.rtea"
                     );
 
-                    bool extraResult = await DownloadFileAsync(
-                        extraFilesUrl,
-                        extraFilesPath,
-                        50,
-                        100
-                    );
+                    bool extraResult = await DownloadFileAsync(extraFilesUrl, extraFilesPath, 50, 100);
 
                     if (!extraResult)
                     {
-                        _loadingText.Text =
-                            "حدث خطأ أثناء تنزيل الملفات الإضافية.";
-
+                        _loadingText.Text = "حدث خطأ أثناء تنزيل الملفات الإضافية.";
                         MainWindow.MainAppWindow._next.IsEnabled = true;
                         MainWindow.MainAppWindow._next.Content = "تنزيل";
-
                         return;
                     }
 
@@ -212,18 +198,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 MainWindow.MainAppWindow._next.Content = "التالي";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
-
                 MainWindow.MainAppWindow.GoToPage(5);
             }
             catch (Exception ex)
             {
-                Debug.WriteLine(
-                    $"Error during download or extraction: {ex.Message}"
-                );
-
-                _loadingText.Text =
-                    "حدث خطأ أثناء التثبيت.";
-
+                _loadingText.Text = $"Error during download or extraction: {ex.Message}";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow._next.Content = "تنزيل";
             }
@@ -264,8 +243,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                             new FileStream(
                                 destination,
                                 FileMode.Create,
-                                FileAccess.Write,
-                                FileShare.None))
+                                FileAccess.ReadWrite,
+                                FileShare.ReadWrite))
                         {
                             int bytesRead;
 
@@ -303,7 +282,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                             }
                         }
 
-                        // تأكيد الوصول لنهاية المرحلة
                         Dispatcher.Invoke(() =>
                         {
                             prog.Value = progressEnd;
@@ -315,20 +293,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             catch (Exception ex)
             {
-                Debug.WriteLine(
-                    $"Download failed: {ex.Message}"
-                );
-
+                _loadingText.Text = $"حدث خطأ أثناء تنزيل التعريب.\n{ex.Message}";
                 return false;
             }
         }
 
         private async Task ExtractZip(string zipPath)
         {
-            string destDir =
-                Path.GetFullPath(
-                    AppDomain.CurrentDomain.BaseDirectory
-                );
+            string destDir = Path.GetFullPath(AppDomain.CurrentDomain.BaseDirectory);
 
             try
             {
@@ -386,13 +358,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             catch (Exception ex)
             {
-                //if (File.Exists(zipPath))
-                //  File.Delete(zipPath);
-
-                Debug.WriteLine(
-                    $"Error extracting zip: {ex.Message}"
-                );
-
+                _loadingText.Text = $"Error extracting zip: {ex.Message}";
                 throw;
             }
         }
