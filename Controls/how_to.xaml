@@ -5,21 +5,20 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:EmadAdel.RedemptionTeam.Installer.Controls"
              mc:Ignorable="d" 
-             FlowDirection="RightToLeft"
-             d:DesignHeight="450" d:DesignWidth="800">
+             FlowDirection="RightToLeft">
     <Grid>
         <Grid Margin="0 0 0 25">
             <Border BorderBrush="#404040"
                 BorderThickness="1"
                 CornerRadius="8"
-                Padding="15">
+                Padding="8">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
 
                     <TextBlock x:Name="HoTowText"
                            TextWrapping="Wrap"
                            HorizontalAlignment="Stretch"
                            VerticalAlignment="Stretch"
-                           Width="400"
+                           Width="444"
                            FontSize="20"/>
                 </ScrollViewer>
             </Border>
