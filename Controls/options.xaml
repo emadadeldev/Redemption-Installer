@@ -98,7 +98,7 @@
 
                                 <TextBlock
                                    Name="rangeValueText"
-                                   Text="72"
+                                   Text="71"
                                    FontSize="20"
                                     FontWeight="Light"
                                    Foreground="White"
@@ -107,9 +107,9 @@
 
                                 <Slider
                                     Name="_subfontsize"
-                                    Minimum="72"
+                                    Minimum="71"
                                     Maximum="120"
-                                    Value="72"
+                                    Value="71"
                                     Width="140"
                                     IsSnapToTickEnabled="True"
                                     TickPlacement="Both"
