@@ -168,25 +168,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        public static void UpdateSubtitleFontSize(int selectedIndex)
+        public static void UpdateSubtitleFontSize(int selectedValue)
         {
-            int selectedFontSize;
-
-            switch (selectedIndex)
-            {
-                case 0:
-                    selectedFontSize = 71;
-                    break;
-                case 1:
-                    selectedFontSize = 84;
-                    break;
-                case 2:
-                    selectedFontSize = 92;
-                    break;
-                default:
-                    return;
-            }
-
             string xmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml/replace/update_4/x64/data/ui/stylescatalog.ymt");
 
             if (!File.Exists(xmlPath))
@@ -205,11 +188,11 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 {
                     XmlAttribute valueAttr = fontSizeNode.Attributes["value"];
                     if (valueAttr != null)
-                        valueAttr.Value = selectedFontSize.ToString();
+                        valueAttr.Value = selectedValue.ToString();
                     else
                     {
                         XmlAttribute newAttr = xmlDoc.CreateAttribute("value");
-                        newAttr.Value = selectedFontSize.ToString();
+                        newAttr.Value = selectedValue.ToString();
                         fontSizeNode.Attributes.Append(newAttr);
                     }
                 }
@@ -311,7 +294,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                     opt._gameContent.SelectedIndex = int.Parse(metadataNode["Content"].InnerText);
 
                 if (metadataNode["FontSize"] != null)
-                    opt._subfontsize.SelectedIndex = int.Parse(metadataNode["FontSize"].InnerText);
+                    opt._subfontsize.Value = int.Parse(metadataNode["FontSize"].InnerText);
 
             }
             catch (Exception ex)
@@ -408,7 +391,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             if (File.Exists(filePath))
             {
                 // Show thoes buttons only on go topage
-                MainWindow.MainAppWindow.pages[3].DeleteVisible = true;
+                MainWindow.MainAppWindow.pages[5].DeleteVisible = true;
                 MainWindow.MainAppWindow.pages[5].BackEnabled = true;
                 // Show thoes buttons only
 
