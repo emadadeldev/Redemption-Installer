@@ -24,13 +24,15 @@
                     </Grid.ColumnDefinitions>
 
                     <ComboBox Grid.Column="0"
-                              x:Name="_gameversions"
-                              SelectedIndex="0"
-                              Width="Auto"
-                              Foreground="White">
-                        <ComboBoxItem Content="(النسخ السابقة)"/>
-                        <ComboBoxItem Content="1491"/>
-                        <ComboBoxItem Content="اكتشاف تلقائي"/>
+                          x:Name="_gameversions"
+                          SelectedIndex="1"
+                          Width="Auto"
+                          Foreground="White">
+
+                        <ComboBoxItem Content="(النسخ السابقة)" Tag="1311"/>
+                        <ComboBoxItem Content="اكتشاف تلقائي" Tag="auto"/>
+                        <ComboBoxItem Content="1491" Tag="1491"/>
+
                     </ComboBox>
 
                     <TextBlock Grid.Column="1"
@@ -59,7 +61,7 @@
                 Height="50"
                 Width="Auto"
                 Visibility="Visible"
-                HorizontalAlignment="Center"
+                HorizontalAlignment="Right"
                 VerticalAlignment="Center"/>
 
             <Button Grid.Row="1"
@@ -67,15 +69,11 @@
                 Click="RockstartBtn_Click"
                 Content="📝 مهم جداً لنسخة روكستار وإصدار 1491 الغير رسمي"
                 Margin="0 0 0 0"
-                Height="50"
                 Width="Auto"
                 Visibility="Visible"
-                HorizontalAlignment="Center"
+                HorizontalAlignment="Right"
                 VerticalAlignment="Center"/>
         </StackPanel>
-        
-        
-        
 
         <TextBlock Grid.Row="2"
                    Foreground="White" 
