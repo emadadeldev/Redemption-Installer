@@ -32,6 +32,8 @@ namespace EmadAdel.RedemptionTeam.Installer
 
         public static DateTime LastFetchTime { get; private set; }
 
+        public static string SelectedGameVersion { get; set; }
+
         // ========================
         // Fetch API Data
         // ========================
