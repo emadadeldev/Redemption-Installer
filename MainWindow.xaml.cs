@@ -61,6 +61,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             Dispatcher.Invoke(() =>
             {
                 _Overlay.Visibility = Visibility.Visible;
+
             });
         }
         private void Api_OnFetchCompleted()
@@ -83,7 +84,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             Dispatcher.Invoke(() =>
             {
-                _tipText.Text = "فشل الأتصال بالخادم!\n" + errorMessage;
+                _tipText.Text = "❌\nفشل الأتصال بالخادم!\n" + "قد يكون الخادم محظور في بلدك, ننصح بستخدام VPN";
                 _tipText.Foreground = Brushes.Black;
                 _Overlay.Background = Brushes.Red;
                 closeBtnText.Foreground = Brushes.Black;
