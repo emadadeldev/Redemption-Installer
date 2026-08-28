@@ -426,7 +426,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
                 Path.Combine(basePath2, "ScriptHookRDR2.dll"),
                 Path.Combine(basePath2, "vfs.asi"),
                 Path.Combine(basePath2, "lml.ini"),
-                Path.Combine(basePath2, "asiloader.log")
+                Path.Combine(basePath2, "asiloader.log"),
+                Path.Combine(basePath2, "ModManager.log"),
+                Path.Combine(basePath2, "vfs.log")
             };
 
             var folderRTEA = Path.Combine(basePath, "RTEA");
