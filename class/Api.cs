@@ -180,7 +180,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (!IsDataLoaded || ApiData == null)
             {
                 throw new InvalidOperationException(
-                    "API data has not been loaded yet. Call FetchApiAsync() first."
+                    "API data has not been loaded yet. Call FetchApiAsync() first"
                 );
             }
         }
@@ -199,7 +199,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 return value;
 
             throw new KeyNotFoundException(
-                "'" + key + "' was not found in api.json."
+                "'" + key + "' was not found in api.json"
             );
         }
 
@@ -236,7 +236,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             if (GameData == null)
             {
                 throw new InvalidOperationException(
-                    "Game data has not been loaded."
+                    "Game data has not been loaded"
                 );
             }
 
