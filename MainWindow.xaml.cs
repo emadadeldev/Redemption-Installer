@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Media;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -48,7 +49,7 @@ namespace EmadAdel.RedemptionTeam.Installer
             InitPages();
             ShowPage(currentPage);
 
-            // NOT FIRST TIME TO START
+            // Not first time to start
             CheckHleper.CheckLML();
         }
 
@@ -60,7 +61,6 @@ namespace EmadAdel.RedemptionTeam.Installer
             Dispatcher.Invoke(() =>
             {
                 _Overlay.Visibility = Visibility.Visible;
-
             });
         }
         private void Api_OnFetchCompleted()
@@ -83,9 +83,11 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             Dispatcher.Invoke(() =>
             {
-                _tipText.Text =
-                    "فشل الأتصال بالخادم!\n" +
-                    errorMessage;
+                _tipText.Text = "فشل الأتصال بالخادم!\n" + errorMessage;
+                _tipText.Foreground = Brushes.Black;
+                _Overlay.Background = Brushes.Red;
+                closeBtnText.Foreground = Brushes.Black;
+                infoBtnText.Foreground = Brushes.Black;
             });
         }
         public void InitPages()
