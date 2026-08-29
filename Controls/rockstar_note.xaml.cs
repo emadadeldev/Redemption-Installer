@@ -29,7 +29,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             HoTowText.Text = "⏳";
             HoTowText.Foreground = Brushes.Gray;
-            HoTowText.FontSize = 19;
+            HoTowText.FontSize = 14;
             HoTowText.TextWrapping = TextWrapping.Wrap;
             HoTowText.TextAlignment = TextAlignment.Center;
             HoTowText.HorizontalAlignment = HorizontalAlignment.Center;

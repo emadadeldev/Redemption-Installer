@@ -12,15 +12,15 @@
             <Border BorderBrush="#404040"
                 BorderThickness="1"
                 CornerRadius="8"
-                Padding="15">
+                Padding="8">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
 
                     <TextBlock x:Name="HoTowText"
                            TextWrapping="Wrap"
-                           HorizontalAlignment="Stretch"
-                           VerticalAlignment="Stretch"
-                           Width="400"
-                           FontSize="20"/>
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Top"
+                           MaxWidth="422"
+                           />
                 </ScrollViewer>
             </Border>
         </Grid>
