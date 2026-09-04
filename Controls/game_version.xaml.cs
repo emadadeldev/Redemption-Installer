@@ -43,7 +43,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 if (string.IsNullOrWhiteSpace(gameVer))
                 {
                     Api.SelectedGameVersion = null;
-                    checkinfo.Text = "❌ تعذر اكتشاف نسخة اللعبة.";
+                    checkinfo.Text = "❌\nتعذر اكتشاف نسخة اللعبة.";
                     checkinfo.Foreground = Brushes.Red;
                     IsVersionCompatible = false;
                     return;
@@ -78,14 +78,15 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     if (exists)
                     {
                         IsVersionCompatible = true;
-                        //checkinfo.Text = $"✅ النسخة المتوافقة: {gameVer}\n" + $"API: {gameVer}";
+                        checkinfo.Text = $"✅\nنسخة لعبتك الفعلية: {gameVer}";
+                        checkinfo.TextAlignment = TextAlignment.Center;
                         checkinfo.Foreground =
                             Brushes.White;
                     }
                     else
                     {
                         IsVersionCompatible = false;
-                        checkinfo.Text = $"نسخة اللعبة غير مدعومة {gameVer}";
+                        checkinfo.Text = $"❌\nنسخة اللعبة غير مدعومة {gameVer}";
                         checkinfo.Foreground = Brushes.Yellow;
                     }
 
@@ -105,11 +106,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     // غير موجودة في API
 
                     Api.SelectedGameVersion = null;
-
                     IsVersionCompatible = false;
-
                     checkinfo.Foreground = Brushes.Yellow;
-
                     return;
                 }
 
@@ -126,11 +124,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     selectedValue,
                     StringComparison.OrdinalIgnoreCase))
                 {
-                    checkinfo.Text = $"✅ النسخة متوافقة: {selectedValue}\n" + $"API: {selectedValue}";
-                }
-                else
-                {
-                    checkinfo.Text = $"نسخة لعبتك الفعلية: {gameVer}\n" + $"سيتم تحميل API الخاصة بـ: {selectedValue}";
+                    checkinfo.Text = $"✅\nنسخة مدعومة {gameVer}";
+                    checkinfo.TextAlignment = TextAlignment.Center;
                 }
 
                 checkinfo.Foreground = Brushes.White;
@@ -139,7 +134,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 Api.SelectedGameVersion = null;
                 IsVersionCompatible = false;
-                checkinfo.Text = $"❌ حدث خطأ أثناء التحقق من النسخة.\n" + $"{ex.Message}";
+                checkinfo.Text = $"❌\n{ex.Message}";
                 checkinfo.Foreground = Brushes.Yellow;
             }
         }
