@@ -7,12 +7,12 @@ using System.Windows;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("RDR2 Arabic Localization Installer - Emad Adel")]
-[assembly: AssemblyDescription("مثبت تعريب ريد ديد 2")]
+[assembly: AssemblyTitle("مثبت تعريب ريد ديد ريدمبشن 2 - عماد عادل")]
+[assembly: AssemblyDescription("مثبت تعريب ريد ديد ريدمبشن 2 – نسخة عماد عادل")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Emad Adel")]
-[assembly: AssemblyProduct("RDR2 Arabic Localization")]
-[assembly: AssemblyCopyright("Emad Adel Copyright ©  2026")]
+[assembly: AssemblyProduct("تعريب ريد ديد ريدمبشن 2")]
+[assembly: AssemblyCopyright("Copyright © 2026 Emad Adel. All rights reserved.")]
 [assembly: AssemblyTrademark("Emad Adel")]
 [assembly: AssemblyCulture("")]
 
