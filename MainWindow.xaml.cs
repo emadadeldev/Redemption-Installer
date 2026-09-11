@@ -84,7 +84,7 @@ namespace EmadAdel.RedemptionTeam.Installer
         {
             Dispatcher.Invoke(() =>
             {
-                _tipText.Text = "❌\nفشل الأتصال بالخادم!\n" + "قد يكون الخادم محظور في بلدك, ننصح بستخدام VPN";
+                _tipText.Text = "❌\nفشل الاتصال بالخادم!\n" + "قد يكون الخادم محظورًا في بلدك، ننصح باستخدام VPN";
                 _tipText.Foreground = Brushes.Black;
                 _Overlay.Background = Brushes.Red;
                 closeBtnText.Foreground = Brushes.Black;
