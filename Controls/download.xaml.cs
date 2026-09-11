@@ -103,7 +103,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             isDownloading = true;
 
-            _loadingText.Text = "جاري تنزيل أحدث نسخة من التعريب...";
+            _loadingText.Text = "جارِ تنزيل احدث نسخة من التعريب...";
 
             _loadingText.FontSize = 16;
 
