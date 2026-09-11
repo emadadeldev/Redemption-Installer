@@ -25,6 +25,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         private async void GameVersions_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            checkinfo.Text = "";
             await DetectGameVersion();
         }
 
@@ -78,15 +79,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     if (exists)
                     {
                         IsVersionCompatible = true;
-                        checkinfo.Text = $"✅\nنسخة لعبتك الفعلية: {gameVer}";
                         checkinfo.TextAlignment = TextAlignment.Center;
-                        checkinfo.Foreground =
-                            Brushes.White;
+                        checkinfo.Foreground = Brushes.White;
                     }
                     else
                     {
                         IsVersionCompatible = false;
-                        checkinfo.Text = $"❌\nنسخة اللعبة غير مدعومة {gameVer}";
+                        checkinfo.Text = $"❌\nنسختك الحالية {gameVer},أختار النسخة المتوافقة. ";
                         checkinfo.Foreground = Brushes.Yellow;
                     }
 
@@ -104,7 +103,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 {
                     // النسخة التي اختارها المستخدم
                     // غير موجودة في API
-
                     Api.SelectedGameVersion = null;
                     IsVersionCompatible = false;
                     checkinfo.Foreground = Brushes.Yellow;
@@ -124,7 +122,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     selectedValue,
                     StringComparison.OrdinalIgnoreCase))
                 {
-                    checkinfo.Text = $"✅\nنسخة مدعومة {gameVer}";
+                    checkinfo.Text = $"✅\nنسختك الحالية {gameVer}";
                     checkinfo.TextAlignment = TextAlignment.Center;
                 }
 
