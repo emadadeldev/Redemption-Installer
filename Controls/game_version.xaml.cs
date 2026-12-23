@@ -35,10 +35,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 await Api.FetchApiAsync();
 
-                // =========================
-                // نسخة اللعبة الحقيقية
-                // =========================
-
                 string gameVer = CheckHleper.GetRDR2Version();
 
                 if (string.IsNullOrWhiteSpace(gameVer))
@@ -49,10 +45,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     IsVersionCompatible = false;
                     return;
                 }
-
-                // =========================
-                // اختيار المستخدم
-                // =========================
 
                 string selectedValue = (_gameversions.SelectedItem as ComboBoxItem)?.Tag?.ToString();
 
@@ -92,26 +84,16 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     return;
                 }
 
-                // =========================
-                // اختيار نسخة محددة
-                // =========================
-
-                bool selectedExists =
-                    Api.IsGameVersionSupported(selectedValue);
+                bool selectedExists = Api.IsGameVersionSupported(selectedValue);
 
                 if (!selectedExists)
                 {
-                    // النسخة التي اختارها المستخدم
-                    // غير موجودة في API
                     Api.SelectedGameVersion = null;
                     IsVersionCompatible = false;
                     checkinfo.Foreground = Brushes.Yellow;
                     return;
                 }
 
-                // =========================
-                // النسخة موجودة في API
-                // =========================
 
                 Api.SelectedGameVersion = selectedValue;
 
@@ -122,8 +104,8 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     selectedValue,
                     StringComparison.OrdinalIgnoreCase))
                 {
-                    checkinfo.Text = $"✅\nنسختك الحالية {gameVer}";
-                    checkinfo.TextAlignment = TextAlignment.Center;
+                    //checkinfo.Text = $"✅\nنسختك الحالية {gameVer}";
+                    //checkinfo.TextAlignment = TextAlignment.Center;
                 }
 
                 checkinfo.Foreground = Brushes.White;
