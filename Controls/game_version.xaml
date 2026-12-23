@@ -29,9 +29,9 @@
                           Width="Auto"
                           Foreground="White">
 
-                        <ComboBoxItem Content="(النسخ السابقة)" Tag="1311"/>
-                        <ComboBoxItem Content="اكتشاف تلقائي" Tag="auto"/>
-                        <ComboBoxItem Content="1491" Tag="1491"/>
+                        <ComboBoxItem Content="[النسخ السابقة]" Tag="1311"/>
+                        <ComboBoxItem Content="[اكتشاف تلقائي]" Tag="auto"/>
+                        <ComboBoxItem Content="[1491]" Tag="1491"/>
 
                     </ComboBox>
 
