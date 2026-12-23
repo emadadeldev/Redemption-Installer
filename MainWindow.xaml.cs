@@ -332,7 +332,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                             MessageBoxButton.YesNo,
                             MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                Helpers.CheckHleper.DeleteRTEAFolder();
+                Helpers.CleanupHelper.DeleteRTEAFolder();
                 Close();
             }
         }
