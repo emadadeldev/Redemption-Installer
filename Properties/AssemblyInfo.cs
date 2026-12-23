@@ -12,7 +12,7 @@ using System.Windows;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Emad Adel")]
 [assembly: AssemblyProduct("تعريب ريد ديد ريدمبشن 2")]
-[assembly: AssemblyCopyright("Copyright © 2026 Emad Adel. All rights reserved.")]
+[assembly: AssemblyCopyright("Copyright © 2027 Emad Adel. All rights reserved.")]
 [assembly: AssemblyTrademark("Emad Adel")]
 [assembly: AssemblyCulture("")]
 
@@ -48,6 +48,6 @@ using System.Windows;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("1.7.0.0")]
-[assembly: AssemblyFileVersion("1.7.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyFileVersion("2.0.0.0")]
 [assembly: NeutralResourcesLanguage("en-US")]
