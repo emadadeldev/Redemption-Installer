@@ -10,7 +10,7 @@ namespace EmadAdel.RedemptionTeam.Installer
     public static class Api
     {
         private const string apiUrl =
-            "https://raw.githubusercontent.com/emadadeldev/rtea/refs/heads/main/api.json";
+            "https://emadadeldev.gitlab.io/rtea/api.json";
 
         // ========================
         // Events
