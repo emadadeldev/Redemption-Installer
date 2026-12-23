@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Security.Principal;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Xml;
@@ -311,17 +312,16 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
     {
         private static string GameFolder = AppDomain.CurrentDomain.BaseDirectory;
 
-        public static void CheckGamePath()
-        {
-            string exePath = Path.Combine(GameFolder, "RDR2.exe");
-
-            if (!File.Exists(exePath))
-            {
-                MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
-                MainWindow.MainAppWindow._tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة وقم بتشغيله مجدداً";
-                return;
-            }
-        }
+		public static bool CheckGamePath()
+		{
+			if (!File.Exists(Path.Combine(CheckHleper.GameFolder, "RDR2.exe")))
+			{
+				MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
+				MainWindow.MainAppWindow._tipText.Text = "من فضلك أنقل المثبت في مجلد اللعبة\n وقم بتشغيله مجددا\u064b";
+				return false;
+			}
+			return true;
+		}
 
         //Check for installer update
         public static async Task<bool> CheckForUpdate()
@@ -408,7 +408,24 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
         }
 
-        //Delete Mod files
+        public static bool CheckAdmin()
+        {
+            using (WindowsIdentity current = WindowsIdentity.GetCurrent())
+            {
+                if (!new WindowsPrincipal(current).IsInRole(WindowsBuiltInRole.Administrator))
+                {
+                    MainWindow.MainAppWindow._Overlay.Visibility = Visibility.Visible;
+                    MainWindow.MainAppWindow._tipText.Text = "من فضلك قم بتشغيل المثبت كمسؤول \n(Run as Administrator)";
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
+
+    public static class CleanupHelper
+    {
         public static void DeleteRTEAFolder()
         {
             var basePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lml");
@@ -442,6 +459,22 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
             }
 
             if (Directory.Exists(folderRTEA)) Directory.Delete(folderRTEA, true);
+        }
+        public static void Cleanup(params string[] paths)
+        {
+            foreach (string text in paths)
+            {
+                try
+                {
+                    if (File.Exists(text))
+                    {
+                        File.Delete(text);
+                    }
+                }
+                catch (Exception)
+                {
+                }
+            }
         }
     }
 
