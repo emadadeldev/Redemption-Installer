@@ -94,21 +94,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     return;
                 }
 
-
                 Api.SelectedGameVersion = selectedValue;
-
                 IsVersionCompatible = true;
 
-                if (string.Equals(
-                    gameVer,
-                    selectedValue,
-                    StringComparison.OrdinalIgnoreCase))
-                {
-                    //checkinfo.Text = $"✅\nنسختك الحالية {gameVer}";
-                    //checkinfo.TextAlignment = TextAlignment.Center;
-                }
-
-                checkinfo.Foreground = Brushes.White;
             }
             catch (Exception ex)
             {
