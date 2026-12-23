@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,9 +13,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 {
     public partial class Download : UserControl
     {
-        private bool isDownloading = false;
-        private bool downloadCompleted = false;
-        private bool downloadFailed = false;
+        private const int MaxZipEntries = 10_000;
+        private const long MaxTotalUncompressedBytes = 4L * 1024 * 1024 * 1024;
+
+        private static readonly HttpClient SharedHttpClient = CreateHttpClient();
+
+        private bool isDownloading;
+        private bool downloadCompleted;
+        private bool downloadFailed;
 
         public bool IsDownloading => isDownloading;
         public bool DownloadCompleted => downloadCompleted;
@@ -28,6 +34,16 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             InitializeProgressBar();
         }
 
+        private static HttpClient CreateHttpClient()
+        {
+            var client = new HttpClient
+            {
+                Timeout = TimeSpan.FromMinutes(10)
+            };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Redemption-Installer/1.0");
+            return client;
+        }
+
         private void InitializeProgressBar()
         {
             prog.Minimum = 0;
@@ -37,6 +53,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
         public async Task CheckNewVer()
         {
+            downloadFailed = false;
 
             if (!Api.IsDataLoaded)
             {
@@ -45,10 +62,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
             string localXmlPath = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
-                "lml/RTEA/Subtitles/install.xml"
+                "lml",
+                "RTEA",
+                "Subtitles",
+                "install.xml"
             );
 
-            string remoteVersion = null;
+            string remoteVersion;
             string currentVersion = null;
 
             try
@@ -65,11 +85,19 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             {
                 try
                 {
-                    XmlDocument xmlDoc = new XmlDocument();
-                    xmlDoc.Load(localXmlPath);
+                    var settings = new XmlReaderSettings
+                    {
+                        DtdProcessing = DtdProcessing.Prohibit,
+                        XmlResolver = null
+                    };
+
+                    var xmlDoc = new XmlDocument { XmlResolver = null };
+                    using (var reader = XmlReader.Create(localXmlPath, settings))
+                    {
+                        xmlDoc.Load(reader);
+                    }
 
                     XmlNode versionNode = xmlDoc.SelectSingleNode("//EasyInstall/Version");
-
                     if (versionNode != null)
                         currentVersion = versionNode.InnerText.Trim();
                 }
@@ -79,32 +107,36 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
             }
 
-            if (currentVersion == remoteVersion)
+            if (string.Equals(currentVersion, remoteVersion, StringComparison.OrdinalIgnoreCase))
             {
                 _loadingText.Text = $"لا يتوفر تحديث حالياً.\nالإصدار المثبت من التعريب v{currentVersion}";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
             }
             else
             {
-                _loadingText.Text =
-                    $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}";
-
+                _loadingText.Text = $"يتوفر تحديث جديد من التعريب\nالإصدار v{remoteVersion}";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow._next.Content = "تنزيل";
             }
         }
 
+        // يفضّل ربط الحدث بـ Task عند الاستدعاء من XAML، لكن حافظت على التوقيع للتوافق
         public async void StartDownload()
+        {
+            await StartDownloadAsync(CancellationToken.None);
+        }
+
+        public async Task StartDownloadAsync(CancellationToken cancellationToken = default)
         {
             if (isDownloading)
                 return;
 
             bool success = false;
-
             isDownloading = true;
+            downloadCompleted = false;
+            downloadFailed = false;
 
             _loadingText.Text = "جارِ تنزيل احدث نسخة من التعريب...";
-
             _loadingText.FontSize = 16;
 
             prog.Value = 0;
@@ -115,220 +147,147 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             MainWindow.MainAppWindow._back.IsEnabled = false;
             MainWindow.MainAppWindow._delete.IsEnabled = false;
 
+            string tempRoot = Path.Combine(Path.GetTempPath(), "RTEA_Installer", Guid.NewGuid().ToString("N"));
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
             try
             {
                 string selectedGameVersion = Api.SelectedGameVersion;
-
                 if (string.IsNullOrWhiteSpace(selectedGameVersion))
-                {
-                    throw new Exception("لم يتم تحديد نسخة اللعبة.");
-                }
+                    throw new InvalidOperationException("لم يتم تحديد نسخة اللعبة.");
 
-                // =====================================================
-                // Debug
-                // =====================================================
+                Directory.CreateDirectory(tempRoot);
 
-                //MessageBox.Show(
-                //$"النسخة التي سيتم التحميل منها:\n\n" +
-                //$"[{selectedGameVersion}]",
-                //"Download Version",
-                //MessageBoxButton.OK,
-                //MessageBoxImage.Information
-                //);
+                string lmlUpdateUrl = Api.GetGameApi(selectedGameVersion, "_LmlUpdate");
+                string lmlTempZip = Path.Combine(tempRoot, "update.zip");
 
-                // =====================================================
-                // 1 - LML Update
-                // =====================================================
-
-                string lmlUpdateUrl =
-                    Api.GetGameApi(
-                        selectedGameVersion,
-                        "_LmlUpdate"
-                    );
-
-                string lmlUpdatePath =
-                    Path.Combine(
-                        AppDomain.CurrentDomain.BaseDirectory,
-                        "update.rtea"
-                    );
-
-                prog.Value = 0;
-
-                bool lmlResult =
-                    await DownloadFileAsync(
-                        lmlUpdateUrl,
-                        lmlUpdatePath,
-                        0,
-                        50
-                    );
-
+                bool lmlResult = await DownloadFileAsync(lmlUpdateUrl, lmlTempZip, 0, 50, cancellationToken);
                 if (!lmlResult)
                 {
                     _loadingText.Text = "حدث خطأ أثناء تنزيل التعريب.";
-                    MainWindow.MainAppWindow._next.IsEnabled = true;
-                    MainWindow.MainAppWindow._next.Content = "تنزيل";
+                    SetRetryButton();
+                    downloadFailed = true;
                     return;
                 }
 
-                await ExtractZip(lmlUpdatePath);
-
-                // =====================================================
-                // 2 - Extra Files
-                // =====================================================
+                await ExtractZipSafelyAsync(lmlTempZip, baseDir, cancellationToken);
 
                 string extraFilesUrl = null;
-
                 try
                 {
-                    extraFilesUrl =
-                        Api.GetGameApi(
-                            selectedGameVersion,
-                            "extrafiles"
-                        );
+                    extraFilesUrl = Api.GetGameApi(selectedGameVersion, "extrafiles");
                 }
                 catch (KeyNotFoundException)
                 {
-                    // النسخة لا تحتوي على extrafiles
                     extraFilesUrl = null;
                 }
 
-                // =====================================================
-                // إذا كان للنسخة Extra
-                // =====================================================
-
                 if (!string.IsNullOrWhiteSpace(extraFilesUrl))
                 {
-                    string extraFilesPath =
-                        Path.Combine(
-                            AppDomain.CurrentDomain.BaseDirectory,
-                            "extra.rtea"
-                        );
+                    string extraTempZip = Path.Combine(tempRoot, "extra.zip");
 
-                    bool extraResult =
-                        await DownloadFileAsync(
-                            extraFilesUrl,
-                            extraFilesPath,
-                            50,
-                            100
-                        );
-
+                    bool extraResult = await DownloadFileAsync(extraFilesUrl, extraTempZip, 50, 100, cancellationToken);
                     if (!extraResult)
                     {
                         _loadingText.Text = "حدث خطأ أثناء تنزيل الملفات الإضافية.";
-                        MainWindow.MainAppWindow._next.IsEnabled = true;
-                        MainWindow.MainAppWindow._next.Content = "تنزيل";
+                        SetRetryButton();
+                        downloadFailed = true;
                         return;
                     }
 
-                    await ExtractZip(extraFilesPath);
+                    await ExtractZipSafelyAsync(extraTempZip, baseDir, cancellationToken);
                 }
-                else
-                {
-                    prog.Value = 100;
-                }
-
-                // =====================================================
-                // Done
-                // =====================================================
 
                 prog.Value = 100;
-
                 success = true;
+                downloadCompleted = true;
 
-                //_loadingText.Text = $"تم التثبيت بنجاح.\nنسخة التعريب: {selectedGameVersion}";
                 MainWindow.MainAppWindow._next.Content = "التالي";
                 MainWindow.MainAppWindow._next.IsEnabled = true;
                 MainWindow.MainAppWindow.GoToPage(5);
             }
             catch (Exception ex)
             {
+                downloadFailed = true;
                 _loadingText.Text = $"حدث خطأ أثناء التنزيل أو التثبيت:\n{ex.Message}";
-                MainWindow.MainAppWindow._next.IsEnabled = true;
-                MainWindow.MainAppWindow._next.Content = "تنزيل";
+                SetRetryButton();
             }
             finally
             {
+                TryDeleteDirectory(tempRoot);
                 isDownloading = false;
                 OnDownloadCompleted?.Invoke(success);
             }
         }
 
-        private async Task<bool> DownloadFileAsync(string url, string destination, double progressStart, double progressEnd)
+        private void SetRetryButton()
         {
+            MainWindow.MainAppWindow._next.IsEnabled = true;
+            MainWindow.MainAppWindow._next.Content = "تنزيل";
+        }
+
+        private async Task<bool> DownloadFileAsync(
+            string url,
+            string destination,
+            double progressStart,
+            double progressEnd,
+            CancellationToken cancellationToken)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uri) ||
+                (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
+            {
+                _loadingText.Text = "رابط التنزيل غير صالح.";
+                return false;
+            }
+
             try
             {
-                using (HttpClient client = new HttpClient())
+                using (HttpResponseMessage response = await SharedHttpClient.GetAsync(
+                    uri,
+                    HttpCompletionOption.ResponseHeadersRead,
+                    cancellationToken))
                 {
-                    client.DefaultRequestHeaders.UserAgent.ParseAdd("RTEA");
+                    if (!response.IsSuccessStatusCode)
+                        return false;
 
-                    using (HttpResponseMessage response =
-                        await client.GetAsync(
-                            url,
-                            HttpCompletionOption.ResponseHeadersRead))
+                    long totalBytes = response.Content.Headers.ContentLength ?? -1;
+                    long totalRead = 0;
+                    int lastReportedPercent = -1;
+
+                    byte[] buffer = new byte[81920];
+
+                    using (Stream contentStream = await response.Content.ReadAsStreamAsync())
+                    using (FileStream fileStream = new FileStream(
+                        destination,
+                        FileMode.Create,
+                        FileAccess.Write,
+                        FileShare.None,
+                        bufferSize: 81920,
+                        useAsync: true))
                     {
-                        if (!response.IsSuccessStatusCode)
-                            return false;
-
-                        long totalBytes =
-                            response.Content.Headers.ContentLength ?? -1;
-
-                        long totalRead = 0;
-
-                        byte[] buffer = new byte[81920];
-
-                        using (Stream contentStream =
-                            await response.Content.ReadAsStreamAsync())
-
-                        using (FileStream fileStream =
-                            new FileStream(
-                                destination,
-                                FileMode.Create,
-                                FileAccess.ReadWrite,
-                                FileShare.ReadWrite))
+                        int bytesRead;
+                        while ((bytesRead = await contentStream.ReadAsync(buffer, 0, buffer.Length, cancellationToken)) > 0)
                         {
-                            int bytesRead;
+                            await fileStream.WriteAsync(buffer, 0, bytesRead, cancellationToken);
+                            totalRead += bytesRead;
 
-                            while ((bytesRead =
-                                await contentStream.ReadAsync(
-                                    buffer,
-                                    0,
-                                    buffer.Length)) > 0)
+                            if (totalBytes > 0)
                             {
-                                await fileStream.WriteAsync(
-                                    buffer,
-                                    0,
-                                    bytesRead);
+                                double fileProgress = (double)totalRead / totalBytes;
+                                double overallProgress = progressStart + (fileProgress * (progressEnd - progressStart));
+                                int display = (int)Math.Round(overallProgress);
 
-                                totalRead += bytesRead;
-
-                                if (totalBytes > 0)
+                                if (display != lastReportedPercent)
                                 {
-                                    double fileProgress =
-                                        (double)totalRead / totalBytes;
-
-                                    double overallProgress =
-                                        progressStart +
-                                        (fileProgress *
-                                        (progressEnd - progressStart));
-
-                                    int display =
-                                        (int)Math.Round(overallProgress);
-
-                                    Dispatcher.Invoke(() =>
-                                    {
-                                        prog.Value = display;
-                                    });
+                                    lastReportedPercent = display;
+                                    await Dispatcher.InvokeAsync(() => prog.Value = display);
                                 }
                             }
                         }
-
-                        Dispatcher.Invoke(() =>
-                        {
-                            prog.Value = progressEnd;
-                        });
-
-                        return true;
                     }
+
+                    await Dispatcher.InvokeAsync(() => prog.Value = progressEnd);
+                    return true;
                 }
             }
             catch (Exception ex)
@@ -338,68 +297,83 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
         }
 
-        private async Task ExtractZip(string zipPath)
+        private async Task ExtractZipSafelyAsync(string zipPath, string destinationRoot, CancellationToken cancellationToken)
         {
-            string destDir = Path.GetFullPath(AppDomain.CurrentDomain.BaseDirectory);
+            string destDir = Path.GetFullPath(destinationRoot);
+            if (!destDir.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal) &&
+                !destDir.EndsWith(Path.AltDirectorySeparatorChar.ToString(), StringComparison.Ordinal))
+            {
+                destDir += Path.DirectorySeparatorChar;
+            }
 
             try
             {
                 await Task.Run(() =>
                 {
-                    using (ZipArchive archive =
-                        ZipFile.OpenRead(zipPath))
+                    using (ZipArchive archive = ZipFile.OpenRead(zipPath))
                     {
+                        int entryCount = 0;
+                        long totalExtractedBytes = 0;
+
                         foreach (ZipArchiveEntry entry in archive.Entries)
                         {
+                            cancellationToken.ThrowIfCancellationRequested();
+
+                            entryCount++;
+                            if (entryCount > MaxZipEntries)
+                                throw new InvalidOperationException("Archive exceeds maximum allowed entry count.");
+
                             if (string.IsNullOrEmpty(entry.Name))
                                 continue;
 
-                            string fullDestPath =
-                                Path.GetFullPath(
-                                    Path.Combine(
-                                        destDir,
-                                        entry.FullName
-                                    )
-                                );
-
-                            if (!fullDestPath.StartsWith(
-                                destDir,
-                                StringComparison.OrdinalIgnoreCase))
+                            string normalizedEntry = entry.FullName.Replace('\\', '/');
+                            if (normalizedEntry.StartsWith("/", StringComparison.Ordinal) ||
+                                normalizedEntry.Contains("../"))
                             {
-                                throw new Exception(
-                                    $"Invalid file path detected: {entry.FullName}"
-                                );
+                                throw new InvalidOperationException($"Invalid archive entry path: {entry.FullName}");
                             }
 
-                            string dir =
-                                Path.GetDirectoryName(fullDestPath);
+                            string fullDestPath = Path.GetFullPath(Path.Combine(destDir, normalizedEntry));
+                            if (!fullDestPath.StartsWith(destDir, StringComparison.OrdinalIgnoreCase))
+                                throw new InvalidOperationException($"Invalid file path detected: {entry.FullName}");
 
-                            if (!Directory.Exists(dir))
+                            totalExtractedBytes += entry.Length;
+                            if (totalExtractedBytes > MaxTotalUncompressedBytes)
+                                throw new InvalidOperationException("Archive exceeds maximum allowed uncompressed size.");
+
+                            string dir = Path.GetDirectoryName(fullDestPath);
+                            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
                                 Directory.CreateDirectory(dir);
 
                             if (File.Exists(fullDestPath))
                             {
-                                File.SetAttributes(
-                                    fullDestPath,
-                                    FileAttributes.Normal
-                                );
+                                FileAttributes attrs = File.GetAttributes(fullDestPath);
+                                if ((attrs & FileAttributes.ReadOnly) != 0)
+                                    File.SetAttributes(fullDestPath, attrs & ~FileAttributes.ReadOnly);
                             }
 
-                            entry.ExtractToFile(
-                                fullDestPath,
-                                true
-                            );
+                            entry.ExtractToFile(fullDestPath, overwrite: true);
                         }
                     }
-                });
-
-                //if (File.Exists(zipPath))
-                //  File.Delete(zipPath);
+                }, cancellationToken);
             }
             catch (Exception ex)
             {
-                _loadingText.Text = $"Error extracting zip: {ex.Message}";
+                await Dispatcher.InvokeAsync(() => _loadingText.Text = $"Error extracting zip: {ex.Message}");
                 throw;
+            }
+        }
+
+        private static void TryDeleteDirectory(string path)
+        {
+            try
+            {
+                if (Directory.Exists(path))
+                    Directory.Delete(path, recursive: true);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Temp cleanup skipped for '{path}': {ex.Message}");
             }
         }
 
