@@ -8,8 +8,8 @@
              mc:Ignorable="d">
     <Grid>
         <StackPanel Orientation="Horizontal">
-            <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://discord.gg/EcHV9C3QTb" CornerRadius="10" Margin="5">
-                <TextBlock Text="&#xE901;" FontSize="30" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://twitter.com/emadadeldev" CornerRadius="10" Margin="5">
+                <TextBlock Text="&#xe902;" FontSize="30" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
             
             <Border Background="Black" Style="{StaticResource icon}" MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="Hand" Width="40" Height="40" Tag="https://twitter.com/redemption_rm" CornerRadius="10" Margin="5">
