@@ -55,12 +55,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 }
 
                 selectedValue = selectedValue.Trim();
-
                 gameVer = gameVer.Trim();
-
-                // =========================
-                // AUTO
-                // =========================
 
                 if (string.Equals(selectedValue, "auto", StringComparison.OrdinalIgnoreCase))
                 {
@@ -96,7 +91,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 Api.SelectedGameVersion = selectedValue;
                 IsVersionCompatible = true;
-
             }
             catch (Exception ex)
             {
@@ -107,14 +101,14 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
         }
 
-        private void HowtologBtn_Click(object sender, RoutedEventArgs e)
+        private void NoteBtn_Click(object sender, RoutedEventArgs e)
         {
-            MainWindow.MainAppWindow.GoToPage(8);
-        }
-
-        private void RockstartBtn_Click(object sender, RoutedEventArgs e)
-        {
-            MainWindow.MainAppWindow.GoToPage(9);
+            if (sender is Button btn &&
+                btn.Tag is string tag &&
+                Enum.TryParse(tag, out NoteType noteType))
+            {
+                MainWindow.MainAppWindow?.GoToNotePage(noteType);
+            }
         }
     }
 }

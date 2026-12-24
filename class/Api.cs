@@ -88,7 +88,10 @@ namespace EmadAdel.RedemptionTeam.Installer
                             GetJsonValue(root, "_rockstarnote"),
 
                         ["_lmlVer"] =
-                            GetJsonValue(root, "_lmlVer")
+                            GetJsonValue(root, "_lmlVer"),
+
+                        ["_dmca"] =
+                            GetJsonValue(root, "_dmca")
                     };
 
                     // ========================

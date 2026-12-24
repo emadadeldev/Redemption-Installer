@@ -41,6 +41,10 @@ namespace EmadAdel.RedemptionTeam.Installer.Helpers
         {
             return Api.GetApi("_lmlVer");
         }
+        public static string GetDMCA()
+        {
+            return Api.GetApi("_dmca");
+        }
 
         public static string GetLMLUpdate(string gamever)
         {

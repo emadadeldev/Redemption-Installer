@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Media;
+using EmadAdel.RedemptionTeam.Installer.Controls;
 using EmadAdel.RedemptionTeam.Installer.Helpers;
 
 namespace EmadAdel.RedemptionTeam.Installer
@@ -141,6 +142,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                     Control = _download,
                     NextEnabled = false,
                     BackEnabled = false,
+                    BackVisible = false,
                     BackContent = "رجوع",
                     OnShow = () =>
                     {
@@ -173,7 +175,7 @@ namespace EmadAdel.RedemptionTeam.Installer
                 {
                     Control = _options,
                     NextEnabled = true,
-                    BackEnabled = false,
+                    BackEnabled = true,
                     BackVisible = true,
                     NextContent = "تطبيق",
                     BackContent = "رجوع",
@@ -203,60 +205,29 @@ namespace EmadAdel.RedemptionTeam.Installer
                 },
                 new PageInfo
                 {
-                    Control = _changlog,
+                    Control = _noteViewer,
                     NextVisible = false,
                     BackEnabled = true,
                     BackVisible = true,
                     NextContent = "تطبيق",
-                    BackContent = "رجوع",
-                    OnNext = () =>
-                    {
-                        //_changlog.re();
-                        return true;
-                    },
                     OnBack = () =>
                     {
-                        CheckHleper.CheckLML();
+                        GoToPage(4);
+                        _next.Content = "إصلاح الملفات";
                         return false;
-                    }
-                },
-                new PageInfo
-                {
-                    Control = _howto,
-                    NextVisible = false,
-                    BackEnabled = true,
-                    BackVisible = true,
-                    NextContent = "تطبيق",
-                    BackContent = "رجوع",
-                    OnNext = () =>
-                    {
-                        return true;
-                    },
-                    OnBack = () =>
-                    {
-                        CheckHleper.CheckLML();
-                        return true;
-                    }
-                },
-                new PageInfo
-                {
-                    Control = _rockstarNote,
-                    NextVisible = false,
-                    BackEnabled = true,
-                    BackVisible = true,
-                    NextContent = "تطبيق",
-                    BackContent = "رجوع",
-                    OnNext = () =>
-                    {
-                        return true;
-                    },
-                    OnBack = () =>
-                    {
-                        CheckHleper.CheckLML();
-                        return true;
                     }
                 }
             };
+        }
+
+        public async void GoToNotePage(NoteType noteType)
+        {
+            int notePageIndex = pages.FindIndex(p => p.Control == _noteViewer);
+            if (notePageIndex < 0)
+                return;
+
+            GoToPage(notePageIndex);
+            await _noteViewer.LoadNoteAsync(noteType);
         }
         public void GoToPage(int pageIndex)
         {

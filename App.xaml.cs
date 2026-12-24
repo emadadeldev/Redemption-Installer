@@ -13,6 +13,7 @@ namespace EmadAdel.RedemptionTeam.Installer
 
             //Check Game
             CheckHleper.CheckGamePath();
+            //CheckHleper.CheckAdmin();
         }
     }
 }

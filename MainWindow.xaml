@@ -16,7 +16,7 @@
         Width="960" Icon="/assets/icon.ico">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="21"
+        <WindowChrome CaptionHeight="20"
                       CornerRadius="0"
                       GlassFrameThickness="0"
                       UseAeroCaptionButtons="False"/>
@@ -42,18 +42,15 @@
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
 
-                <Grid Grid.Column="1" Margin="20 50 20 0" Grid.Row="0">
+                <Grid Grid.Column="1" Margin="15 35 15 0" Grid.Row="0">
                     <local:welcome x:Name="_welcome"  Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:names x:Name="_names" Visibility="Collapsed"/>
                     <local:legal x:Name="_legal" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:Download x:Name="_download" Visibility="Collapsed"/>
                     <local:options x:Name="_options" Visibility="Collapsed"/>
                     <local:thankyou x:Name="_thankyou" Margin="20 0 20 0" Visibility="Collapsed"/>
-                    <local:changelog x:Name="_changlog" Margin="20 0 20 0" Visibility="Collapsed"/>
                     <local:Game_version x:Name="_gamever" Margin="20 50 20 0" Visibility="Collapsed"/>
-                    <local:How_to x:Name="_howto" Margin="0 0 0 0" Visibility="Collapsed"/>
-                    <local:Rockstar_note x:Name="_rockstarNote" Margin="0 0 0 0" Visibility="Collapsed"/>
-
+                    <local:NoteViewer x:Name="_noteViewer" Margin="0 25 0 0" Visibility="Visible"/>
                 </Grid>
 
                 <StackPanel Margin="0 0 25 5"
@@ -82,16 +79,36 @@
             </StackPanel>
         </Grid>
 
-        <TextBlock Text="×"
-            MouseLeftButtonDown="CloseBtn"
-            x:Name="closeBtnText"
-            Foreground="Red"
-            FontSize="25"
-            Panel.ZIndex="10"
-            Padding="15,0,15,0"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Top" Margin="0,0,14,0"/>
-
+        <Button x:Name="closeBtnText"
+                Click="CloseBtn"
+                Panel.ZIndex="10"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0 15 20 0"
+                Width="38"
+                Height="30"
+                Cursor="Hand"
+                ToolTip="إغلاق"
+                WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CloseBorder"
+                            Background="Black"
+                            BorderBrush="#66FF3B3B"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            SnapsToDevicePixels="True">
+                        <TextBlock Text="×"
+                                   Foreground="#FF4D4D"
+                                   FontSize="23"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="0,-3,0,0"/>
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
 
         <TextBlock Text="ⓘ"
             Foreground="DarkGray"

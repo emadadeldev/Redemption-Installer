@@ -120,7 +120,6 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
         }
 
-        // يفضّل ربط الحدث بـ Task عند الاستدعاء من XAML، لكن حافظت على التوقيع للتوافق
         public async void StartDownload()
         {
             await StartDownloadAsync(CancellationToken.None);
@@ -147,8 +146,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             MainWindow.MainAppWindow._back.IsEnabled = false;
             MainWindow.MainAppWindow._delete.IsEnabled = false;
 
-            string tempRoot = Path.Combine(Path.GetTempPath(), "RTEA_Installer", Guid.NewGuid().ToString("N"));
-            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string docsDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string downloadRoot = Path.Combine(docsDir, "RTEA");
+            string extractDir = AppDomain.CurrentDomain.BaseDirectory;
 
             try
             {
@@ -156,12 +156,12 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                 if (string.IsNullOrWhiteSpace(selectedGameVersion))
                     throw new InvalidOperationException("لم يتم تحديد نسخة اللعبة.");
 
-                Directory.CreateDirectory(tempRoot);
+                Directory.CreateDirectory(downloadRoot);
 
                 string lmlUpdateUrl = Api.GetGameApi(selectedGameVersion, "_LmlUpdate");
-                string lmlTempZip = Path.Combine(tempRoot, "update.zip");
+                string lmlZipPath = Path.Combine(downloadRoot, "update.zip");
 
-                bool lmlResult = await DownloadFileAsync(lmlUpdateUrl, lmlTempZip, 0, 50, cancellationToken);
+                bool lmlResult = await DownloadFileAsync(lmlUpdateUrl, lmlZipPath, 0, 50, cancellationToken);
                 if (!lmlResult)
                 {
                     _loadingText.Text = "حدث خطأ أثناء تنزيل التعريب.";
@@ -170,7 +170,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                     return;
                 }
 
-                await ExtractZipSafelyAsync(lmlTempZip, baseDir, cancellationToken);
+                await ExtractZipSafelyAsync(lmlZipPath, extractDir, cancellationToken);
 
                 string extraFilesUrl = null;
                 try
@@ -184,9 +184,9 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
 
                 if (!string.IsNullOrWhiteSpace(extraFilesUrl))
                 {
-                    string extraTempZip = Path.Combine(tempRoot, "extra.zip");
+                    string extraZipPath = Path.Combine(downloadRoot, "extra.zip");
 
-                    bool extraResult = await DownloadFileAsync(extraFilesUrl, extraTempZip, 50, 100, cancellationToken);
+                    bool extraResult = await DownloadFileAsync(extraFilesUrl, extraZipPath, 50, 100, cancellationToken);
                     if (!extraResult)
                     {
                         _loadingText.Text = "حدث خطأ أثناء تنزيل الملفات الإضافية.";
@@ -195,7 +195,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
                         return;
                     }
 
-                    await ExtractZipSafelyAsync(extraTempZip, baseDir, cancellationToken);
+                    await ExtractZipSafelyAsync(extraZipPath, extractDir, cancellationToken);
                 }
 
                 prog.Value = 100;
@@ -214,7 +214,7 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             finally
             {
-                TryDeleteDirectory(tempRoot);
+                TryDeleteDirectory(downloadRoot);
                 isDownloading = false;
                 OnDownloadCompleted?.Invoke(success);
             }
@@ -373,13 +373,13 @@ namespace EmadAdel.RedemptionTeam.Installer.Controls
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Temp cleanup skipped for '{path}': {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Cleanup skipped for '{path}': {ex.Message}");
             }
         }
 
         private void More_Click(object sender, RoutedEventArgs e)
         {
-            MainWindow.MainAppWindow.GoToPage(7);
+            MainWindow.MainAppWindow?.GoToNotePage(NoteType.Changelog);
         }
     }
 }
